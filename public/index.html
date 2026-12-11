@@ -1186,7 +1186,7 @@ footer .big em{color:var(--sky)}
       <div class="sec-head">
         <span class="mono">Economía del espacio</span>
         <h2>Hay distintas maneras <em>de sumarte.</em></h2>
-        <p class="prose">Radicalmente accesible y sostenible en el tiempo. Vos elegís cuánto. Desde $50.000 incluye una sesión de coaching 1 a 1 por mes con Juan.</p>
+        <p class="prose">Radicalmente accesible y sostenible en el tiempo. Vos elegís cuánto. Con $50.000 sumás una sesión de coaching 1 a 1 por mes con Juan; con $100.000, cuatro (una por semana).</p>
       </div>
       <div class="ap" id="ap">
         <div class="ap-top">
@@ -2296,7 +2296,7 @@ footer .big em{color:var(--sky)}
   var FAQ = [
     { p: "¿Cuánto cuesta?", k: ["cuesta", "precio", "pagar", "plata", "aporte", "costo", "valor", "sale", "gratis", "$"], r: [
       "El aporte sugerido es de <em>$50.000</em> por mes, e incluye una sesión de coaching 1 a 1 por mes con Juan.",
-      "Por menos de $50.000 tenés el laboratorio completo, sin la sesión 1 a 1.",
+      "Con $100.000 son cuatro sesiones 1 a 1 por mes, una por semana. Por menos de $50.000 tenés el laboratorio completo, sin sesiones 1 a 1.",
       "Vos elegís: desde $0 hasta $100.000. Si hoy no podés, venís igual. Y lo que sumás de más se vuelve una beca para otra persona.",
       "Y si hoy no podés, sumate igual. Tu presencia y tu escucha también sostienen el jardín."
     ]},
@@ -2431,7 +2431,8 @@ footer .big em{color:var(--sky)}
       out.textContent = fmt(v);
       if (v < SUG) msg.textContent = "Laboratorio completo, sin la sesión 1 a 1 de coaching. Gracias por sumarte con lo que podés.";
       else if (v === SUG) msg.textContent = "Laboratorio + una sesión de coaching 1 a 1 por mes con Juan. Es el aporte que sostiene el espacio.";
-      else msg.textContent = "Laboratorio + coaching 1 a 1 mensual. Con lo que sumás de más, alguien más puede entrar becado.";
+      else if (v < MAX) msg.textContent = "Laboratorio + una sesión de coaching 1 a 1 por mes. Con lo que sumás de más, alguien más puede entrar becado.";
+      else msg.textContent = "Laboratorio + cuatro sesiones de coaching 1 a 1 por mes con Juan: una por semana. Y alguien más entra becado.";
     }
   }
   r.addEventListener("input", render);
