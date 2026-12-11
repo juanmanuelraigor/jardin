@@ -1186,7 +1186,7 @@ footer .big em{color:var(--sky)}
       <div class="sec-head">
         <span class="mono">Economía del espacio</span>
         <h2>Hay distintas maneras <em>de sumarte.</em></h2>
-        <p class="prose">Radicalmente accesible y sostenible en el tiempo. Vos elegís cuánto. El aporte incluye una sesión de coaching 1 a 1 por mes con Juan.</p>
+        <p class="prose">Radicalmente accesible y sostenible en el tiempo. Vos elegís cuánto. Desde $50.000 incluye una sesión de coaching 1 a 1 por mes con Juan.</p>
       </div>
       <div class="ap" id="ap">
         <div class="ap-top">
@@ -1201,7 +1201,7 @@ footer .big em{color:var(--sky)}
           <input type="range" id="apRange" min="0" max="100000" step="5000" value="50000" aria-label="Elegí tu aporte mensual en pesos">
           <div class="ap-scale"><span><b>$0</b>presencia y escucha</span><span><b>$100.000</b>posibilidad de pago</span></div>
         </div>
-        <p class="ap-msg" id="apMsg" aria-live="polite">Es el aporte que sostiene el espacio.</p>
+        <p class="ap-msg" id="apMsg" aria-live="polite">Laboratorio + una sesión de coaching 1 a 1 por mes con Juan. Es el aporte que sostiene el espacio.</p>
         <p class="ap-nota"><span class="mono">Nota · Becas</span> Si hoy no podés aportar, tenés lugar igual. Si podés sumar de más, alguien más entra.</p>
       </div>
     </div>
@@ -2296,7 +2296,8 @@ footer .big em{color:var(--sky)}
   var FAQ = [
     { p: "¿Cuánto cuesta?", k: ["cuesta", "precio", "pagar", "plata", "aporte", "costo", "valor", "sale", "gratis", "$"], r: [
       "El aporte sugerido es de <em>$50.000</em> por mes, e incluye una sesión de coaching 1 a 1 por mes con Juan.",
-      "Pero vos elegís: desde $0 hasta $100.000. Si hoy no podés, venís igual. Y lo que sumás de más se vuelve una beca para otra persona.",
+      "Por menos de $50.000 tenés el laboratorio completo, sin la sesión 1 a 1.",
+      "Vos elegís: desde $0 hasta $100.000. Si hoy no podés, venís igual. Y lo que sumás de más se vuelve una beca para otra persona.",
       "Y si hoy no podés, sumate igual. Tu presencia y tu escucha también sostienen el jardín."
     ]},
     { p: "¿Cuánto tiempo me lleva?", k: ["tiempo", "horas", "dedicacion", "por semana", "cuanto dura", "duracion"], r: [
@@ -2428,9 +2429,9 @@ footer .big em{color:var(--sky)}
       msg.textContent = "Te sumás igual. Tu presencia y tu escucha también sostienen el jardín.";
     } else {
       out.textContent = fmt(v);
-      if (v < SUG) msg.textContent = "Gracias por sumarte con lo que podés. El fondo de becas sostiene la diferencia.";
-      else if (v === SUG) msg.textContent = "Es el aporte que sostiene el espacio.";
-      else msg.textContent = "Con lo que sumás de más, alguien más puede entrar becado.";
+      if (v < SUG) msg.textContent = "Laboratorio completo, sin la sesión 1 a 1 de coaching. Gracias por sumarte con lo que podés.";
+      else if (v === SUG) msg.textContent = "Laboratorio + una sesión de coaching 1 a 1 por mes con Juan. Es el aporte que sostiene el espacio.";
+      else msg.textContent = "Laboratorio + coaching 1 a 1 mensual. Con lo que sumás de más, alguien más puede entrar becado.";
     }
   }
   r.addEventListener("input", render);
