@@ -615,6 +615,18 @@ footer .big em{color:var(--sky)}
 .ap-msg{font-family:var(--f-display);font-style:italic;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.15;color:var(--mist);min-height:2.3em}
 .ap-nota{justify-self:start;max-width:46ch;font-size:.92rem;line-height:1.45;color:#C4D1F2;background:var(--night);border:1px dashed var(--sky);border-radius:16px;padding:12px 16px;transform:rotate(-.6deg)}
 .ap-nota .mono{display:block;font-size:.62rem;margin-bottom:4px}
+.ap-ses{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:20px}
+.ap-ses-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ap-ses-h .mono{color:var(--dim)}
+.ap-ses-h strong{font-family:var(--f-display);font-weight:400;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1;color:var(--sky)}
+.ap-ses-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,14px)}
+.ap-s{display:grid;justify-items:center;gap:8px;padding:16px 8px 12px;border:1px dashed rgba(141,176,255,.35);border-radius:20px;background:transparent;color:var(--dim);cursor:pointer;font:inherit;transition:background .35s,border-color .35s,transform .35s,color .35s}
+.ap-s svg{width:clamp(34px,6vw,46px);height:auto;opacity:.35;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.ap-s span{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
+.ap-s b{font-family:var(--f-display);font-weight:400;font-size:1.05rem;color:var(--mist)}
+.ap-s.on{background:var(--panel);border:1px solid var(--sky);color:var(--sky);transform:translateY(-3px)}
+.ap-s.on svg{opacity:1;transform:scale(1.12)}
+.ap-ses.cero .ap-ses-h strong{color:var(--dim)}
 .ap-frascos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .ap-fr{display:grid;justify-items:center;gap:8px;text-align:center}
 .ap-fr b{font-family:var(--f-mono);font-weight:400;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
@@ -1186,7 +1198,7 @@ footer .big em{color:var(--sky)}
       <div class="sec-head">
         <span class="mono">Economía del espacio</span>
         <h2>Hay distintas maneras <em>de sumarte.</em></h2>
-        <p class="prose">Radicalmente accesible y sostenible en el tiempo. Vos elegís cuánto. Con $50.000 sumás una sesión de coaching 1 a 1 por mes con Juan; con $100.000, cuatro (una por semana).</p>
+        <p class="prose">Radicalmente accesible y sostenible en el tiempo. Vos elegís cuánto. Desde $50.000 se suman sesiones de coaching 1 a 1: una por mes con $50.000, dos con $80.000, tres con $90.000 y cuatro con $100.000.</p>
       </div>
       <div class="ap" id="ap">
         <div class="ap-top">
@@ -1201,8 +1213,12 @@ footer .big em{color:var(--sky)}
           <input type="range" id="apRange" min="0" max="100000" step="5000" value="50000" aria-label="Elegí tu aporte mensual en pesos">
           <div class="ap-scale"><span><b>$0</b>presencia y escucha</span><span><b>$100.000</b>posibilidad de pago</span></div>
         </div>
-        <p class="ap-msg" id="apMsg" aria-live="polite">Laboratorio + una sesión de coaching 1 a 1 por mes con Juan. Es el aporte que sostiene el espacio.</p>
-        <p class="ap-nota"><span class="mono">Nota · Becas</span> Si hoy no podés aportar, tenés lugar igual. Si podés sumar de más, alguien más entra.</p>
+        <div class="ap-ses" id="apSes">
+          <div class="ap-ses-h"><span class="mono">Coaching 1 a 1 · por mes</span><strong id="apSesN">1 sesión</strong></div>
+          <div class="ap-ses-row"><button type="button" class="ap-s" data-v="50000"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 40c1-7 5-11 10-11s9 4 10 11M22 40c1-7 5-11 10-11s9 4 10 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sesión 1</span><b>$50.000</b></button><button type="button" class="ap-s" data-v="80000"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 40c1-7 5-11 10-11s9 4 10 11M22 40c1-7 5-11 10-11s9 4 10 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sesión 2</span><b>$80.000</b></button><button type="button" class="ap-s" data-v="90000"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 40c1-7 5-11 10-11s9 4 10 11M22 40c1-7 5-11 10-11s9 4 10 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sesión 3</span><b>$90.000</b></button><button type="button" class="ap-s" data-v="100000"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 40c1-7 5-11 10-11s9 4 10 11M22 40c1-7 5-11 10-11s9 4 10 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sesión 4</span><b>$100.000</b></button></div>
+        </div>
+        <p class="ap-msg" id="apMsg" aria-live="polite">Laboratorio + una sesión de coaching 1 a 1 por mes.</p>
+        <p class="ap-nota"><span class="mono">Nota · Becas</span> En cada cohorte hay becas disponibles. Si hoy no podés aportar, consultanos.</p>
       </div>
     </div>
   </section>
@@ -2295,9 +2311,9 @@ footer .big em{color:var(--sky)}
   ];
   var FAQ = [
     { p: "¿Cuánto cuesta?", k: ["cuesta", "precio", "pagar", "plata", "aporte", "costo", "valor", "sale", "gratis", "$"], r: [
-      "El aporte sugerido es de <em>$50.000</em> por mes, e incluye una sesión de coaching 1 a 1 por mes con Juan.",
-      "Con $100.000 son cuatro sesiones 1 a 1 por mes, una por semana. Por menos de $50.000 tenés el laboratorio completo, sin sesiones 1 a 1.",
-      "Vos elegís: desde $0 hasta $100.000. Si hoy no podés, venís igual. Y lo que sumás de más se vuelve una beca para otra persona.",
+      "El aporte sugerido es de <em>$50.000</em> por mes, e incluye una sesión de coaching 1 a 1 por mes.",
+      "Con $80.000 son dos sesiones 1 a 1 por mes, con $90.000 tres y con $100.000 cuatro, una por semana. Por menos de $50.000 tenés el laboratorio completo, sin sesiones 1 a 1.",
+      "Vos elegís: desde $0 hasta $100.000. En cada cohorte hay becas disponibles: si hoy no podés aportar, consultanos.",
       "Y si hoy no podés, sumate igual. Tu presencia y tu escucha también sostienen el jardín."
     ]},
     { p: "¿Cuánto tiempo me lleva?", k: ["tiempo", "horas", "dedicacion", "por semana", "cuanto dura", "duracion"], r: [
@@ -2429,12 +2445,21 @@ footer .big em{color:var(--sky)}
       msg.textContent = "Te sumás igual. Tu presencia y tu escucha también sostienen el jardín.";
     } else {
       out.textContent = fmt(v);
-      if (v < SUG) msg.textContent = "Laboratorio completo, sin la sesión 1 a 1 de coaching. Gracias por sumarte con lo que podés.";
-      else if (v === SUG) msg.textContent = "Laboratorio + una sesión de coaching 1 a 1 por mes con Juan. Es el aporte que sostiene el espacio.";
-      else if (v < MAX) msg.textContent = "Laboratorio + una sesión de coaching 1 a 1 por mes. Con lo que sumás de más, alguien más puede entrar becado.";
-      else msg.textContent = "Laboratorio + cuatro sesiones de coaching 1 a 1 por mes con Juan: una por semana. Y alguien más entra becado.";
+      var ses = v >= 100000 ? 4 : v >= 90000 ? 3 : v >= 80000 ? 2 : v >= SUG ? 1 : 0;
+      var txt = ["Laboratorio completo, sin sesiones 1 a 1 de coaching. Gracias por sumarte con lo que podés.",
+                 "Laboratorio + una sesión de coaching 1 a 1 por mes.",
+                 "Laboratorio + dos sesiones de coaching 1 a 1 por mes.",
+                 "Laboratorio + tres sesiones de coaching 1 a 1 por mes.",
+                 "Laboratorio + cuatro sesiones de coaching 1 a 1 por mes: una por semana."][ses];
+      if (v > SUG) txt += " Y con lo que sumás de más, alguien más puede entrar becado.";
+      msg.textContent = txt;
     }
+    var n = v >= 100000 ? 4 : v >= 90000 ? 3 : v >= 80000 ? 2 : v >= SUG ? 1 : 0;
+    document.querySelectorAll("#apSes .ap-s").forEach(function(b, i){ b.classList.toggle("on", i < n); });
+    document.getElementById("apSes").classList.toggle("cero", n === 0);
+    document.getElementById("apSesN").textContent = n === 0 ? "Sin sesiones" : n === 1 ? "1 sesión" : n + " sesiones";
   }
+  document.querySelectorAll("#apSes .ap-s").forEach(function(b){ b.addEventListener("click", function(){ r.value = b.dataset.v; render(); }); });
   r.addEventListener("input", render);
   render();
 })();
