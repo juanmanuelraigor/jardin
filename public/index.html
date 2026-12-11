@@ -1186,20 +1186,20 @@ footer .big em{color:var(--sky)}
       <div class="sec-head">
         <span class="mono">Economía del espacio</span>
         <h2>Hay distintas maneras <em>de sumarte.</em></h2>
-        <p class="prose">Radicalmente accesible y sostenible en el tiempo. Vos elegís cuánto.</p>
+        <p class="prose">Radicalmente accesible y sostenible en el tiempo. Vos elegís cuánto. El aporte incluye una sesión de coaching 1 a 1 por mes con Juan.</p>
       </div>
       <div class="ap" id="ap">
         <div class="ap-top">
           <div>
             <span class="mono">Tu aporte mensual</span>
-            <p class="ap-num"><output id="apOut" for="apRange">$35.000</output> <small>ARS / mes</small></p>
+            <p class="ap-num"><output id="apOut" for="apRange">$50.000</output> <small>ARS / mes</small></p>
           </div>
           <span class="ap-badge" id="apBadge">Sugerido</span>
         </div>
         <div class="ap-slider">
-          <span class="ap-mark" aria-hidden="true"><i></i>Sugerido $35.000</span>
-          <input type="range" id="apRange" min="0" max="70000" step="5000" value="35000" aria-label="Elegí tu aporte mensual en pesos">
-          <div class="ap-scale"><span><b>$0</b>presencia y escucha</span><span><b>$70.000</b>posibilidad de pago</span></div>
+          <span class="ap-mark" aria-hidden="true"><i></i>Sugerido $50.000</span>
+          <input type="range" id="apRange" min="0" max="100000" step="5000" value="50000" aria-label="Elegí tu aporte mensual en pesos">
+          <div class="ap-scale"><span><b>$0</b>presencia y escucha</span><span><b>$100.000</b>posibilidad de pago</span></div>
         </div>
         <p class="ap-msg" id="apMsg" aria-live="polite">Es el aporte que sostiene el espacio.</p>
         <p class="ap-nota"><span class="mono">Nota · Becas</span> Si hoy no podés aportar, tenés lugar igual. Si podés sumar de más, alguien más entra.</p>
@@ -1211,7 +1211,7 @@ footer .big em{color:var(--sky)}
   <section id="inscripcion">
     <div class="wrap insc">
       <div>
-        <span class="mono">Próxima cohorte · fecha a confirmar</span>
+        <span class="mono">Próxima cohorte · arranca el martes 22/12</span>
         <h2 style="margin-top:14px">Sumate <em>al jardín.</em></h2>
         <p class="prose" style="margin-top:18px">Dejanos tus datos y te escribimos para contarte cómo sigue. El aporte lo elegís vos.</p>
         <img class="firma" src="logo-jardin.png" alt="Jardín de Gente" width="737" height="125">
@@ -2295,8 +2295,8 @@ footer .big em{color:var(--sky)}
   ];
   var FAQ = [
     { p: "¿Cuánto cuesta?", k: ["cuesta", "precio", "pagar", "plata", "aporte", "costo", "valor", "sale", "gratis", "$"], r: [
-      "El aporte sugerido es de <em>$35.000</em> por mes.",
-      "Pero vos elegís: desde $0 hasta $70.000. Si hoy no podés, venís igual. Y lo que sumás de más se vuelve una beca para otra persona.",
+      "El aporte sugerido es de <em>$50.000</em> por mes, e incluye una sesión de coaching 1 a 1 por mes con Juan.",
+      "Pero vos elegís: desde $0 hasta $100.000. Si hoy no podés, venís igual. Y lo que sumás de más se vuelve una beca para otra persona.",
       "Y si hoy no podés, sumate igual. Tu presencia y tu escucha también sostienen el jardín."
     ]},
     { p: "¿Cuánto tiempo me lleva?", k: ["tiempo", "horas", "dedicacion", "por semana", "cuanto dura", "duracion"], r: [
@@ -2330,8 +2330,8 @@ footer .big em{color:var(--sky)}
       "Se aprende <em>haciendo y conversando.</em>"
     ]},
     { p: "¿Cuándo empieza?", k: ["cuando", "empieza", "fecha", "inicio", "arranca", "comienza", "proxima"], r: [
-      "La fecha de la próxima cohorte está por confirmarse.",
-      "Dejá tus datos y te avisamos primero."
+      "La próxima cohorte arranca el <em>martes 22 de diciembre.</em>",
+      "Dejá tus datos y te escribimos para reservarte el lugar."
     ]}
   ];
   var HOLA = { k: ["hola", "buenas", "que tal", "como estas", "gerardo"], r: ["¡Hola, hola! Acá estoy, con el bigote peinado.", "Preguntame lo que quieras sobre el laboratorio."] };
@@ -2415,7 +2415,7 @@ footer .big em{color:var(--sky)}
 (function(){
   var r = document.getElementById("apRange"); if (!r) return;
   var box = document.getElementById("ap"), out = document.getElementById("apOut"), badge = document.getElementById("apBadge"), msg = document.getElementById("apMsg");
-  var SUG = 35000, MAX = 70000;
+  var SUG = 50000, MAX = 100000;
   function fmt(n){ return "$" + n.toLocaleString("es-AR"); }
   function render(){
     var v = +r.value;
