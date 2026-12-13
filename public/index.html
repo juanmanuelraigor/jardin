@@ -402,6 +402,7 @@ footer .big em{color:var(--sky)}
 .tst{opacity:.25;transition:opacity .5s}
 .tst.on{opacity:1}
 
+
 /* REVELADO AL SCROLLEAR */
 .rv{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
 @keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
@@ -894,6 +895,56 @@ footer .big em{color:var(--sky)}
   td::before{content:attr(data-l);display:block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:2px}
   td:nth-child(2)::before{color:var(--dim)}
 }
+/* ===== Prueba: piezas visuales de la landing de Jorge, en azul ===== */
+.tinte{position:relative;overflow:hidden;isolation:isolate;background:var(--night)}
+.tinte > img,.tinte > video{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.55) contrast(1.05)}
+.tinte::before{content:"";position:absolute;inset:0;z-index:1;background:#1E3FA8;mix-blend-mode:color;opacity:.9;pointer-events:none}
+.tinte::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 70% 30%,rgba(141,176,255,.18),transparent 60%)}
+/* Portada con video */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(92vh,860px);display:flex;align-items:center}
+.hero > .wrap{width:100%}
+.hero-bg{position:absolute;inset:0;z-index:-1}
+.hero-bg .tinte{position:absolute;inset:0}
+.hero-bg::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,rgba(7,13,36,.94) 0%,rgba(7,13,36,.72) 42%,rgba(7,13,36,.15) 75%),linear-gradient(0deg,var(--night) 0%,transparent 28%)}
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.hero .dish{display:none}
+.hero h1,.hero-lead{text-shadow:0 2px 24px rgba(7,13,36,.6)}
+/* Dupla con el Testigo: foto + tarjeta */
+.duo-t{display:block;padding:0;background:none;border:0;border-radius:0;position:relative}
+.duo-foto{border-radius:28px;border:1px solid var(--line);aspect-ratio:16/9;max-height:620px;width:100%}
+.duo-foto img{transform:scale(1.04);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.duo-t.in .duo-foto img{transform:scale(1)}
+.duo-card{position:relative;z-index:4;margin:clamp(-140px,-12vw,-60px) clamp(12px,5vw,64px) 0;background:rgba(14,26,63,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:end}
+.duo-card .duo-txt h3{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.duo-sems{display:grid;gap:12px}
+.duo-sems .fila{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.duo-sems .fila span{display:grid;justify-items:center;gap:6px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;color:var(--dim)}
+.duo-sems .fila i{width:100%;max-width:20px;aspect-ratio:1;border-radius:50%;border:1px solid var(--sky);background:var(--night);transition:background .5s,box-shadow .5s;transition-delay:calc(var(--k)*.12s + .4s)}
+.duo-t.in .duo-sems .fila i{background:var(--sky);box-shadow:0 0 14px rgba(141,176,255,.6)}
+.duo-sems .hand{font-family:var(--f-display);font-style:italic;font-size:1.3rem;color:var(--mist)}
+@media (max-width:760px){.duo-card{grid-template-columns:minmax(0,1fr);margin-inline:10px}.duo-foto{aspect-ratio:4/3}}
+/* Recorrido: tarjetas de fases con foto */
+.rc-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);margin-block:clamp(28px,4vw,48px) clamp(20px,3vw,32px)}
+.rc-card{position:relative;border:1px solid var(--line);border-radius:24px;aspect-ratio:4/5;cursor:pointer;padding:0;color:inherit;font:inherit;text-align:left;transition:transform .35s,border-color .35s,box-shadow .35s}
+.rc-card:hover{transform:translateY(-6px);border-color:rgba(141,176,255,.55)}
+.rc-card.on{border-color:var(--sky);box-shadow:0 0 0 1px var(--sky),0 18px 48px -18px rgba(61,107,229,.7)}
+.rc-card .tinte{position:absolute;inset:0;border-radius:inherit}
+.rc-card .tinte img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rc-card:hover .tinte img{transform:scale(1.06)}
+.rc-card .txt{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,1.8vw,22px);background:linear-gradient(0deg,rgba(7,13,36,.95) 0%,rgba(7,13,36,.35) 55%,transparent 75%);border-radius:inherit}
+.rc-card .num{font-family:var(--f-display);font-style:italic;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1;color:var(--mist)}
+.rc-card .r{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.rc-card h3{font-size:clamp(1.3rem,2.1vw,1.9rem);margin-top:6px}
+.rc-card p{color:#C4D1F2;font-size:.9rem;line-height:1.35;margin-top:6px}
+@media (max-width:900px){.rc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Entrada y salida al scrollear */
+.rvx{opacity:0;transform:translateY(42px) scale(.985);filter:blur(4px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s;transition-delay:var(--d,0s)}
+.rvx.in{opacity:1;transform:none;filter:none}
+.hero .rvx{transform:translateY(24px)}
+@media (prefers-reduced-motion:reduce){.rvx{opacity:1!important;transform:none!important;filter:none!important;transition:none}.duo-foto img{transform:none}}
+
+.rc-fases{display:none}
+.rc-cards + .rc-scroll{margin-top:8px}
 </style>
 
 
@@ -914,13 +965,16 @@ footer .big em{color:var(--sky)}
 <!-- ================= MOMENTO 1: EL JUEGO ================= -->
 <main id="laboratorio" role="tabpanel" aria-labelledby="t-laboratorio">
   <header class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="tinte"><video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="img/lab/poster-hero.webp"><source src="img/lab/hero.mp4" type="video/mp4"></video></div>
+    </div>
     <div class="wrap">
       <div>
-        <p class="mono">Colectivo · 8 semanas · virtual</p>
-        <h1 style="margin-top:18px">Laboratorio <em>de futuros</em></h1>
-        <p class="hero-sub">Jardín <em>de gente</em></p>
-        <p class="hero-lead">Salí del piloto automático. Recuperá tu atención. <span>Ensayá el futuro que querés habitar</span>, junto a otras personas.</p>
-        <div class="hero-cta">
+        <p class="mono rvx" style="--d:.05s">Colectivo · 8 semanas · virtual</p>
+        <h1 class="rvx" style="margin-top:18px;--d:.15s">Laboratorio <em>de futuros</em></h1>
+        <p class="hero-sub rvx" style="--d:.3s">Jardín <em>de gente</em></p>
+        <p class="hero-lead rvx" style="--d:.42s">Salí del piloto automático. Recuperá tu atención. <span>Ensayá el futuro que querés habitar</span>, junto a otras personas.</p>
+        <div class="hero-cta rvx" style="--d:.55s">
           <a class="btn" href="#inscripcion" data-go="laboratorio" data-anchor="inscripcion">Quiero sumarme</a>
           <a class="btn line" href="#manifiesto-breve" data-go="laboratorio" data-anchor="manifiesto-breve">Leer el manifiesto</a>
         </div>
@@ -1095,34 +1149,17 @@ footer .big em{color:var(--sky)}
       </div>
 
       <div class="duo-t">
-        <div class="duo-txt">
-          <span class="mono">Tu Testigo · de principio a fin</span>
-          <h3>Una dupla <em>hasta el final.</em></h3>
-          <p>Una llamada de 40 minutos por semana. Preguntas honestas, escucha sin juicio y nada de consejos apurados.</p>
+        <figure class="duo-foto tinte rvx" style="margin:0"><img src="img/lab/telefonos.webp" srcset="img/lab/telefonos-900.webp 900w, img/lab/telefonos.webp 1600w" sizes="(max-width:760px) 100vw, 1120px" alt="Dos teléfonos antiguos con los cables entrelazados y un brote en un frasco entre ellos" loading="lazy" width="1600" height="900"></figure>
+        <div class="duo-card rvx" style="--d:.15s">
+          <div class="duo-txt">
+            <span class="mono">Tu Testigo · de principio a fin</span>
+            <h3>Una dupla <em>hasta el final.</em></h3>
+            <p>Una llamada de 40 minutos por semana. Preguntas honestas, escucha sin juicio y nada de consejos apurados.</p>
+          </div>
+          <div class="duo-sems" aria-label="Una llamada con tu Testigo en cada una de las 8 semanas">
+            <div class="fila" aria-hidden="true"><span><i style="--k:0"></i>S1</span><span><i style="--k:1"></i>S2</span><span><i style="--k:2"></i>S3</span><span><i style="--k:3"></i>S4</span><span><i style="--k:4"></i>S5</span><span><i style="--k:5"></i>S6</span><span><i style="--k:6"></i>S7</span><span><i style="--k:7"></i>S8</span></div>
+          </div>
         </div>
-        <svg class="duo-svg" viewBox="0 0 600 250" role="img" aria-label="Vos y tu Testigo, conectados por una conversación de ida y vuelta, con una llamada cada una de las 8 semanas.">
-          <path id="duoArriba" d="M150 105 Q300 20 450 105" fill="none" stroke="#8DB0FF" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 6"/>
-          <path d="M450 105 Q300 190 150 105" fill="none" stroke="#8DB0FF" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 6"/>
-          <circle class="duo-luz" r="6"/>
-          <circle class="duo-onda o1" cx="110" cy="105" r="44"/>
-          <circle class="duo-onda o2" cx="490" cy="105" r="44"/>
-          <circle cx="110" cy="105" r="44" fill="#8DB0FF"/>
-          <circle cx="490" cy="105" r="44" fill="#0E1A3F" stroke="#D6E2FF" stroke-width="2"/>
-          <g fill="#070D24"><circle cx="110" cy="92" r="12"/><path d="M86 130 Q110 104 134 130Z"/></g>
-          <g fill="#D6E2FF"><circle cx="490" cy="92" r="12"/><path d="M466 130 Q490 104 514 130Z"/></g>
-          <text x="110" y="172" text-anchor="middle">VOS</text>
-          <text x="490" y="172" text-anchor="middle">TESTIGO</text>
-          <g class="duo-sem">
-            <g><circle cx="180" cy="222" r="9"/><text x="180" y="245">S1</text></g>
-            <g><circle cx="214" cy="222" r="9"/><text x="214" y="245">S2</text></g>
-            <g><circle cx="248" cy="222" r="9"/><text x="248" y="245">S3</text></g>
-            <g><circle cx="282" cy="222" r="9"/><text x="282" y="245">S4</text></g>
-            <g><circle cx="316" cy="222" r="9"/><text x="316" y="245">S5</text></g>
-            <g><circle cx="350" cy="222" r="9"/><text x="350" y="245">S6</text></g>
-            <g><circle cx="384" cy="222" r="9"/><text x="384" y="245">S7</text></g>
-            <g><circle cx="418" cy="222" r="9"/><text x="418" y="245">S8</text></g>
-          </g>
-        </svg>
       </div>
 
       <div class="puente2" id="puente2">
@@ -1138,11 +1175,13 @@ footer .big em{color:var(--sky)}
 
   <section id="recorrido" class="tras-puente">
     <div class="wrap rc">
-      <div class="rc-head">
+      <div class="rc-head rvx">
         <span class="mono">El recorrido</span>
         <h2>Ocho semanas, <em>paso a paso.</em></h2>
         <p>Primero observamos, después imaginamos, ensayamos y cosechamos. Tu Testigo te acompaña todas las semanas.</p>
       </div>
+
+      <div class="rc-cards" id="rcCards" role="group" aria-label="Las cuatro fases"></div>
 
       <div class="rc-scroll">
         <div class="rc-tl">
@@ -2014,6 +2053,14 @@ footer .big em{color:var(--sky)}
 
   var semanaActiva = 0, faseBtns = [], semBtns = [], timer = null;
 
+  var cardsEl = document.getElementById("rcCards"), cardBtns = [];
+  if (cardsEl) FASES.forEach(function(f, i){
+    var c = document.createElement("button");
+    c.type = "button"; c.className = "rc-card rvx"; c.style.setProperty("--d", (i * 0.12) + "s");
+    c.innerHTML = '<div class="tinte"><img src="img/lab/fase-' + (i + 1) + '.webp" alt="" loading="lazy" width="800" height="1000"></div><div class="txt"><span class="num">0' + (i + 1) + '</span><div><span class="r">' + f.r + '</span><h3>' + f.n + '</h3><p>' + f.v + '</p></div></div>';
+    c.addEventListener("click", function(){ set(i * 2); });
+    cardsEl.appendChild(c); cardBtns.push(c);
+  });
   FASES.forEach(function(f, i){
     var b = document.createElement("button");
     b.type = "button"; b.className = "rc-fase";
@@ -2046,6 +2093,7 @@ footer .big em{color:var(--sky)}
       b.setAttribute("aria-pressed", i === semanaActiva ? "true" : "false");
     });
     faseBtns.forEach(function(b, i){ b.setAttribute("aria-pressed", i === fase ? "true" : "false"); });
+    cardBtns.forEach(function(c, i){ c.classList.toggle("on", i === fase); c.setAttribute("aria-pressed", i === fase ? "true" : "false"); });
     meta.textContent = "Semana " + (semanaActiva + 1) + " / 8 · " + FASES[fase].n;
     prev.disabled = semanaActiva === 0;
     next.disabled = semanaActiva === 7;
@@ -2613,4 +2661,15 @@ footer .big em{color:var(--sky)}
 })();
 </script>
 
+<script>
+/* ---------- Entrada y salida al scrollear (prueba) ---------- */
+(function(){
+  var els = document.querySelectorAll(".rvx, .duo-t");
+  if (!("IntersectionObserver" in window) || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)){ els.forEach(function(e){ e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function(ents){ ents.forEach(function(e){ e.target.classList.toggle("in", e.isIntersecting); }); }, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  els.forEach(function(e){ io.observe(e); });
+  var v = document.getElementById("heroVid");
+  if (v){ var pl = v.play(); if (pl && pl.catch) pl.catch(function(){}); }
+})();
+</script>
 </body></html>
