@@ -945,6 +945,44 @@ footer .big em{color:var(--sky)}
 
 .rc-fases{display:none}
 .rc-cards + .rc-scroll{margin-top:8px}
+
+/* Scroll a tope: escena fija y en tres actos */
+.manif{position:relative;isolation:isolate;overflow:clip}
+.scr-osc ~ *{position:relative;z-index:1}
+.scr-osc{position:absolute;top:0;bottom:0;left:-100vw;right:-100vw;z-index:0;background:radial-gradient(ellipse at 50% 60%,rgba(2,4,13,.55),#02040D 70%);opacity:var(--osc,0);pointer-events:none}
+.scr-track{height:260vh;position:relative}
+.scr{position:sticky;top:clamp(64px,10vh,110px)}
+.scr-notis{position:absolute;left:10px;right:10px;top:30px;z-index:2;display:grid;gap:6px}
+.scr-notis div{background:rgba(214,226,255,.95);color:#070D24;border-radius:12px;padding:8px 10px;font-size:11px;line-height:1.25;box-shadow:0 8px 20px rgba(0,0,0,.45);animation:notiIn .35s cubic-bezier(.3,1.4,.5,1) both}
+.scr-notis b{display:block;font-size:9px;font-family:var(--f-mono);letter-spacing:.08em;color:#C0304A}
+@keyframes notiIn{from{transform:translateY(-120%) scale(.9);opacity:0}}
+.scr-glitch{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(214,226,255,.12) 0 2px,transparent 2px 4px),#050A1C}
+.scr.colapso .scr-glitch{animation:glitch .9s steps(3) infinite}
+@keyframes glitch{0%{opacity:.15;transform:translateX(0)}30%{opacity:.85;transform:translateX(-3px)}55%{opacity:.25;transform:translateX(4px)}80%{opacity:.95;transform:none}100%{opacity:.4}}
+.scr-tel{transition:border-color .6s,box-shadow .6s,transform .8s}
+.scr.colapso .scr-tel{border-color:#FF6F86;box-shadow:0 0 0 6px rgba(255,111,134,.12),0 30px 80px -20px rgba(255,111,134,.45)}
+.scr.calma .scr-tel{transform:translateY(10px) scale(.97)}
+.scr-time{display:flex;align-items:baseline;gap:8px;margin:0}
+.scr-time .mono{font-size:.6rem;color:var(--dim)}
+.scr-time b{font-family:var(--f-mono);font-weight:400;font-size:.95rem;color:var(--mist);transition:color .4s}
+.scr.colapso .scr-time b{color:#FF6F86}
+#perPlanta .pl-tallo{stroke-dasharray:1;stroke-dashoffset:var(--pl,1)}
+#perPlanta .pl-hoja{transform-box:fill-box;transform-origin:50% 100%;transform:scale(var(--hj,0));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#perPlanta .pl-halo{opacity:var(--halo,0)}
+#perCel,#perLuzC{transition:opacity .6s}
+.scr-calma p{font-size:1.6rem}
+@media (max-width:640px){
+  .scr-track{height:240vh}
+  .scr{top:92px}
+  .scr-time{white-space:nowrap}.scr-time .mono{font-size:.52rem}.scr-time b{font-size:.8rem}
+  .scr-esc{flex-direction:row;align-items:flex-end;gap:10px}
+  .scr-tel{width:150px;height:300px;border-radius:26px;padding:8px}
+  .scr-pant{border-radius:20px}
+  .scr-per{width:150px}
+  .scr-notis div{font-size:9px;padding:6px 8px}
+  .scr-calma p{font-size:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){.scr-track{height:auto}.scr{position:static}.scr.colapso .scr-glitch{animation:none}}
 </style>
 
 
@@ -1043,12 +1081,15 @@ footer .big em{color:var(--sky)}
         <h2>En defensa de la soberanía cognitiva, de la creatividad <em>y del derecho a soñar.</em></h2>
         <p class="manif-sub">Que lo que pensás, deseás e imaginás no lo decida un algoritmo ni la urgencia de otros.</p>
       </div>
+      <div class="scr-osc" id="scrOsc" aria-hidden="true"></div>
+      <div class="scr-track" id="scrTrack">
       <figure class="scr" id="scr" aria-label="Una persona scrollea su celular a toda velocidad y su energía se va agotando. Cuando el scroll se frena y llega la pausa, la energía vuelve y brota una planta.">
         <div class="scr-esc">
           <div class="scr-tel" aria-hidden="true">
             <div class="scr-pant">
               <div class="scr-feed" id="scrFeed"></div>
-              <div class="scr-noti" id="scrNoti"></div>
+              <div class="scr-notis" id="scrNoti"></div>
+              <div class="scr-glitch" aria-hidden="true"></div>
               <span class="scr-dedo"></span>
               <div class="scr-calma">
                 <svg viewBox="0 0 60 80"><path pathLength="1" d="M30 78 C30 60 28 44 30 26" fill="none" stroke="#D6E2FF" stroke-width="2.4" stroke-linecap="round"/><path class="hj h1" d="M30 32 C20 30 12 22 12 12 C22 13 29 21 30 32Z" fill="#8DB0FF"/><path class="hj h2" d="M30 28 C40 26 48 18 48 8 C38 9 31 17 30 28Z" fill="#8DB0FF"/></svg>
@@ -1058,9 +1099,17 @@ footer .big em{color:var(--sky)}
           </div>
           <div class="scr-per" aria-hidden="true">
             <div class="scr-bat"><span class="mono">Energía</span><div class="bat"><i id="scrBatFill"></i></div><b id="scrBatPct">100%</b></div>
+            <p class="scr-time"><span class="mono">Tiempo en pantalla</span><b id="scrTime">0 min</b></p>
             <svg viewBox="0 0 240 400" id="scrPer">
               <defs><radialGradient id="perLuz" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8DB0FF" stop-opacity=".55"/><stop offset="1" stop-color="#8DB0FF" stop-opacity="0"/></radialGradient></defs>
               <ellipse cx="130" cy="384" rx="90" ry="8" fill="#070D24"/>
+              <g id="perPlanta" fill="none" stroke-linecap="round">
+                <circle cx="214" cy="300" r="70" fill="url(#perLuz)" class="pl-halo"/>
+                <path class="pl-tallo" pathLength="1" d="M214 382 C212 350 218 320 212 286 C208 262 214 246 214 232" stroke="#D6E2FF" stroke-width="3"/>
+                <path class="pl-hoja" d="M213 300 C196 300 184 288 182 270 C200 270 211 282 213 300Z" fill="#8DB0FF"/>
+                <path class="pl-hoja" d="M214 270 C232 270 244 258 246 240 C228 240 216 252 214 270Z" fill="#8DB0FF"/>
+                <path class="pl-hoja" d="M214 240 C204 232 200 220 204 208 C214 214 218 226 214 240Z" fill="#D6E2FF"/>
+              </g>
               <g stroke="#8DB0FF" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"><line x1="112" y1="318" x2="104" y2="380"/><line x1="160" y1="318" x2="168" y2="380"/></g>
               <rect x="98" y="306" width="74" height="12" rx="6" fill="#1E3478" stroke="#8DB0FF" stroke-opacity=".6"/>
               <g id="perPiernas" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1085,6 +1134,7 @@ footer .big em{color:var(--sky)}
         </div>
         <figcaption class="scr-cap" id="scrCap">Scrolleando <b>a tope</b></figcaption>
       </figure>
+      </div>
       <figure class="ojo" id="ojo" aria-label="Un ojo que se abre y, en su pupila, un brote con raíces de luz.">
         <svg viewBox="0 0 1000 500" aria-hidden="true">
           <defs>
@@ -2514,12 +2564,13 @@ footer .big em{color:var(--sky)}
 </script>
 
 <script>
-/* ---------- Manifiesto: alguien scrolleando a tope ---------- */
+/* ---------- Manifiesto: alguien scrolleando a tope (escena fija, tres actos) ---------- */
 (function(){
-  var fig = document.getElementById("scr"); if (!fig) return;
-  var feed = document.getElementById("scrFeed"), noti = document.getElementById("scrNoti"), cap = document.getElementById("scrCap");
-  var bat = fig.querySelector(".scr-bat"), batFill = document.getElementById("scrBatFill"), batPct = document.getElementById("scrBatPct");
+  var fig = document.getElementById("scr"), track = document.getElementById("scrTrack"); if (!fig || !track) return;
+  var feed = document.getElementById("scrFeed"), notis = document.getElementById("scrNoti"), cap = document.getElementById("scrCap"), osc = document.getElementById("scrOsc");
+  var bat = fig.querySelector(".scr-bat"), batFill = document.getElementById("scrBatFill"), batPct = document.getElementById("scrBatPct"), tiempo = document.getElementById("scrTime");
   var cuerpo = document.getElementById("perCuerpo"), cabeza = document.getElementById("perCabeza"), cara = document.getElementById("perCara"), ojo = document.getElementById("perOjo"), zz = document.getElementById("perZ"), luz = document.getElementById("perLuzC");
+  var brazo = document.getElementById("perBrazo"), cel = document.getElementById("perCel"), planta = document.getElementById("perPlanta");
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var cols = ["#3D6BE5", "#8DB0FF", "#C0304A", "#F2C46B", "#6B4FD8", "#2BB3A3"];
   function card(i){
@@ -2537,51 +2588,65 @@ footer .big em{color:var(--sky)}
   }
   for (var r = 0; r < 2; r++) for (var i = 0; i < 12; i++) feed.appendChild(card(i));
   var NOTIS = [["URGENTE", "Respondé antes de las 18."], ["OFERTA", "Solo por hoy: 70% off."], ["GRUPO DEL TRABAJO", "37 mensajes nuevos"], ["RECORDATORIO", "Te faltan 4 tareas."], ["TENDENCIA", "Todos están hablando de esto"], ["NO TE PIERDAS", "Mirá lo que publicó…"]];
-  var y = 0, last = 0, notiT = 0, ni = 0, vis = false, estado = "", e = 1;
-  function vel(){
-    var vh = innerHeight, rf = fig.getBoundingClientRect(), c = rf.top + rf.height / 2;
-    return 1 - Math.max(0, Math.min(1, (vh * .64 - c) / (vh * .22)));
+  var BRAZO_CEL = "M136 202 C120 230 108 246 92 240 L72 212", BRAZO_REPOSO = "M136 202 C128 232 126 262 128 288 L158 296";
+  function cl(v){ return Math.max(0, Math.min(1, v)); }
+  function lerp(a, b, t){ return a + (b - a) * t; }
+  var y = 0, last = 0, notiT = 0, ni = 0, vis = false, acto = "", e = 1;
+
+  function prog(){
+    var r = track.getBoundingClientRect(), total = r.height - fig.offsetHeight;
+    return total > 0 ? cl((-r.top + innerHeight * .1) / total) : 1;
   }
-  function persona(){
-    var s = 1 - e;
-    cuerpo.setAttribute("transform", "rotate(" + (-s * 16).toFixed(2) + " 140 300)");
-    cabeza.setAttribute("transform", "rotate(" + (-s * 26).toFixed(2) + " 140 186)");
+  function pintar(p){
+    // Acto 1 (0–.55): scroll a tope · Acto 2 (.55–.7): colapso · Acto 3 (.7–1): calma
+    var a1 = cl(p / .55), calma = cl((p - .72) / .2);
+    var nuevo = p < .55 ? "rapido" : p < .7 ? "colapso" : "calma";
+    e = nuevo === "calma" ? lerp(.01, 1, calma) : Math.max(.01, 1 - a1 * .99);
+    if (nuevo !== acto){
+      acto = nuevo;
+      fig.classList.toggle("colapso", acto === "colapso");
+      fig.classList.toggle("calma", acto === "calma");
+      if (acto !== "rapido") notis.innerHTML = "";
+    }
+    var s = 1 - e, dormido = acto === "colapso", baja = acto === "calma" && calma > .15;
+    cuerpo.setAttribute("transform", "rotate(" + (-s * (dormido ? 20 : 16)).toFixed(2) + " 140 300)");
+    cabeza.setAttribute("transform", "rotate(" + (acto === "calma" ? lerp(-26, 6, calma) : -s * 28).toFixed(2) + " 140 186)");
     var mix = function(a, b){ return Math.round(b + (a - b) * e); };
-    cara.setAttribute("fill", "rgb(" + mix(141, 75) + "," + mix(176, 90) + "," + mix(255, 140) + ")");
+    cara.setAttribute("fill", "rgb(" + mix(141, 60) + "," + mix(176, 74) + "," + mix(255, 120) + ")");
     ojo.setAttribute("d", e < .3 ? "M116 152 L124 152" : "M116 150 L124 150");
     ojo.setAttribute("stroke-width", e < .3 ? 1.6 : 3);
-    zz.setAttribute("opacity", e < .18 && estado !== "calma" ? .9 : 0);
-    luz.setAttribute("opacity", estado === "calma" ? 0 : 1);
+    zz.setAttribute("opacity", dormido ? .9 : 0);
+    brazo.setAttribute("d", baja ? BRAZO_REPOSO : BRAZO_CEL);
+    cel.style.opacity = baja ? 0 : 1;
+    luz.style.opacity = acto === "calma" ? 0 : (.5 + a1 * .5);
+    planta.style.setProperty("--pl", (1 - cl((calma - .2) / .5)).toFixed(3));
+    planta.style.setProperty("--hj", calma > .55 ? 1 : 0);
+    planta.style.setProperty("--halo", cl((calma - .4) / .5).toFixed(2));
+    osc.style.setProperty("--osc", (acto === "calma" ? (1 - calma) * .9 : a1 * .9).toFixed(3));
     var pct = Math.max(1, Math.round(e * 100));
     batFill.style.width = pct + "%"; batPct.textContent = pct + "%";
     bat.classList.toggle("baja", e < .5 && e >= .15); bat.classList.toggle("vacia", e < .15);
+    var min = Math.round(Math.pow(acto === "calma" ? 1 : cl(p / .7), 1.6) * 227);
+    tiempo.textContent = min < 60 ? min + " min" : Math.floor(min / 60) + " h " + (min % 60) + " min";
+    cap.innerHTML = acto === "calma" ? "Volvió tu energía. <b style=\"color:#7BE0A0\">Recuperá tu atención ↓</b>" : acto === "colapso" ? "<b>Sin energía.</b> ¿Hace cuánto que estás acá?" : (a1 < .5 ? "Scrolleando…" : "Scrolleando <b>a tope</b>");
+    return acto === "rapido" ? .4 + a1 * 1.1 : acto === "colapso" ? .15 : 0;
   }
   function frame(t){
     var dt = Math.min(50, t - (last || t)); last = t;
-    var v = reduce ? 0 : vel(), half = feed.scrollHeight / 2;
+    var p = prog(), v = pintar(p), half = feed.scrollHeight / 2;
     y = (y + v * 2.4 * dt) % half;
     feed.style.transform = "translateY(" + (-y).toFixed(1) + "px)";
-    feed.style.filter = v > .4 ? "blur(" + ((v - .4) * 3).toFixed(2) + "px)" : "none";
-    var enVista = fig.getBoundingClientRect().top < innerHeight * .75;
-    if (v > .02){ if (enVista) e = Math.max(.01, e - dt / 1000 * .1 * (.4 + v)); }
-    else e = Math.min(1, e + dt / 1000 * .5);
-    var nuevo = v <= .02 ? "calma" : v < .4 ? "lento" : "rapido";
-    if (nuevo !== estado){
-      estado = nuevo;
-      fig.classList.toggle("calma", nuevo === "calma"); fig.classList.toggle("lento", nuevo === "lento");
+    feed.style.filter = v > .7 ? "blur(" + ((v - .7) * 3.5).toFixed(2) + "px)" : "none";
+    if (acto === "rapido" && t - notiT > Math.max(380, 1300 - p * 1800)){
+      notiT = t; var n = NOTIS[ni++ % NOTIS.length], d = document.createElement("div");
+      d.innerHTML = "<b>" + n[0] + "</b>" + n[1]; notis.insertBefore(d, notis.firstChild);
+      while (notis.children.length > 3) notis.removeChild(notis.lastChild);
     }
-    cap.innerHTML = estado === "calma" ? "Recuperá tu atención ↓" : estado === "lento" ? "Se empieza a frenar…" : (e < .15 ? "Scrolleando <b>a tope</b> · sin energía" : "Scrolleando <b>a tope</b>");
-    if (v > .4 && t - notiT > 1300){
-      notiT = t; var n = NOTIS[ni++ % NOTIS.length];
-      noti.innerHTML = "<b>" + n[0] + "</b>" + n[1]; noti.classList.add("on");
-      setTimeout(function(){ noti.classList.remove("on"); }, 950);
-    }
-    persona();
     if (vis) requestAnimationFrame(frame);
   }
-  if (reduce){ estado = "calma"; fig.classList.add("calma"); e = 1; persona(); cap.textContent = "Recuperá tu atención ↓"; return; }
+  if (reduce){ pintar(1); return; }
   if (!("IntersectionObserver" in window)){ vis = true; requestAnimationFrame(frame); return; }
-  new IntersectionObserver(function(es){ es.forEach(function(en){ var was = vis; vis = en.isIntersecting; if (vis && !was){ last = 0; requestAnimationFrame(frame); } }); }, { rootMargin: "200px 0px" }).observe(fig);
+  new IntersectionObserver(function(es){ es.forEach(function(en){ var was = vis; vis = en.isIntersecting; if (vis && !was){ last = 0; requestAnimationFrame(frame); } }); }, { rootMargin: "200px 0px" }).observe(track);
 })();
 </script>
 
