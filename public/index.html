@@ -1040,6 +1040,8 @@ footer .big em{color:var(--sky)}
 .fd-txt{display:flex;flex-direction:column;justify-content:center}
 .fd-nav{margin-top:32px}
 @media (max-width:760px){.fd-txt{justify-content:flex-start}}
+.fd-preg{list-style:none;display:grid;gap:10px;font-size:clamp(1.15rem,1.9vw,1.4rem)}
+.fd-preg li{margin:0}
 </style>
 
 
@@ -1121,8 +1123,8 @@ footer .big em{color:var(--sky)}
             <h3 class="fd-h" id="fdH"></h3>
             <p class="fd-v"></p>
             <p class="fd-cuento"></p>
-            <p class="fd-preg-t">La pregunta de esta etapa</p>
-            <p class="fd-preg"></p>
+            <p class="fd-preg-t">Preguntas que exploramos</p>
+            <ul class="fd-preg"></ul>
             <div class="fd-nav"><button type="button" class="fd-prev">← Fase anterior</button><button type="button" class="fd-next">Fase siguiente →</button></div>
           </div>
         </div>
@@ -2163,14 +2165,14 @@ footer .big em{color:var(--sky)}
   var CUENTO = [
     "Antes de cambiar, mirar. Esta etapa es para ver el piloto automático: a dónde se te van el tiempo, la atención y la energía sin que lo elijas. Todavía no hay nada que corregir, solo darte cuenta.",
     "Del registro pasamos a imaginar. El futuro no es uno solo: hay uno probable, varios posibles y uno que deseás. Acá abrimos el abanico y elegís hacia dónde querés que crezca tu vida.",
-    "El futuro se ensaya en el presente. Llevás lo imaginado a un gesto chico y concreto, y lo probás en tu vida real. No es una meta que cumplir: es un experimento para ver qué pasa.",
+    "El futuro se ensaya en el presente. Llevás lo imaginado a un gesto chico y concreto, y lo probás en tu vida real. Lo importante no es cumplirlo, sino estar atento a lo que emerge de ese movimiento: qué cambia, qué se abre, qué te muestra.",
     "Recogemos lo que brotó, y también lo que no. Lo personal se vuelve aprendizaje colectivo, y te vas con lo que te sirve para seguir sembrando."
   ];
   var PREGUNTA = [
-    "¿En qué se te va la energía sin que lo elijas?",
-    "Si nada cambiara, ¿cómo sería tu vida dentro de un año?",
-    "¿Qué cambio chico podrías probar esta semana?",
-    "¿Qué te llevás, y qué querés seguir cuidando?"
+    ["¿En qué se te va la energía sin que lo elijas?", "¿Qué urgencias ajenas manejan tu agenda?", "¿Dónde te gana el piloto automático?"],
+    ["Si nada cambiara, ¿cómo sería tu vida dentro de un año?", "¿Qué futuro te gustaría habitar?", "¿Qué área de tu vida está pidiendo más lugar?"],
+    ["¿Qué cambio chico podrías probar durante 3 a 7 días?", "¿Qué emerge cuando lo hacés?", "¿Qué notás en vos y a tu alrededor?", "¿Qué esperabas, qué pasó y desde qué supuestos lo hiciste?"],
+    ["¿Qué brotó, y qué no?", "¿Qué aprendiste de lo que no salió como esperabas?", "¿Qué te llevás, y qué querés seguir cuidando?"]
   ];
   var SEMANAS = [
     { hito: "Inicio", enc: true, q: "¿En qué se te va la energía sin que lo elijas?",
@@ -2211,7 +2213,7 @@ footer .big em{color:var(--sky)}
     dlg.querySelector(".fd-h").textContent = f.n;
     dlg.querySelector(".fd-v").textContent = f.v;
     dlg.querySelector(".fd-cuento").textContent = CUENTO[i];
-    dlg.querySelector(".fd-preg").textContent = PREGUNTA[i];
+    dlg.querySelector(".fd-preg").innerHTML = PREGUNTA[i].map(function(q){ return "<li>" + esc(q) + "</li>"; }).join("");
     dlg.querySelector(".fd-prev").disabled = i === 0;
     dlg.querySelector(".fd-next").disabled = i === FASES.length - 1;
     dlg.querySelector(".fd-txt").scrollTop = 0;
