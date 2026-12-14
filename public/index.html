@@ -1095,6 +1095,71 @@ footer .big em{color:var(--sky)}
     </div>
   </section>
 
+  <section id="recorrido">
+    <div class="wrap rc">
+      <div class="rc-head rvx">
+        <span class="mono">El recorrido</span>
+        <h2>Ocho semanas, <em>paso a paso.</em></h2>
+        <p>Primero observamos, después imaginamos, ensayamos y cosechamos. Tu Testigo te acompaña todas las semanas.</p>
+      </div>
+
+      <div class="rc-cards" id="rcCards" role="group" aria-label="Las cuatro fases"></div>
+      <dialog class="fase-dlg" id="faseDlg" aria-labelledby="fdH">
+        <div class="fd-in">
+          <figure class="fd-foto"><img class="fd-img" src="img/lab/fase-1.webp" alt="" width="800" height="1000"><span class="fd-num">01</span></figure>
+          <div class="fd-txt">
+            <button type="button" class="fd-x" aria-label="Cerrar">✕</button>
+            <span class="fd-r"></span>
+            <h3 class="fd-h" id="fdH"></h3>
+            <p class="fd-v"></p>
+            <p class="fd-cuento"></p>
+            <div class="fd-sems"></div>
+            <p class="fd-testigo">Todas las semanas, una llamada de 40 minutos con tu Testigo.</p>
+            <div class="fd-nav"><button type="button" class="fd-prev">← Fase anterior</button><button type="button" class="fd-next">Fase siguiente →</button></div>
+          </div>
+        </div>
+      </dialog>
+
+      <div class="rc-scroll">
+        <div class="rc-tl">
+          <div class="rc-fases" id="rcFases" role="group" aria-label="Fases del laboratorio"></div>
+          <div class="rc-sems" id="rcSems" role="group" aria-label="Elegir semana">
+            <div class="rc-base" aria-hidden="true"></div>
+            <div class="rc-bar" id="rcBar" aria-hidden="true"></div>
+          </div>
+          <div class="rc-tes" aria-hidden="true">
+            <span>40'</span><span>40'</span><span>40'</span><span>40'</span><span>40'</span><span>40'</span><span>40'</span><span>40'</span>
+          </div>
+          <p class="mono rc-tes-l">Testigo semanal · 40 minutos en dupla, del principio al fin</p>
+        </div>
+      </div>
+
+      <div class="rc-panel" aria-live="polite">
+        <div class="rc-izq">
+          <span class="mono" id="rcMeta">Semana 1 / 8 · Mapeo de inercia</span>
+          <p class="rc-q" id="rcQ">¿En qué se te va la energía sin que lo elijas?</p>
+          <p class="rc-nota">La pregunta para conversar con tu Testigo.</p>
+        </div>
+        <div class="rc-der">
+          <span class="mono">Qué pasa esta semana</span>
+          <ul class="rc-list" id="rcList"></ul>
+          <div class="rc-nav">
+            <button class="toggle" type="button" id="rcPrev">← Anterior</button>
+            <button class="toggle" type="button" id="rcNext">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rc-pie">
+        <div class="rc-ley">
+          <span><i class="f"></i>Encuentro grupal en vivo</span>
+          <span><i></i>Semana con tu Testigo</span>
+        </div>
+        <a class="btn" href="#inscripcion" data-go="laboratorio" data-anchor="inscripcion">Quiero sumarme</a>
+      </div>
+    </div>
+  </section>
+
   <section id="charla" class="band">
     <div class="wrap">
       <div class="sec-head">
@@ -1272,70 +1337,6 @@ footer .big em{color:var(--sky)}
     </div>
   </section>
 
-  <section id="recorrido" class="tras-puente">
-    <div class="wrap rc">
-      <div class="rc-head rvx">
-        <span class="mono">El recorrido</span>
-        <h2>Ocho semanas, <em>paso a paso.</em></h2>
-        <p>Primero observamos, después imaginamos, ensayamos y cosechamos. Tu Testigo te acompaña todas las semanas.</p>
-      </div>
-
-      <div class="rc-cards" id="rcCards" role="group" aria-label="Las cuatro fases"></div>
-      <dialog class="fase-dlg" id="faseDlg" aria-labelledby="fdH">
-        <div class="fd-in">
-          <figure class="fd-foto"><img class="fd-img" src="img/lab/fase-1.webp" alt="" width="800" height="1000"><span class="fd-num">01</span></figure>
-          <div class="fd-txt">
-            <button type="button" class="fd-x" aria-label="Cerrar">✕</button>
-            <span class="fd-r"></span>
-            <h3 class="fd-h" id="fdH"></h3>
-            <p class="fd-v"></p>
-            <p class="fd-cuento"></p>
-            <div class="fd-sems"></div>
-            <p class="fd-testigo">Todas las semanas, una llamada de 40 minutos con tu Testigo.</p>
-            <div class="fd-nav"><button type="button" class="fd-prev">← Fase anterior</button><button type="button" class="fd-next">Fase siguiente →</button></div>
-          </div>
-        </div>
-      </dialog>
-
-      <div class="rc-scroll">
-        <div class="rc-tl">
-          <div class="rc-fases" id="rcFases" role="group" aria-label="Fases del laboratorio"></div>
-          <div class="rc-sems" id="rcSems" role="group" aria-label="Elegir semana">
-            <div class="rc-base" aria-hidden="true"></div>
-            <div class="rc-bar" id="rcBar" aria-hidden="true"></div>
-          </div>
-          <div class="rc-tes" aria-hidden="true">
-            <span>40'</span><span>40'</span><span>40'</span><span>40'</span><span>40'</span><span>40'</span><span>40'</span><span>40'</span>
-          </div>
-          <p class="mono rc-tes-l">Testigo semanal · 40 minutos en dupla, del principio al fin</p>
-        </div>
-      </div>
-
-      <div class="rc-panel" aria-live="polite">
-        <div class="rc-izq">
-          <span class="mono" id="rcMeta">Semana 1 / 8 · Mapeo de inercia</span>
-          <p class="rc-q" id="rcQ">¿En qué se te va la energía sin que lo elijas?</p>
-          <p class="rc-nota">La pregunta para conversar con tu Testigo.</p>
-        </div>
-        <div class="rc-der">
-          <span class="mono">Qué pasa esta semana</span>
-          <ul class="rc-list" id="rcList"></ul>
-          <div class="rc-nav">
-            <button class="toggle" type="button" id="rcPrev">← Anterior</button>
-            <button class="toggle" type="button" id="rcNext">Siguiente →</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="rc-pie">
-        <div class="rc-ley">
-          <span><i class="f"></i>Encuentro grupal en vivo</span>
-          <span><i></i>Semana con tu Testigo</span>
-        </div>
-        <a class="btn" href="#inscripcion" data-go="laboratorio" data-anchor="inscripcion">Quiero sumarme</a>
-      </div>
-    </div>
-  </section>
 
   <section class="manif-cierre">
     <div class="wrap">
