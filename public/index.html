@@ -737,7 +737,8 @@ footer .big em{color:var(--sky)}
 .p2-pl.on .semilla{opacity:.35}
 .p2-pl .brillo{opacity:0;transition:opacity .6s}
 .p2-pl.on .brillo{opacity:1}
-#manifiesto-breve{border-bottom:0;padding-bottom:0}
+#manifiesto-breve{border-bottom:0}
+#testigo{border-top:0}
 @media (max-width:600px){.p2-svg text{font-size:19px}}
 #recorrido.tras-puente{padding-top:clamp(32px,5vw,56px);background:var(--deep)}
 #recorrido.tras-puente .rc-panel,#recorrido.tras-puente .rc-fase:not([aria-pressed="true"]){background:var(--night)}
@@ -1159,6 +1160,45 @@ footer .big em{color:var(--sky)}
     </div>
   </section>
 
+  <section class="manif" id="testigo">
+    <div class="wrap">
+      <div class="puente" id="puente">
+        <svg class="pu-svg" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
+          <path class="pu-l" id="puA" pathLength="1" d="M300 0 C300 40 296 70 300 110"/>
+          <path class="pu-l" id="puB" pathLength="1" d="M300 250 C302 280 300 300 300 312 C300 330 240 342 150 360"/>
+          <path class="pu-l" id="puC" pathLength="1" d="M300 312 C300 330 360 342 450 360"/>
+          <circle class="pu-gota" r="3.4" style="offset-path:path('M300 0 C300 40 296 70 300 110');animation-delay:0s"/>
+          <circle class="pu-gota" r="2.6" style="offset-path:path('M300 0 C300 40 296 70 300 110');animation-delay:.6s"/>
+          <circle class="pu-gota g2" r="3" style="offset-path:path('M300 250 C302 280 300 300 300 312 C300 330 240 342 150 360');animation-delay:.3s"/>
+          <circle class="pu-gota g2" r="3" style="offset-path:path('M300 312 C300 330 360 342 450 360');animation-delay:.9s"/>
+        </svg>
+        <p class="pu-frase" id="puFrase">Lo que querés que crezca, <em>no lo regás solo.</em></p>
+      </div>
+
+      <div class="duo-t">
+        <figure class="duo-foto tinte rvx" style="margin:0"><video id="duoVid" autoplay muted loop playsinline preload="metadata" poster="img/lab/telefonos-poster.webp" aria-label="Dos teléfonos antiguos con los cables entrelazados; entre ellos, un brote en un frasco que crece"><source src="img/lab/telefonos.mp4" type="video/mp4"></video></figure>
+        <div class="duo-card rvx" style="--d:.15s">
+          <div class="duo-txt">
+            <span class="mono">Tu Testigo · de principio a fin</span>
+            <h3>Una dupla <em>hasta el final.</em></h3>
+            <p>Una llamada de 40 minutos por semana. Preguntas honestas, escucha sin juicio y nada de consejos apurados.</p>
+          </div>
+          <div class="duo-sems" aria-label="Una llamada con tu Testigo en cada una de las 8 semanas">
+            <div class="fila" aria-hidden="true"><span><i style="--k:0"></i>S1</span><span><i style="--k:1"></i>S2</span><span><i style="--k:2"></i>S3</span><span><i style="--k:3"></i>S4</span><span><i style="--k:4"></i>S5</span><span><i style="--k:5"></i>S6</span><span><i style="--k:6"></i>S7</span><span><i style="--k:7"></i>S8</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="puente2" id="puente2">
+        <p class="p2-frase">Semana a semana, <em>algo crece.</em></p>
+        <svg class="p2-svg" viewBox="0 0 800 210" aria-hidden="true">
+          <line x1="20" y1="170" x2="780" y2="170" stroke="#8DB0FF" stroke-opacity=".35" stroke-dasharray="3 6"/>
+          <g id="p2Plantas"></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
   <section id="charla" class="band">
     <div class="wrap">
       <div class="sec-head">
@@ -1298,40 +1338,6 @@ footer .big em{color:var(--sky)}
           <p class="ask">¿Cuál querés que crezca?</p>
         </figcaption>
       </figure>
-      <div class="puente" id="puente">
-        <svg class="pu-svg" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
-          <path class="pu-l" id="puA" pathLength="1" d="M300 0 C300 40 296 70 300 110"/>
-          <path class="pu-l" id="puB" pathLength="1" d="M300 250 C302 280 300 300 300 312 C300 330 240 342 150 360"/>
-          <path class="pu-l" id="puC" pathLength="1" d="M300 312 C300 330 360 342 450 360"/>
-          <circle class="pu-gota" r="3.4" style="offset-path:path('M300 0 C300 40 296 70 300 110');animation-delay:0s"/>
-          <circle class="pu-gota" r="2.6" style="offset-path:path('M300 0 C300 40 296 70 300 110');animation-delay:.6s"/>
-          <circle class="pu-gota g2" r="3" style="offset-path:path('M300 250 C302 280 300 300 300 312 C300 330 240 342 150 360');animation-delay:.3s"/>
-          <circle class="pu-gota g2" r="3" style="offset-path:path('M300 312 C300 330 360 342 450 360');animation-delay:.9s"/>
-        </svg>
-        <p class="pu-frase" id="puFrase">Lo que querés que crezca, <em>no lo regás solo.</em></p>
-      </div>
-
-      <div class="duo-t">
-        <figure class="duo-foto tinte rvx" style="margin:0"><video id="duoVid" autoplay muted loop playsinline preload="metadata" poster="img/lab/telefonos-poster.webp" aria-label="Dos teléfonos antiguos con los cables entrelazados; entre ellos, un brote en un frasco que crece"><source src="img/lab/telefonos.mp4" type="video/mp4"></video></figure>
-        <div class="duo-card rvx" style="--d:.15s">
-          <div class="duo-txt">
-            <span class="mono">Tu Testigo · de principio a fin</span>
-            <h3>Una dupla <em>hasta el final.</em></h3>
-            <p>Una llamada de 40 minutos por semana. Preguntas honestas, escucha sin juicio y nada de consejos apurados.</p>
-          </div>
-          <div class="duo-sems" aria-label="Una llamada con tu Testigo en cada una de las 8 semanas">
-            <div class="fila" aria-hidden="true"><span><i style="--k:0"></i>S1</span><span><i style="--k:1"></i>S2</span><span><i style="--k:2"></i>S3</span><span><i style="--k:3"></i>S4</span><span><i style="--k:4"></i>S5</span><span><i style="--k:5"></i>S6</span><span><i style="--k:6"></i>S7</span><span><i style="--k:7"></i>S8</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="puente2" id="puente2">
-        <p class="p2-frase">Semana a semana, <em>algo crece.</em></p>
-        <svg class="p2-svg" viewBox="0 0 800 210" aria-hidden="true">
-          <line x1="20" y1="170" x2="780" y2="170" stroke="#8DB0FF" stroke-opacity=".35" stroke-dasharray="3 6"/>
-          <g id="p2Plantas"></g>
-        </svg>
-      </div>
 
     </div>
   </section>
