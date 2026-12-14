@@ -991,7 +991,7 @@ footer .big em{color:var(--sky)}
 .hero-bg .tinte::before,.hero-bg .tinte::after{display:none}
 .rc-card .tinte::before,.duo-foto.tinte::before,.rc-card .tinte::after,.duo-foto.tinte::after{display:none}
 .duo-foto{position:relative}
-.duo-sonido{position:absolute;z-index:6;top:16px;right:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(214,226,255,.35);background:rgba(7,13,36,.72);backdrop-filter:blur(8px);color:var(--mist);font:500 .82rem/1 var(--f-body,inherit);cursor:pointer}
+.duo-sonido{display:none;position:absolute;z-index:6;top:16px;right:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(214,226,255,.35);background:rgba(7,13,36,.72);backdrop-filter:blur(8px);color:var(--mist);font:500 .82rem/1 var(--f-body,inherit);cursor:pointer}
 .duo-sonido:hover{background:rgba(7,13,36,.9)}
 .duo-sonido:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 
@@ -1248,7 +1248,7 @@ footer .big em{color:var(--sky)}
       </div>
 
       <div class="duo-t">
-        <figure class="duo-foto tinte rvx" style="margin:0"><video id="duoVid" muted playsinline preload="metadata" poster="img/lab/telefonos-poster.webp" aria-label="Dos teléfonos antiguos con los cables entrelazados; entre ellos, un brote en un frasco que crece"><source src="img/lab/telefonos.mp4" type="video/mp4"></video></figure>
+        <figure class="duo-foto tinte rvx" style="margin:0"><video id="duoVid" autoplay muted loop playsinline preload="metadata" poster="img/lab/telefonos-poster.webp" aria-label="Dos teléfonos antiguos con los cables entrelazados; entre ellos, un brote en un frasco que crece"><source src="img/lab/telefonos.mp4" type="video/mp4"></video></figure>
         <div class="duo-card rvx" style="--d:.15s">
           <div class="duo-txt">
             <span class="mono">Tu Testigo · de principio a fin</span>
@@ -2840,31 +2840,12 @@ footer .big em{color:var(--sky)}
 })();
 </script>
 <script>
-/* Dupla: el brote crece cada vez que llegás a la sección (con sonido si se puede) */
+/* Dupla: loop visual, sin sonido; se pausa cuando no está en pantalla */
 (function(){
   var v = document.getElementById("duoVid"); if (!v) return;
-  var fig = v.parentNode, btn = document.createElement("button");
-  btn.type = "button"; btn.className = "duo-sonido"; btn.textContent = "🔊 Escuchar";
-  fig.appendChild(btn);
-  var quiereSonido = true;
-  function sincronizar(){ btn.textContent = v.muted ? "🔊 Escuchar" : "🔇 Silenciar"; }
-  function reproducir(){
-    v.currentTime = 0; v.muted = !quiereSonido;
-    var p = v.play();
-    if (p && p.catch) p.catch(function(){ v.muted = true; sincronizar(); v.play().catch(function(){}); });
-    sincronizar();
-  }
-  btn.addEventListener("click", function(){
-    quiereSonido = v.muted; v.muted = !quiereSonido; sincronizar();
-    if (quiereSonido && (v.paused || v.ended)){ v.currentTime = 0; v.play().catch(function(){}); }
-  });
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches){ v.muted = true; sincronizar(); return; }
-  if (!("IntersectionObserver" in window)){ reproducir(); return; }
-  var dentro = false;
-  new IntersectionObserver(function(es){ es.forEach(function(e){
-    if (e.isIntersecting && e.intersectionRatio > .45){ if (!dentro){ dentro = true; reproducir(); } }
-    else if (!e.isIntersecting){ dentro = false; v.pause(); }
-  }); }, { threshold: [0, .45] }).observe(v);
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches){ v.removeAttribute("autoplay"); v.pause(); return; }
+  if (!("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }).observe(v);
 })();
 </script>
 </body></html>
