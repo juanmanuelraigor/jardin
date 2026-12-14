@@ -1099,7 +1099,7 @@ footer .big em{color:var(--sky)}
       </div>
       <figure class="tx-tv">
         <div class="tx-screen">
-          <iframe src="https://www.youtube-nocookie.com/embed/u5j3XUSj13g?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Gerardo explica el Laboratorio de Futuros" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe id="ytGerardo" src="https://www.youtube-nocookie.com/embed/u5j3XUSj13g?rel=0&amp;modestbranding=1&amp;playsinline=1&amp;enablejsapi=1" title="Gerardo explica el Laboratorio de Futuros" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
       </figure>
     </div>
@@ -2864,6 +2864,55 @@ footer .big em{color:var(--sky)}
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches){ v.removeAttribute("autoplay"); v.pause(); return; }
   if (!("IntersectionObserver" in window)) return;
   new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }).observe(v);
+})();
+</script>
+<script>
+/* ---------- Pixel: acciones para armar públicos ---------- */
+(function(){
+  var hecho = {};
+  function px(nombre, datos, repetible){
+    if (!repetible && hecho[nombre]) return; hecho[nombre] = true;
+    try { if (window.fbq) fbq("trackCustom", nombre, datos || {}); } catch(_){}
+  }
+  window.__px = px;
+  // Video de Gerardo (YouTube): inicio, 50 % y completo
+  var yt = document.getElementById("ytGerardo");
+  if (yt){
+    var tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){
+      if (prev) try { prev(); } catch(_){}
+      var timer = null;
+      var pl = new YT.Player("ytGerardo", { events: { onStateChange: function(e){
+        if (e.data === 1){
+          px("VideoGerardo_inicio");
+          clearInterval(timer);
+          timer = setInterval(function(){
+            var d = pl.getDuration(), t = pl.getCurrentTime(); if (!d) return;
+            if (t / d >= .5) px("VideoGerardo_50");
+            if (t / d >= .95) px("VideoGerardo_completo");
+          }, 1000);
+        } else { clearInterval(timer); if (e.data === 0) px("VideoGerardo_completo"); }
+      } } });
+    };
+  }
+  // Preguntó algo a Gerardo en el chat
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.closest && t.closest(".ch-opts button")) px("PreguntoGerardo");
+    if (t.closest && t.closest(".rc-card")) px("VerFase", { fase: (t.closest(".rc-card").querySelector("h3") || {}).textContent || "" }, true);
+    if (t.closest && t.closest('[data-go="manifiesto"]')) px("LeyoManifiesto");
+  }, true);
+  var chForm = document.getElementById("chForm");
+  if (chForm) chForm.addEventListener("submit", function(){ px("PreguntoGerardo"); }, true);
+  // Llegó a la sección de inscripción o a la del precio
+  if ("IntersectionObserver" in window){
+    [["inscripcion", "VioInscripcion"], ["aporte", "VioPrecio"]].forEach(function(par){
+      var el = document.getElementById(par[0]); if (!el) return;
+      var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ px(par[1]); io.disconnect(); } }); }, { rootMargin: "0px 0px -40% 0px" });
+      io.observe(el);
+    });
+  }
 })();
 </script>
 </body></html>
