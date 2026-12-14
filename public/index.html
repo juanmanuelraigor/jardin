@@ -994,6 +994,44 @@ footer .big em{color:var(--sky)}
 .duo-sonido{position:absolute;z-index:6;top:16px;right:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(214,226,255,.35);background:rgba(7,13,36,.72);backdrop-filter:blur(8px);color:var(--mist);font:500 .82rem/1 var(--f-body,inherit);cursor:pointer}
 .duo-sonido:hover{background:rgba(7,13,36,.9)}
 .duo-sonido:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+
+/* Ventana de cada fase */
+.rc-card::after{content:"Ver más +";position:absolute;z-index:6;top:16px;right:16px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);background:rgba(7,13,36,.6);border:1px solid rgba(214,226,255,.3);border-radius:999px;padding:6px 10px;opacity:.85;transition:opacity .3s,background .3s}
+.rc-card:hover::after{opacity:1;background:rgba(7,13,36,.85)}
+.fase-dlg{padding:0;border:1px solid var(--line);border-radius:28px;background:var(--night);color:var(--mist,#E8EEFF);width:min(1080px,94vw);max-height:90vh;overflow:hidden}
+.fase-dlg::backdrop{background:rgba(2,4,13,.78);backdrop-filter:blur(6px)}
+.fase-dlg[open]{animation:fdIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes fdIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.fd-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);max-height:90vh}
+.fd-foto{margin:0;position:relative;min-height:0}
+.fd-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.fd-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,var(--night))}
+.fd-num{position:absolute;top:22px;left:26px;z-index:1;font-family:var(--f-display);font-style:italic;font-size:3.4rem;line-height:1;color:#F6EEDC;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.fd-txt{position:relative;overflow-y:auto;padding:clamp(28px,4vw,52px) clamp(22px,4vw,52px) 32px}
+.fd-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;font-size:1rem;cursor:pointer}
+.fd-r{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.fd-h{font-size:clamp(2rem,4vw,3rem);line-height:1.05;margin:.3em 0 .2em}
+.fd-v{color:var(--sky);font-family:var(--f-display);font-style:italic;font-size:1.25rem;margin:0 0 1em}
+.fd-cuento{font-size:1.02rem;line-height:1.65;color:#D6E2FF;margin:0 0 1.4em}
+.fd-sems{display:grid;gap:14px}
+.fd-sem{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(214,226,255,.03)}
+.fd-sem-t{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.fd-sem-t em{font-family:var(--f-display);text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--sky)}
+.fd-q{font-family:var(--f-display);font-style:italic;font-size:1.15rem;line-height:1.35;margin:0 0 8px;color:#F6EEDC}
+.fd-sem ul{margin:0;padding-left:1.1em;color:#C4D1F2;font-size:.92rem;line-height:1.5}
+.fd-testigo{margin:18px 0 0;font-size:.9rem;color:var(--dim)}
+.fd-nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.fd-nav button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:.9rem;cursor:pointer}
+.fd-nav button:hover:not(:disabled){border-color:var(--sky)}
+.fd-nav button:disabled{opacity:.35;cursor:default}
+.fd-x:focus-visible,.fd-nav button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+@media (max-width:760px){
+  .fase-dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+  .fd-in{grid-template-columns:minmax(0,1fr);max-height:100dvh;height:100dvh;grid-template-rows:auto minmax(0,1fr)}
+  .fd-foto{height:30vh}
+  .fd-foto::after{background:linear-gradient(0deg,var(--night),transparent 50%)}
+}
+@media (prefers-reduced-motion:reduce){.fase-dlg[open]{animation:none}}
 </style>
 
 
@@ -1243,6 +1281,21 @@ footer .big em{color:var(--sky)}
       </div>
 
       <div class="rc-cards" id="rcCards" role="group" aria-label="Las cuatro fases"></div>
+      <dialog class="fase-dlg" id="faseDlg" aria-labelledby="fdH">
+        <div class="fd-in">
+          <figure class="fd-foto"><img class="fd-img" src="img/lab/fase-1.webp" alt="" width="800" height="1000"><span class="fd-num">01</span></figure>
+          <div class="fd-txt">
+            <button type="button" class="fd-x" aria-label="Cerrar">✕</button>
+            <span class="fd-r"></span>
+            <h3 class="fd-h" id="fdH"></h3>
+            <p class="fd-v"></p>
+            <p class="fd-cuento"></p>
+            <div class="fd-sems"></div>
+            <p class="fd-testigo">Todas las semanas, una llamada de 40 minutos con tu Testigo.</p>
+            <div class="fd-nav"><button type="button" class="fd-prev">← Fase anterior</button><button type="button" class="fd-next">Fase siguiente →</button></div>
+          </div>
+        </div>
+      </dialog>
 
       <div class="rc-scroll">
         <div class="rc-tl">
@@ -2093,6 +2146,12 @@ footer .big em{color:var(--sky)}
     { r: "Semanas 5–6", n: "Mini-prototipos", v: "Ensayar cambios chicos en la vida real." },
     { r: "Semanas 7–8", n: "Cosecha", v: "Compartir lo aprendido en grupo." }
   ];
+  var CUENTO = [
+    "Antes de cambiar nada, miramos. Durante dos semanas registrás, sin juzgarte, a dónde se te van el tiempo, la atención y la energía: tres preguntas, dos minutos por día. No se trata de corregirte, sino de ver el piloto automático en acción. Lo que aparece suele sorprender.",
+    "Con lo que mostró el registro, abrimos el juego. Si nada cambiara, ¿dónde estarías en un año? ¿Y qué futuro te gustaría habitar? Trazás tu cono de futuros entre hoy y lo que deseás, y elegís qué área de tu vida está pidiendo más lugar: el cuerpo, los vínculos, el trabajo, la creatividad.",
+    "Acá el futuro deja de ser una idea. Diseñás un cambio chico, una acción semilla, y lo probás en tu vida real durante 3 a 7 días. No es una meta que cumplir: es un ensayo. Después lo mirás con tu Testigo: qué esperabas, qué pasó y desde qué supuestos lo hiciste.",
+    "Nos juntamos a cosechar: qué brotó, qué no y qué sigue. Lo que aprendiste de lo que no salió como esperabas vale tanto como lo que salió. Lo personal se vuelve aprendizaje colectivo, y te llevás las herramientas para seguir usándolas cuando el laboratorio termine."
+  ];
   var SEMANAS = [
     { hito: "Inicio", enc: true, q: "¿En qué se te va la energía sin que lo elijas?",
       pasa: ["Encuentro de apertura: armamos juntos los acuerdos del campo social.", "Te asignamos tu Testigo.", "Empezás a registrar, sin juzgar, a dónde va tu tiempo y tu atención."] },
@@ -2119,9 +2178,41 @@ footer .big em{color:var(--sky)}
     var c = document.createElement("button");
     c.type = "button"; c.className = "rc-card rvx"; c.style.setProperty("--d", (i * 0.12) + "s");
     c.innerHTML = '<div class="tinte"><img src="img/lab/fase-' + (i + 1) + '.webp" alt="" loading="lazy" width="800" height="1000"></div><div class="txt"><span class="num">0' + (i + 1) + '</span><div><span class="r">' + f.r + '</span><h3>' + f.n + '</h3><p>' + f.v + '</p></div></div>';
-    c.addEventListener("click", function(){ set(i * 2); });
+    c.addEventListener("click", function(){ set(i * 2); abrirFase(i); });
     cardsEl.appendChild(c); cardBtns.push(c);
   });
+  var dlg = document.getElementById("faseDlg"), faseAbierta = 0;
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]; }); }
+  function pintarFase(i){
+    faseAbierta = i; var f = FASES[i], a = SEMANAS[i * 2], b = SEMANAS[i * 2 + 1];
+    dlg.querySelector(".fd-img").src = "img/lab/fase-" + (i + 1) + ".webp";
+    dlg.querySelector(".fd-num").textContent = "0" + (i + 1);
+    dlg.querySelector(".fd-r").textContent = f.r;
+    dlg.querySelector(".fd-h").textContent = f.n;
+    dlg.querySelector(".fd-v").textContent = f.v;
+    dlg.querySelector(".fd-cuento").textContent = CUENTO[i];
+    dlg.querySelector(".fd-sems").innerHTML = [a, b].map(function(w, k){
+      var n = i * 2 + k + 1;
+      return '<div class="fd-sem"><p class="fd-sem-t">Semana ' + n + (w.hito ? ' · <em>' + esc(w.hito) + '</em>' : '') + '</p>' +
+        '<p class="fd-q">' + esc(w.q) + '</p><ul>' + w.pasa.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+    dlg.querySelector(".fd-prev").disabled = i === 0;
+    dlg.querySelector(".fd-next").disabled = i === FASES.length - 1;
+    dlg.querySelector(".fd-txt").scrollTop = 0;
+  }
+  function abrirFase(i){
+    if (!dlg) return; pintarFase(i);
+    if (dlg.showModal){ if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+    document.documentElement.style.overflow = "hidden";
+  }
+  if (dlg){
+    dlg.addEventListener("close", function(){ document.documentElement.style.overflow = ""; if (cardBtns[faseAbierta]) cardBtns[faseAbierta].focus(); });
+    dlg.querySelector(".fd-x").addEventListener("click", function(){ dlg.close(); });
+    dlg.querySelector(".fd-prev").addEventListener("click", function(){ if (faseAbierta > 0){ pintarFase(faseAbierta - 1); set(faseAbierta * 2); } });
+    dlg.querySelector(".fd-next").addEventListener("click", function(){ if (faseAbierta < FASES.length - 1){ pintarFase(faseAbierta + 1); set(faseAbierta * 2); } });
+    dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", function(e){ if (e.key === "ArrowRight") dlg.querySelector(".fd-next").click(); if (e.key === "ArrowLeft") dlg.querySelector(".fd-prev").click(); });
+  }
   FASES.forEach(function(f, i){
     var b = document.createElement("button");
     b.type = "button"; b.className = "rc-fase";
