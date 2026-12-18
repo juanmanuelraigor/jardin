@@ -225,7 +225,7 @@ textarea.half{flex:none;min-height:110px}
         <button class="btn ghost" id="dl" style="flex:1">Guardar archivo</button>
         <button class="btn ghost" id="copy" style="flex:1">Copiar</button>
       </div>
-      <p class="small" id="msg" aria-live="polite">¿Preferís otra vía? <a id="wa" href="https://wa.me/" target="_blank" rel="noopener" style="color:var(--gold)">WhatsApp</a> o <a id="mail" href="mailto:juanmanuel@jardindegente.com" style="color:var(--gold)">tu mail</a></p>
+      <p class="small" id="msg" aria-live="polite">¿Preferís otra vía? <a id="wa" href="https://wa.me/" target="_blank" rel="noopener" style="color:var(--gold)">WhatsApp</a> o <a id="mail" href="mailto:juanmanuel@jardindegente.com" target="_blank" rel="noopener" style="color:var(--gold)">tu mail</a></p>
     </div>
     <div class="nav"><button class="btn ghost" data-go="1" style="flex:1">Editar mis respuestas</button></div>
     <p class="small">Martes 22/12 · 19 h · el link del encuentro te llega por WhatsApp</p>
@@ -279,7 +279,8 @@ function text(){
 }
 function links(){
   const t=text(),who=st.f.name||"alguien de la cohorte";
-  $("mail").href=`mailto:${MAIL}?subject=${encodeURIComponent("Antes del martes · "+who)}&body=${encodeURIComponent(t)}`;
+  const su=encodeURIComponent("Antes del martes · "+who),bo=encodeURIComponent(t);
+  $("mail").href=/Android|iPhone|iPad/i.test(navigator.userAgent)?`mailto:${MAIL}?subject=${su}&body=${bo}`:`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${su}&body=${bo}`;
   $("wa").href=`https://wa.me/?text=${encodeURIComponent(t)}`;
 }
 
@@ -308,7 +309,7 @@ function start(d){
   const say=t=>{$("msg").textContent=t};
   $("send").addEventListener("click",async()=>{
     const b=$("send");if(b.disabled)return;
-    if(b.dataset.fb){location.href=$("mail").href;return}
+    if(b.dataset.fb){window.open($("mail").href,"_blank")||(location.href=$("mail").href);return}
     if(!done()){say("Todavía está vacío: completá algo antes de enviar.");return}
     b.disabled=true;b.textContent="Enviando…";
     try{
