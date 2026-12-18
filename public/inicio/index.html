@@ -308,14 +308,17 @@ function start(d){
   const say=t=>{$("msg").textContent=t};
   $("send").addEventListener("click",async()=>{
     const b=$("send");if(b.disabled)return;
+    if(b.dataset.fb){location.href=$("mail").href;return}
     if(!done()){say("Todavía está vacío: completá algo antes de enviar.");return}
     b.disabled=true;b.textContent="Enviando…";
     try{
-      const f=st.f,r=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Antes del martes · "+(f.name||"alguien de la cohorte"),_template:"box",_captcha:"false",Nombre:f.name||"—",Edad:f.age||"—","Dónde vive":f.place||"—",[Q[0]]:st.a[0]||"—",[Q[1]]:st.a[1]||"—",[Q[2]]:st.a[2]||"—",[Q[3]]:st.a[3]||"—"})});
+      const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+      const f=st.f,r=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Antes del martes · "+(f.name||"alguien de la cohorte"),_template:"box",_captcha:"false",Nombre:f.name||"—",Edad:f.age||"—","Dónde vive":f.place||"—",[Q[0]]:st.a[0]||"—",[Q[1]]:st.a[1]||"—",[Q[2]]:st.a[2]||"—",[Q[3]]:st.a[3]||"—"})});
+      clearTimeout(to);
       const j=await r.json().catch(()=>({}));
       if(!r.ok||j.success===false||j.success==="false")throw 0;
       st.sent=true;save();b.textContent="Enviado ✓";say("Le llegó a Juanma. Nos vemos el martes.");
-    }catch(e){b.disabled=false;b.textContent="Probar de nuevo";say("No se pudo enviar. Probá con «Guardar archivo» o por WhatsApp.")}
+    }catch(e){b.disabled=false;b.textContent="Enviar por mail";say("No salió directo. Tocá de nuevo y se abre tu mail con todo escrito, o mandalo por WhatsApp.");b.dataset.fb="1"}
   });
   $("dl").addEventListener("click",()=>{
     try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text()],{type:"text/plain;charset=utf-8"}));a.download="antes-del-martes"+(st.f.name?"-"+st.f.name.toLowerCase().replace(/[^a-z0-9áéíóúñü]+/g,"-"):"")+".txt";document.body.appendChild(a);a.click();a.remove();say("Guardado. Si querés, mandámelo por WhatsApp o mail.")}
