@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes del martes · Laboratorio de Futuros</title>
+<meta name="claude:search" content="Una pequeña experiencia de bienvenida para quienes empiezan un laboratorio grupal online. Primero arma un carnet visual con nombre, edad y lugar, y después propone preguntas autobiográficas y de intención, una por pantalla, cada una con su ilustración. Cielo azul nocturno con estrellas y un brote dorado que crece a medida que se responde; al final las respuestas se envían con un botón, se guardan como archivo o se copian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f2a5c,#081833);--deep:light-dark(#0a1f47,#040c1d);--ink:#f3f6ff;--soft:#b9c7ea;--mute:#8ea0cc;--gold:#f0c95c;--line:rgba(255,255,255,.16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(130% 75% at 50% 0%,#1d4aa3 0%,var(--bg) 52%,var(--deep) 100%) fixed;color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+em{color:var(--gold)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+#sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:16px 20px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--soft);min-height:44px}
+.top b{color:var(--ink);font-weight:600}
+#grow{width:44px;height:44px;flex:none}
+section{flex:1;display:none;flex-direction:column}
+section.show{display:flex;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.ill{display:flex;justify-content:center;margin:4px 0 8px}
+.ill svg{width:100%;max-width:340px;height:auto;overflow:visible}
+.float{animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.sway{animation:sw 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sw{50%{transform:rotate(-4deg)}}
+.pulse{animation:pu 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pu{50%{transform:scale(1.25);opacity:.6}}
+.dash{stroke-dasharray:6 8;animation:da 3s linear infinite}
+@keyframes da{to{stroke-dashoffset:-56}}
+h1{font-size:clamp(46px,13vw,64px);margin:4px 0 14px}
+p{margin:0 0 14px;color:var(--soft)}
+p strong{color:var(--ink);font-weight:600}
+.when{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 20px}
+.when span{border:1px solid rgba(240,201,92,.5);color:var(--gold);border-radius:999px;padding:6px 14px;font-size:15px}
+.num{display:flex;align-items:baseline;gap:10px;margin:6px 0;color:var(--mute);font-size:14px}
+.num b{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;color:var(--gold);font-size:40px;line-height:1}
+h2{font-size:clamp(32px,8.6vw,44px);margin-bottom:10px}
+.hint{font-size:16px}
+textarea{width:100%;flex:1;min-height:150px;margin:6px 0 14px;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:16px/1.55 Inter,sans-serif;resize:vertical;transition:border-color .2s,background .2s}
+textarea:focus{border-color:rgba(240,201,92,.6);background:rgba(255,255,255,.09)}
+textarea::placeholder{color:var(--mute)}
+textarea.half{flex:none;min-height:110px}
+.ql{font-size:16px;font-weight:500;margin-top:4px;display:flex;gap:10px;align-items:center}
+.ql svg{flex:none}
+.nav{display:flex;gap:10px;margin-top:auto;padding-top:6px}
+.btn{min-height:54px;border-radius:999px;border:0;padding:0 22px;background:var(--gold);color:#13203f;font-weight:600;flex:1;box-shadow:0 8px 24px rgba(240,201,92,.25);transition:transform .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+.btn:active{transform:scale(.97)}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);flex:0 0 auto;box-shadow:none}
+.saved{font-size:13px;color:var(--mute);min-height:20px;margin:-6px 0 6px}
+.card{position:relative;border-radius:24px;padding:20px;background:linear-gradient(150deg,#2a5cc0 0%,#132f6b 70%);border:1px solid rgba(240,201,92,.5);box-shadow:0 24px 60px rgba(0,0,0,.4);overflow:hidden;margin:4px 0 16px;display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:4px 14px;align-items:center;transform:rotate(-1.2deg)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.14) 50%,transparent 60%);background-size:250% 100%;animation:sh 5s ease-in-out infinite;pointer-events:none}
+@keyframes sh{from{background-position:120% 0}to{background-position:-120% 0}}
+.card .lab{grid-column:1/-1;font-size:12px;color:var(--gold);display:flex;gap:6px;align-items:center}
+.card .nm{font-family:"Instrument Serif",serif;font-size:clamp(32px,9vw,44px);line-height:1.05;overflow-wrap:anywhere}
+.card .nm.ph{color:var(--mute);font-style:italic}
+.card .meta{grid-column:1;font-size:15px;color:var(--soft);display:flex;gap:6px;align-items:center}
+.card .rings{grid-row:2/4;grid-column:2;width:104px;height:104px}
+.card .rl{grid-column:2;text-align:center;font-size:12px;color:var(--soft);margin-top:-6px}
+.fields{display:grid;gap:12px;margin-bottom:10px}
+.fields label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.fields input{min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:16px Inter,sans-serif}
+.fields input:focus{border-color:rgba(240,201,92,.6)}
+.row2{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px}
+.sum{list-style:none;margin:4px 0 18px;padding:0;display:grid;gap:12px}
+.sum li{border-top:1px solid var(--line);padding-top:12px}
+.sum b{display:block;font-weight:500;font-size:15px;color:var(--gold);margin-bottom:4px}
+.sum span{white-space:pre-wrap;font-size:16px}
+.sum span.empty{color:var(--mute);font-style:italic}
+.send{border:1px solid rgba(240,201,92,.45);border-radius:22px;padding:18px;background:rgba(240,201,92,.07);margin-bottom:10px}
+.send h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;margin:0 0 4px}
+.send .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0 10px}
+.send .row .btn{min-height:52px}
+.send .full{width:100%;margin-top:0}
+.small{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
+@media(min-width:760px){main{padding-top:36px}textarea{min-height:190px}}
+</style>
+<div id="sky" aria-hidden="true"></div>
+<main>
+  <div class="top"><span><b>Jardín de Gente</b> · Laboratorio de Futuros</span><svg id="grow" viewBox="0 0 44 44" aria-hidden="true"></svg></div>
+
+  <section id="s0" class="show">
+    <div class="ill" aria-hidden="true">
+      <svg viewBox="0 0 340 230">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#f0c95c" stop-opacity=".6"/><stop offset="1" stop-color="#f0c95c" stop-opacity="0"/></radialGradient>
+          <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16397f"/><stop offset="1" stop-color="#0a1f47"/></linearGradient>
+        </defs>
+        <circle cx="260" cy="48" r="20" fill="#fdf3c8" opacity=".9"/><circle cx="268" cy="42" r="18" fill="#1a3f8c"/>
+        <circle cx="170" cy="150" r="110" fill="url(#glow)"/>
+        <path d="M0 190 Q90 150 170 168 T340 172 V230 H0Z" fill="url(#hill)"/>
+        <g stroke="#f0c95c" stroke-width="1.3" fill="none" opacity=".75">
+          <path class="dash" d="M170 172c-14 18-44 26-80 30M170 172c10 20 40 30 82 34M170 172c-2 22-10 38-22 52M170 172c6 18 20 32 40 42M170 172c-24 10-60 8-92 0"/>
+        </g>
+        <g class="sway">
+          <path d="M170 172V96" stroke="#e9f6c9" stroke-width="5" stroke-linecap="round"/>
+          <path d="M170 124c-36 3-58-16-63-48 36-3 58 16 63 48Z" fill="#cfeaa0"/>
+          <path d="M170 108c32-5 49-27 49-56-32 5-49 27-49 56Z" fill="#e9f6c9"/>
+        </g>
+        <g fill="#fff"><circle class="pulse" cx="60" cy="40" r="2"/><circle class="pulse" cx="110" cy="70" r="1.5" style="animation-delay:.8s"/><circle class="pulse" cx="300" cy="110" r="1.8" style="animation-delay:1.4s"/><circle class="pulse" cx="30" cy="120" r="1.4" style="animation-delay:.4s"/></g>
+      </svg>
+    </div>
+    <h1>Antes del <em>martes</em></h1>
+    <p>Arrancamos el laboratorio. Antes del primer encuentro te dejo <strong>un carnet y unas pocas preguntas</strong>: para presentarte, mirarte un ratito y poner tus intenciones. No hay respuestas correctas. Alcanza con lo primero que aparezca.</p>
+    <div class="when"><span>Martes 22/12</span><span>19 h (Argentina)</span><span>Online</span></div>
+    <p style="font-size:15px">Lo que escribas queda en este teléfono o compu. Al final, si querés, me lo mandás con un botón.</p>
+    <div class="nav"><button class="btn" data-go="1">Empezar</button></div>
+  </section>
+
+  <section id="s1">
+    <div class="num"><b>1</b> de 4 · tu carnet</div>
+    <h2>Primero, <em>¿quién llega?</em></h2>
+    <div class="card" id="card1" aria-live="polite"></div>
+    <div class="fields">
+      <label>Nombre<input id="fName" autocomplete="given-name" placeholder="Cómo te gusta que te digan"></label>
+      <div class="row2">
+        <label>Edad<input id="fAge" inputmode="numeric" maxlength="3" placeholder="—"></label>
+        <label>Dónde vivís<input id="fPlace" placeholder="Barrio, ciudad"></label>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--mute)">Cada anillo del tronco son cinco años de vida.</p>
+    <div class="nav"><button class="btn ghost" data-go="0" aria-label="Volver">←</button><button class="btn" data-go="2">Siguiente</button></div>
+  </section>
+
+  <section id="s2">
+    <div class="ill" aria-hidden="true">
+      <svg viewBox="0 0 340 150">
+        <path d="M0 120 H340" stroke="#f0c95c" stroke-opacity=".35"/>
+        <g class="float"><circle cx="170" cy="120" r="54" fill="#f0c95c" opacity=".18"/><path d="M116 120a54 54 0 0 1 108 0Z" fill="#f0c95c" opacity=".85"/></g>
+        <g stroke="#f0c95c" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M170 46v-16M118 66l-11-11M222 66l11-11M92 100H76M248 100h16"/></g>
+        <g transform="translate(46 58)"><g class="sway">
+          <circle cx="24" cy="24" r="22" fill="#0f2a5c" stroke="#e9f6c9" stroke-width="3"/>
+          <path d="M24 12v13l8 5" stroke="#e9f6c9" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M6 6l6 6M42 6l-6 6" stroke="#e9f6c9" stroke-width="4" stroke-linecap="round"/>
+        </g></g>
+        <g transform="translate(250 70)">
+          <rect x="0" y="0" width="30" height="50" rx="6" fill="#0f2a5c" stroke="#e9f6c9" stroke-width="3"/>
+          <circle class="pulse" cx="15" cy="20" r="5" fill="#f0c95c"/>
+          <path d="M-8 -6l6 6M38 -6l-6 6M15 -14v8" stroke="#e9f6c9" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="num"><b>2</b> de 4 · el piloto automático</div>
+    <h2>¿Qué hacés en <em>automático</em> apenas te despertás?</h2>
+    <p class="hint">Antes de pensar. Lo primero que hace tu mano, tu cabeza, tu cuerpo.</p>
+    <textarea id="q1" placeholder="Abro los ojos y…"></textarea>
+    <div class="saved" aria-live="polite"></div>
+    <div class="nav"><button class="btn ghost" data-go="1" aria-label="Volver">←</button><button class="btn" data-go="3">Siguiente</button></div>
+  </section>
+
+  <section id="s3">
+    <div class="ill" aria-hidden="true">
+      <svg viewBox="0 0 340 150">
+        <path d="M20 135 C90 135 60 80 130 80 S200 30 250 50 S300 30 320 20" fill="none" stroke="#e9f6c9" stroke-opacity=".25" stroke-width="10" stroke-linecap="round"/>
+        <path class="dash" d="M20 135 C90 135 60 80 130 80 S200 30 250 50 S300 30 320 20" fill="none" stroke="#f0c95c" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="#cfeaa0"><circle cx="36" cy="132" r="5"/><circle cx="96" cy="104" r="5"/><circle cx="190" cy="52" r="5"/></g>
+        <g transform="translate(250 50)">
+          <circle class="pulse" r="14" fill="#f0c95c" opacity=".35"/><circle r="7" fill="#f0c95c"/>
+          <text x="0" y="-20" text-anchor="middle" fill="#f0c95c" font-family="Instrument Serif,serif" font-style="italic" font-size="20">acá</text>
+        </g>
+        <text x="30" y="118" fill="#8ea0cc" font-size="11" font-family="Inter,sans-serif">antes</text>
+      </svg>
+    </div>
+    <div class="num"><b>3</b> de 4 · el camino</div>
+    <h2>¿Qué momento de tu vida <em>te trajo hasta acá</em>?</h2>
+    <p class="hint">Algo que pasó, una decisión, una pregunta que te quedó. Lo que sea que hoy te hace decir que sí a esto.</p>
+    <textarea id="q2" placeholder="Fue cuando…"></textarea>
+    <div class="saved" aria-live="polite"></div>
+    <div class="nav"><button class="btn ghost" data-go="2" aria-label="Volver">←</button><button class="btn" data-go="4">Siguiente</button></div>
+  </section>
+
+  <section id="s4">
+    <div class="ill" aria-hidden="true">
+      <svg viewBox="0 0 340 140">
+        <g transform="translate(80 80)">
+          <circle class="pulse" r="30" fill="#f0c95c" opacity=".2"/>
+          <path d="M0 22V-4" stroke="#e9f6c9" stroke-width="3" stroke-linecap="round"/>
+          <path class="sway" d="M0 2c-14 0-22-8-24-20 14 0 22 8 24 20ZM0-4c12-2 19-11 19-22-12 2-19 11-19 22Z" fill="#cfeaa0"/>
+          <ellipse cy="24" rx="20" ry="4" fill="#f0c95c" opacity=".5"/>
+          <text y="52" text-anchor="middle" fill="#b9c7ea" font-size="12" font-family="Inter,sans-serif">vos</text>
+        </g>
+        <g transform="translate(240 70)">
+          <path class="dash" d="M-50 10 L-20 -30 L20 -36 L52 0 L30 38 L-24 40 Z M-20 -30 L30 38 M20 -36 L-24 40 M-50 10 L52 0" fill="none" stroke="#f0c95c" stroke-opacity=".6" stroke-width="1.5"/>
+          <g fill="#f0c95c"><circle class="pulse" cx="-50" cy="10" r="5"/><circle class="pulse" cx="-20" cy="-30" r="5" style="animation-delay:.3s"/><circle class="pulse" cx="20" cy="-36" r="5" style="animation-delay:.6s"/><circle class="pulse" cx="52" cy="0" r="5" style="animation-delay:.9s"/><circle class="pulse" cx="30" cy="38" r="5" style="animation-delay:1.2s"/><circle class="pulse" cx="-24" cy="40" r="5" style="animation-delay:1.5s"/></g>
+          <text y="64" text-anchor="middle" fill="#b9c7ea" font-size="12" font-family="Inter,sans-serif">el grupo</text>
+        </g>
+      </svg>
+    </div>
+    <div class="num"><b>4</b> de 4 · intenciones</div>
+    <h2>Imaginá el <em>2 de febrero</em>, el último encuentro.</h2>
+    <label class="ql" for="q3"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 17V8" stroke="#e9f6c9" stroke-width="2" stroke-linecap="round"/><path d="M9 10C4 10 2 7 2 3c5 0 7 3 7 7Zm0-2c4 0 6-3 6-6-4 0-6 3-6 6Z" fill="#cfeaa0"/></svg>¿Qué te gustaría que haya pasado con vos?</label>
+    <textarea id="q3" class="half" placeholder="Me gustaría…"></textarea>
+    <label class="ql" for="q4"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 12L9 4l5 8Z" fill="none" stroke="#f0c95c" stroke-opacity=".6"/><g fill="#f0c95c"><circle cx="4" cy="12" r="2.5"/><circle cx="9" cy="4" r="2.5"/><circle cx="14" cy="12" r="2.5"/></g></svg>¿Y qué te gustaría que pase con el grupo?</label>
+    <textarea id="q4" class="half" placeholder="Que entre nosotros…"></textarea>
+    <div class="saved" aria-live="polite"></div>
+    <div class="nav"><button class="btn ghost" data-go="3" aria-label="Volver">←</button><button class="btn" data-go="5">Plantar</button></div>
+  </section>
+
+  <section id="s5">
+    <div class="ill" aria-hidden="true"><svg id="bigGrow" viewBox="0 0 340 170"></svg></div>
+    <h1 style="font-size:clamp(38px,10vw,52px)">Ya está <em>plantado</em>.</h1>
+    <p>Así llegás al martes. Podés cambiar lo que quieras antes de mandarlo.</p>
+    <div class="card" id="cardEnd"></div>
+    <ul class="sum" id="sum"></ul>
+
+    <div class="send">
+      <h3>Mandáselo a <em>Juanma</em></h3>
+      <p style="font-size:15px;margin:0">Un toque y le llega tu carnet a su mail.</p>
+      <button class="btn full" id="send" style="margin:14px 0 10px">Enviar a Juanma</button>
+      <div class="row" style="margin-top:0">
+        <button class="btn ghost" id="dl" style="flex:1">Guardar archivo</button>
+        <button class="btn ghost" id="copy" style="flex:1">Copiar</button>
+      </div>
+      <p class="small" id="msg" aria-live="polite">¿Preferís otra vía? <a id="wa" href="https://wa.me/" target="_blank" rel="noopener" style="color:var(--gold)">WhatsApp</a> o <a id="mail" href="mailto:juanmanuel@jardindegente.com" style="color:var(--gold)">tu mail</a></p>
+    </div>
+    <div class="nav"><button class="btn ghost" data-go="1" style="flex:1">Editar mis respuestas</button></div>
+    <p class="small">Martes 22/12 · 19 h · el link del encuentro te llega por WhatsApp</p>
+  </section>
+</main>
+
+<script>
+{
+const Q=["¿Qué hacés en automático apenas te despertás?","¿Qué momento de tu vida te trajo hasta acá?","Cuando termine la cohorte, ¿qué te gustaría que haya pasado con vos?","¿Y qué te gustaría que pase con el grupo?"];
+const K="jdg-antes-del-martes-v3";
+const MAIL="juanmanuel@jardindegente.com";
+const $=id=>document.getElementById(id);
+let st={step:0,f:{name:"",age:"",place:""},a:["","","",""]};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s&&Array.isArray(s.a)&&s.f)st=s}catch(e){}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const sky=$("sky");let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+sky.innerHTML=Array.from({length:60},()=>`<i style="left:${(rnd()*100).toFixed(1)}%;top:${(rnd()*100).toFixed(1)}%;animation-delay:${(rnd()*4).toFixed(1)}s;transform:scale(${(0.6+rnd()*1.2).toFixed(2)})"></i>`).join("");
+
+const done=()=>[st.f.name,st.f.age,st.f.place,...st.a].filter(x=>x&&String(x).trim()).length;
+function plant(n,big){
+  const H=big?120:26,cx=big?170:22,base=big?150:40,h=Math.max(big?14:4,H*n/7),top=base-h,parts=[];
+  if(big)parts.push(`<circle cx="${cx}" cy="${base-40}" r="${60+n*6}" fill="#f0c95c" opacity=".12"/><path d="M40 ${base} Q170 ${base-14} 300 ${base}" stroke="#f0c95c" stroke-opacity=".4" fill="none"/>`);
+  parts.push(`<ellipse cx="${cx}" cy="${base}" rx="${big?36:10}" ry="${big?6:2}" fill="#f0c95c" opacity=".5"/>`);
+  parts.push(`<path d="M${cx} ${base}V${top}" stroke="#e9f6c9" stroke-width="${big?5:2.5}" stroke-linecap="round"/>`);
+  const L=big?34:9;
+  for(let i=0;i<n;i++){
+    const y=base-(h*(i+1)/(n+1)),s=i%2?1:-1,sz=L*(0.7+0.3*(n-i)/n);
+    parts.push(`<path d="M${cx} ${y}c${s*sz*.9} 0 ${s*sz} ${-sz*.4} ${s*sz} ${-sz*.8}c${-s*sz*.6} 0 ${-s*sz} ${sz*.3} ${-s*sz} ${sz*.8}Z" fill="${i%2?"#e9f6c9":"#cfeaa0"}"/>`);
+  }
+  if(n>=7)parts.push(`<circle class="pulse" cx="${cx}" cy="${top-(big?10:3)}" r="${big?10:3.5}" fill="#f0c95c"/>`);
+  return parts.join("");
+}
+const paintGrow=()=>{$("grow").innerHTML=plant(done(),false)};
+
+function rings(age){
+  const n=Math.max(0,Math.min(100,parseInt(age)||0)),k=Math.max(1,Math.round(n/5)),out=['<circle cx="52" cy="52" r="49" fill="#4a331b" stroke="#f0c95c" stroke-opacity=".7" stroke-width="2"/>'];
+  for(let i=k;i>=1;i--){const r=(3+i*(44/k))*(0.95+((i*37)%7)/120);out.push(`<circle cx="52" cy="52" r="${r.toFixed(1)}" fill="none" stroke="#e7c58a" stroke-opacity="${(0.3+0.55*i/k).toFixed(2)}" stroke-width="1.3"/>`)}
+  out.push('<circle cx="52" cy="52" r="3" fill="#f0c95c"/>');
+  if(!n)out.push('<text x="52" y="58" text-anchor="middle" font-size="14" fill="#b9c7ea" font-family="Inter,sans-serif">?</text>');
+  return out.join("");
+}
+function card(){
+  const f=st.f;
+  return `<div class="lab"><svg width="12" height="12" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 10C4 10 2 7 2 3c5 0 7 3 7 7Zm0-2c4 0 6-3 6-6-4 0-6 3-6 6Z" fill="#f0c95c"/></svg>Jardín de Gente · cohorte fundadora</div><div class="nm ${f.name?"":"ph"}">${f.name?esc(f.name):"Tu nombre"}</div><svg class="rings" viewBox="0 0 104 104" aria-hidden="true">${rings(f.age)}</svg><div class="meta"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6Zm0 8.3A2.3 2.3 0 1 1 6 3.7a2.3 2.3 0 0 1 0 4.6Z" fill="#f0c95c"/></svg><b>${f.place?esc(f.place):"Dónde vivís"}</b></div><div class="rl">${f.age?esc(f.age)+" años":"— años"}</div>`;
+}
+function text(){
+  const f=st.f;
+  return "🌱 Antes del martes · Laboratorio de Futuros\n\n"+([f.name,f.age&&f.age+" años",f.place].filter(Boolean).join(" · ")||"—")+"\n\n"+Q.map((q,i)=>q+"\n"+(st.a[i]||"—")).join("\n\n");
+}
+function links(){
+  const t=text(),who=st.f.name||"alguien de la cohorte";
+  $("mail").href=`mailto:${MAIL}?subject=${encodeURIComponent("Antes del martes · "+who)}&body=${encodeURIComponent(t)}`;
+  $("wa").href=`https://wa.me/?text=${encodeURIComponent(t)}`;
+}
+
+function show(n){
+  st.step=n;save();
+  document.querySelectorAll("section").forEach((s,i)=>s.classList.toggle("show",i===n));
+  if(n===1)$("card1").innerHTML=card();
+  if(n===5){
+    $("bigGrow").innerHTML=plant(done(),true);
+    $("cardEnd").innerHTML=card();
+    $("sum").innerHTML=Q.map((q,i)=>`<li><b>${esc(q)}</b><span class="${st.a[i]?"":"empty"}">${st.a[i]?esc(st.a[i]):"Sin responder todavía"}</span></li>`).join("");
+    links();
+  }
+  scrollTo(0,0);
+}
+
+function start(d){
+  load();
+  if(d&&d.st)st=d.st;
+  [["fName","name"],["fAge","age"],["fPlace","place"]].forEach(([id,k])=>{const e=$(id);e.value=st.f[k]||"";e.addEventListener("input",()=>{if(k==="age")e.value=e.value.replace(/\D/g,"");st.f[k]=e.value.trim();save();$("card1").innerHTML=card();paintGrow()})});
+  [1,2,3,4].forEach((n,j)=>{
+    const t=$("q"+n);t.value=st.a[j]||"";let tm;
+    t.addEventListener("input",()=>{st.a[j]=t.value;save();paintGrow();const m=t.closest("section").querySelector(".saved");m.textContent="";clearTimeout(tm);tm=setTimeout(()=>m.textContent="Guardado en este dispositivo",600)});
+  });
+  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.go)));
+  const say=t=>{$("msg").textContent=t};
+  $("send").addEventListener("click",async()=>{
+    const b=$("send");if(b.disabled)return;
+    if(!done()){say("Todavía está vacío: completá algo antes de enviar.");return}
+    b.disabled=true;b.textContent="Enviando…";
+    try{
+      const f=st.f,r=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Antes del martes · "+(f.name||"alguien de la cohorte"),_template:"box",_captcha:"false",Nombre:f.name||"—",Edad:f.age||"—","Dónde vive":f.place||"—",[Q[0]]:st.a[0]||"—",[Q[1]]:st.a[1]||"—",[Q[2]]:st.a[2]||"—",[Q[3]]:st.a[3]||"—"})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||j.success===false||j.success==="false")throw 0;
+      st.sent=true;save();b.textContent="Enviado ✓";say("Le llegó a Juanma. Nos vemos el martes.");
+    }catch(e){b.disabled=false;b.textContent="Probar de nuevo";say("No se pudo enviar. Probá con «Guardar archivo» o por WhatsApp.")}
+  });
+  $("dl").addEventListener("click",()=>{
+    try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text()],{type:"text/plain;charset=utf-8"}));a.download="antes-del-martes"+(st.f.name?"-"+st.f.name.toLowerCase().replace(/[^a-z0-9áéíóúñü]+/g,"-"):"")+".txt";document.body.appendChild(a);a.click();a.remove();say("Guardado. Si querés, mandámelo por WhatsApp o mail.")}
+    catch(e){say("No se pudo guardar: usá «Copiar».")}
+  });
+  $("copy").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(text());$("msg").textContent="Copiado. Pegalo donde quieras."}
+    catch(e){$("msg").textContent="No se pudo copiar automáticamente: mantené apretado el texto de arriba para copiarlo."}
+  });
+  paintGrow();
+  show(st.step||0);
+  window.claude?.hot?.snapshot?.(()=>({st}));
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
