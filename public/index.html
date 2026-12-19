@@ -133,6 +133,8 @@ input[type=range]{width:100%;accent-color:var(--sky);height:28px}
 .error{color:#FFB4C6;font-size:.88rem}
 .msg{white-space:pre-wrap;font-family:var(--f-mono);font-size:.78rem;line-height:1.6;background:var(--night);border:1px solid var(--line);border-radius:14px;padding:14px;max-height:240px;overflow:auto;color:#C4D1F2}
 .done-actions{display:flex;flex-wrap:wrap;gap:12px}
+.charla{display:grid;gap:10px;justify-items:start;margin-top:6px;padding-top:18px;border-top:1px solid var(--line)}
+.charla .btn{white-space:normal;text-align:left}
 .firma{display:block;width:clamp(200px,24vw,280px);height:auto;margin-top:32px}
 .sinergia{display:inline-grid;gap:8px;justify-items:start;margin-top:32px}
 .sinergia img{display:block;width:clamp(170px,22vw,230px);max-width:100%;height:auto;background:var(--mist);border-radius:16px;padding:10px 14px}
@@ -1415,6 +1417,10 @@ footer .big em{color:var(--sky)}
           <label class="check" for="f-c1"><input id="f-c1" type="checkbox" required><span>Me comprometo con el pacto de presencia: mi Testigo, el campo social y la confidencialidad del grupo.</span></label>
           <p class="error" id="err" hidden></p>
           <button class="btn" type="submit" style="justify-self:start">Quiero sumarme</button>
+          <div class="charla">
+            <p class="hint">¿Todavía no estás para decidir? Primero conversemos.</p>
+            <a class="btn line" id="charla" href="https://wa.me/5491151325175?text=Hola%21%20Me%20gustar%C3%ADa%20hablar%20con%20quien%20facilita%20o%20con%20la%20coordinaci%C3%B3n%20antes%20de%20tomar%20la%20decisi%C3%B3n%20de%20sumarme%20al%20Laboratorio%20%F0%9F%8C%B1" target="_blank" rel="noopener">Me gustaría hablar antes de decidir</a>
+          </div>
         </form>
         <div class="done" id="done" hidden>
           <span class="mono">Un paso más</span>
@@ -2145,6 +2151,7 @@ footer .big em{color:var(--sky)}
 
 <script>
 (function(){var w=document.getElementById("wa");if(w)w.addEventListener("click",function(){try{if(window.fbq)fbq("track","Contact",{content_name:"WhatsApp inscripción"});}catch(_){}});})();
+(function(){var c=document.getElementById("charla");if(c)c.addEventListener("click",function(){try{if(window.fbq)fbq("track","Contact",{content_name:"Charla antes de decidir"});}catch(_){}});})();
 </script>
 <script>
 /* ---------- Recorrido · 8 semanas ---------- */
