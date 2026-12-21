@@ -25,7 +25,7 @@ button{font:inherit;cursor:pointer}
 </script>
 <!-- Fin Microsoft Clarity -->
 </head>
-<body>
+<body data-clarity-mask="true">
 <style>
 #sky{position:fixed;inset:0;pointer-events:none;z-index:0}
 #sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s ease-in-out infinite}
@@ -314,7 +314,7 @@ function start(d){
   const say=t=>{$("msg").textContent=t};
   $("send").addEventListener("click",async()=>{
     const b=$("send");if(b.disabled)return;
-    if(b.dataset.fb){window.open($("mail").href,"_blank")||(location.href=$("mail").href);return}
+    if(b.dataset.fb){const m=$("mail").href;if(m.startsWith("mailto:"))location.href=m;else window.open(m,"_blank")||(location.href=m);return}
     if(!done()){say("Todavía está vacío: completá algo antes de enviar.");return}
     b.disabled=true;b.textContent="Enviando…";
     try{
