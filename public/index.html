@@ -621,9 +621,11 @@ footer .big em{color:var(--sky)}
 .ap-scale span:last-child{text-align:right}
 .ap-scale b{font-family:var(--f-display);font-weight:400;font-size:1.3rem;letter-spacing:0;text-transform:none;color:var(--mist)}
 .ap-msg{font-family:var(--f-display);font-style:italic;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.15;color:var(--mist);min-height:2.3em}
-.ap-nota{justify-self:start;max-width:46ch;font-size:.92rem;line-height:1.45;color:#C4D1F2;background:var(--night);border:1px dashed var(--sky);border-radius:16px;padding:12px 16px;transform:rotate(-.6deg)}
-.ap-nota a{display:inline-block;margin-top:6px;color:#F2C46B;font-weight:600}
-.ap-nota .mono{display:block;font-size:.62rem;margin-bottom:4px}
+.ap-becas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;border-top:1px solid var(--line);padding-top:26px}
+.ap-becas > div{display:grid;gap:6px;flex:1 1 260px}
+.ap-becas h3{font-family:var(--f-display);font-weight:400;font-size:1.7rem;line-height:1.1;color:#F2C46B;margin:0}
+.ap-becas p{margin:0;color:#C4D1F2}
+.ap-becas .btn{background:transparent;color:#F2C46B;border:1px solid #F2C46B}
 .ap-ses{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:20px}
 .ap-ses-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .ap-ses-h .mono{color:var(--dim)}
@@ -1104,7 +1106,7 @@ footer .big em{color:var(--sky)}
         <span class="mono">El laboratorio en un minuto</span>
         <h2>Gerardo te cuenta <em>cómo funciona.</em></h2>
         <p class="prose">Un grupo chico, cuatro encuentros, tu testigo y las acciones semilla.</p>
-        <p class="tx-precio">Desde $40.000 por mes · hay becas</p>
+        <p class="tx-precio">Desde $40.000 por mes · becas limitadas por cohorte</p>
         <a class="btn" href="#inscripcion" data-go="laboratorio" data-anchor="inscripcion">Quiero sumarme</a>
         <p class="tx-note">Gerardo es un personaje creado con IA para Jardín de Gente.</p>
       </div>
@@ -1245,7 +1247,7 @@ footer .big em{color:var(--sky)}
           <div class="ap-ses-row"><button type="button" class="ap-s" data-v="50000"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 40c1-7 5-11 10-11s9 4 10 11M22 40c1-7 5-11 10-11s9 4 10 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sesión 1</span><b>$50.000</b></button><button type="button" class="ap-s" data-v="70000"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 40c1-7 5-11 10-11s9 4 10 11M22 40c1-7 5-11 10-11s9 4 10 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sesión 2</span><b>$70.000</b></button><button type="button" class="ap-s" data-v="85000"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 40c1-7 5-11 10-11s9 4 10 11M22 40c1-7 5-11 10-11s9 4 10 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sesión 3</span><b>$85.000</b></button><button type="button" class="ap-s" data-v="100000"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 40c1-7 5-11 10-11s9 4 10 11M22 40c1-7 5-11 10-11s9 4 10 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sesión 4</span><b>$100.000</b></button></div>
         </div>
         <p class="ap-msg" id="apMsg" aria-live="polite">Laboratorio + una sesión de coaching 1 a 1 por mes.</p>
-        <p class="ap-nota"><span class="mono">Programa de becas</span> Si hoy no podés aportar, en cada cohorte hay becas disponibles. <a class="js-wa-becas" href="https://wa.me/5491151325175?text=Hola%21%20Quiero%20saber%20c%C3%B3mo%20acceder%20al%20programa%20de%20becas%20del%20Laboratorio%20%F0%9F%8C%B1" target="_blank" rel="noopener">Accedé al programa de becas →</a></p>
+        <div class="ap-becas"><div><h3>Programa de becas</h3><p>Si hoy no podés aportar, escribinos. Hay becas limitadas por cohorte.</p></div><a class="btn js-wa-becas" href="https://wa.me/5491151325175?text=Hola%21%20Quiero%20saber%20c%C3%B3mo%20acceder%20al%20programa%20de%20becas%20del%20Laboratorio%20%F0%9F%8C%B1" target="_blank" rel="noopener">Accedé al programa de becas</a></div>
       </div>
       <div class="ap-cta">
         <a class="btn" href="#inscripcion" data-go="laboratorio" data-anchor="inscripcion">Quiero sumarme</a>
@@ -2551,7 +2553,7 @@ document.querySelectorAll(".js-wa-charla").forEach(function(c){c.addEventListene
     { p: "¿Cuánto cuesta?", k: ["cuesta", "precio", "pagar", "plata", "aporte", "costo", "valor", "sale", "gratis", "$"], r: [
       "El aporte sugerido es de <em>$50.000</em> por mes, e incluye una sesión de coaching 1 a 1 por mes.",
       "Con $70.000 son dos sesiones 1 a 1 por mes, con $85.000 tres y con $100.000 cuatro, una por semana. El laboratorio base, sin sesiones 1 a 1, está desde $40.000.",
-      "En cada cohorte hay becas disponibles.",
+      "También hay becas, limitadas por cohorte.",
       "Lo único que te pido es que vengas. Tu presencia es lo que hace crecer el jardín."
     ]},
     { p: "¿Cuánto tiempo me lleva?", k: ["tiempo", "horas", "dedicacion", "por semana", "cuanto dura", "duracion"], r: [
