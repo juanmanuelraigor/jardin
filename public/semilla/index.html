@@ -7,114 +7,122 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;650&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0a1a44;--deep:#071331;--mid:#17317a;--ink:#f3f1e6;--soft:#b9c6ec;--gold:#f2c14e}
-*{box-sizing:border-box;min-width:0}html,body{height:100%}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.12;margin:0;text-wrap:balance}p{margin:0}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(34px,4vw,46px)}h2{font-size:clamp(28px,3vw,36px)}p{margin:0}
 button,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;background:none;border:0}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.soft{color:var(--soft)}
-.g{background:var(--gold);color:#1b1503;font-weight:650;border-radius:99px;padding:11px 26px}
-.b{border:1.5px solid #5b74c4;border-radius:99px;padding:9px 20px}.b:hover{border-color:var(--gold)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.soft{color:var(--soft)}[hidden]{display:none!important}
+.g{background:var(--gold);color:#1b1503;font-weight:650;border-radius:99px;padding:11px 24px}
+.b{border:1.5px solid #5b74c4;border-radius:99px;padding:9px 20px}.b:hover,.b[aria-pressed=true]{border-color:var(--gold)}.b[aria-pressed=true]{background:var(--gold);color:#1b1503;font-weight:650}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 #sc{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--deep)}#sc svg{width:100%;height:100%;display:block}
-#sc *{transition:opacity 1.4s,transform 1.4s cubic-bezier(.2,.9,.3,1),stroke-dashoffset 1.8s ease-out}
-.l{transform-box:fill-box}
-#pn{display:flex;flex-direction:column;padding:18px clamp(16px,4.5vw,64px) 28px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}nav b{font:650 20px Fraunces,Georgia,serif}
-#ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0;font-size:14px}
-#ph span{border-top:4px solid var(--mid);padding-top:5px;color:var(--soft)}#ph .on{border-color:var(--gold);color:var(--ink)}
-#v{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:28px 0;max-width:640px}
-#v h1{font-size:clamp(28px,3.6vw,42px)}
-textarea{width:100%;min-height:128px;background:var(--deep);border:1.5px solid #34509f;border-radius:16px;padding:14px 16px;font-size:18px;resize:vertical}
+#sc *{transition:opacity 1.2s,transform 1.2s cubic-bezier(.2,.9,.3,1),stroke-dashoffset 1.4s ease-out}
+.l{transform-box:fill-box}#pt g{cursor:pointer}#pt text{font:650 17px Figtree,sans-serif;fill:#f3f1e6;paint-order:stroke;stroke:#0b1b48;stroke-width:5px;stroke-linejoin:round}
+#pn{padding:26px clamp(16px,4.5vw,64px) 40px}.in{max-width:680px}
+#str{display:none}
+section{padding:38px 0 8px;border-top:1px solid #23397c;margin-top:34px}section>p{margin-top:8px}
+.q{margin-top:22px}.q label{font-weight:650;font-size:18px;line-height:1.35;display:block}
+.ej{color:#ffdf96;font-size:16px;margin-top:3px}.noej .ej{display:none}
+textarea{display:block;width:100%;margin-top:8px;min-height:50px;background:var(--deep);border:1.5px solid #34509f;border-radius:14px;padding:11px 14px;resize:none;overflow:hidden}
 textarea:focus{outline:none;border-color:var(--gold)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.d{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;text-align:left;background:var(--mid);border-radius:18px;padding:12px 16px;width:100%}
-.d:hover{background:#1f3f98}.d svg{width:76px;height:92px}.d b{font:650 21px/1.2 Fraunces,Georgia,serif;display:block;margin-bottom:3px}
-.sum{border-top:1px solid #2b4694;padding:10px 0}.sum small{display:block;color:var(--soft);font-size:14px}.sum p{white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}#sc{position:relative;height:30vh;min-height:200px}#v{justify-content:flex-start;padding:22px 0}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+#ds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.d{background:var(--mid);border:3px solid transparent;border-radius:18px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.3;font-size:15px}
+.d:hover{background:#1f3f98}.d[aria-pressed=true]{border-color:var(--gold)}.d svg{width:68px;height:84px}.d b{font:650 19px/1.15 Fraunces,Georgia,serif}
+.y{display:flex;gap:10px;align-items:center;border-bottom:1px solid #2b4694;padding:8px 0}.y button:first-child{flex:1;text-align:left}
+@media(max-width:800px){main{display:block}html{scroll-padding-top:84px}#sc{position:relative;height:330px}#pt text{font-size:25px;stroke-width:7px}
+#str{display:block;position:sticky;top:0;z-index:3;background:var(--deep);box-shadow:0 6px 14px #050d24;margin:-26px max(-4.5vw,-64px) 22px;margin-inline:calc(-1*clamp(16px,4.5vw,64px));height:72px}#str svg{width:100%;height:72px;display:block}
+.d{padding:10px 6px;font-size:14px}.d svg{width:50px;height:62px}.d b{font-size:16px}}
 </style></head><body><main>
-<div id="sc"><svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Una semilla que crece">
-<defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#071331"/><stop offset="1" stop-color="#22408f"/></linearGradient>
-<linearGradient id="a" x2="0" y2="1"><stop stop-color="#2b4fa8"/><stop offset=".6" stop-color="#e79a7c"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
-<linearGradient id="t" x2="0" y2="1"><stop stop-color="#13265f"/><stop offset="1" stop-color="#050d24"/></linearGradient>
+<div id="sc"><svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Una semilla que crece desde el fondo de una curva en forma de U">
+<defs><linearGradient id="n" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-60" y2="300"><stop stop-color="#071331"/><stop offset="1" stop-color="#22408f"/></linearGradient>
+<linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-60" y2="300"><stop stop-color="#2b4fa8"/><stop offset=".6" stop-color="#e79a7c"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
+<linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="290" y2="620"><stop stop-color="#13265f"/><stop offset="1" stop-color="#050d24"/></linearGradient>
 <radialGradient id="h"><stop stop-color="#ffe39a" stop-opacity=".85"/><stop offset="1" stop-color="#ffe39a" stop-opacity="0"/></radialGradient></defs>
-<rect width="400" height="340" fill="url(#n)"/><g id="st" fill="#f3f1e6"></g><rect id="al" width="400" height="340" fill="url(#a)" opacity="0"/>
-<circle id="sol" cx="300" cy="318" r="34" fill="#ffe7a6" opacity="0"/>
-<path d="M0 296q70-46 150-18t130-14 120 12v70H0z" fill="#1c3780"/><path d="M0 322q90-34 190-8t210-10v50H0z" fill="#142a68"/>
-<path d="M0 340q100-14 200-4t200-2v266H0z" fill="url(#t)"/><path d="M0 340q100-14 200-4t200-2v7q-100-6-200 3T0 348z" fill="#33599f"/>
-<g fill="#23407f"><circle cx="60" cy="410" r="7"/><circle cx="330" cy="392" r="5"/><circle cx="352" cy="500" r="9"/><circle cx="44" cy="530" r="5"/><circle cx="110" cy="480" r="4"/></g>
-<g id="pl"><circle id="gl" cx="200" cy="396" r="80" fill="url(#h)" opacity="0"/>
+<rect x="-400" y="-900" width="1200" height="1200" fill="url(#n)"/><g id="st" fill="#f3f1e6"></g><rect id="al" x="-400" y="-900" width="1200" height="1200" fill="url(#a)" opacity="0"/>
+<circle id="sol" cx="325" cy="262" r="32" fill="#ffe7a6" opacity="0"/>
+<path d="M-400 262q150-50 300-14t250-4q100-30 250 0t400-10v80H-400z" fill="#1c3780"/>
+<path d="M-400 292q200-14 400-4t400-4 400 6v1300H-400z" fill="url(#t)"/><path d="M-400 292q200-14 400-4t400-4 400 6v7q-200-10-400-5T0 295t-400 4z" fill="#4d8640"/>
+<path id="u0" d="M46 292C46 440 90 472 200 472S354 440 354 292" fill="none" stroke="#3a57ad" stroke-width="7" stroke-linecap="round"/>
+<path id="u1" d="M46 292C46 440 90 472 200 472S354 440 354 292" pathLength="100" fill="none" stroke="#f2c14e" stroke-width="7" stroke-linecap="round" stroke-dasharray="100 200" stroke-dashoffset="100" opacity="0"/>
+<circle id="gl" cx="200" cy="470" r="74" fill="url(#h)" opacity="0"/>
 <g id="ra" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"></g>
-<path id="tallo" d="M200 392C198 350 206 320 200 280S194 200 200 156" pathLength="100" fill="none" stroke="#8fc06a" stroke-width="7" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>
+<path id="tallo" d="M200 466C198 410 206 350 200 290S194 190 200 138" pathLength="100" fill="none" stroke="#8fc06a" stroke-width="7" stroke-linecap="round" stroke-dasharray="100 200" stroke-dashoffset="100"/>
 <g id="ho"></g><g id="fl" class="l" style="transform:scale(0);transform-origin:50% 50%"></g>
-<path id="se" class="l" d="M200 376c13 5 17 17 12 27-4 8-19 9-24 0-5-10 1-22 12-27z" fill="#e0a43a" stroke="#ffe39a" stroke-width="2" style="transform:scale(0);transform-origin:50% 50%"/></g>
-</svg></div>
-<div id="pn"><nav><b>Mi semilla</b><button class="b" id="gb"></button></nav><div id="ph"></div><div id="v"></div>
-<p class="soft" style="font-size:14px">Lo que escribís queda solo en este dispositivo y navegador. Para guardarlo en otro lado, copialo. Jardín de Gente.</p></div></main>
+<path id="se" class="l" d="M200 452c13 5 17 17 12 27-4 8-19 9-24 0-5-10 1-22 12-27z" fill="#e0a43a" stroke="#ffe39a" stroke-width="2" style="transform:scale(0);transform-origin:50% 50%"/>
+<g id="pt"></g></svg></div>
+<div id="pn"><div id="str"></div><div class="in" id="v"></div></div></main>
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const D=[['Poner un límite','Algo me ocupa demasiado.'],['Dar un primer paso','Algo me llama y todavía no arranqué.'],['Hacer un prototipo','Ya tengo un proyecto y quiero probar algo adentro.']];
-const DQ=[['¿Qué está ocupando más lugar del que quiero darle?','¿Qué me da seguir así? ¿Qué me cuesta?','¿A qué le digo que sí cuando quiero decir que no?','¿Cuál es el límite más chico que puedo probar? ¿A quién se lo tengo que avisar?'],
-['¿Qué es lo que me llama? ¿Desde cuándo?','¿Me mueve la curiosidad, el dolor o un poco de cada uno?','¿Qué me digo cada vez que lo dejo para después?','¿Qué me gustaría averiguar, sin comprometerme a nada?','¿Cuál es el paso más chico que puedo dar sin tener todo resuelto?'],
-['¿Cuál es el proyecto y en qué momento está?','¿Qué parte quiero mover: algo que me cuesta o algo que quiero llevar más lejos?','¿Qué pregunta quiero que me conteste esta prueba?','¿Cuál es la versión más simple que puedo mostrar o probar, aunque esté sin terminar?','¿Con quién la pruebo?']];
-const Q={name:['Mi semilla es…','Dos filtros antes de plantarla. ¿Es mía, o la quiere otro para mí? ¿La puedo probar en los próximos tres días?'],
-p0:['¿Qué día, a qué hora y dónde la hago?'],p1:['¿Qué tengo que soltar para que pueda pasar?'],p2:['¿Qué me va a querer frenar?','¿Qué me voy a decir para no hacerla?'],p3:['¿A quién le cuento que la voy a hacer?'],
-b0:['Mi apuesta: creo que va a pasar…','Escribilo ahora y no lo toques más. Después lo vas a comparar.'],b1:['Mi apuesta: voy a mirar…','Una sola cosa: el cuerpo, lo que me digo, cómo reacciona el otro o qué hago justo antes.'],b2:['Mi apuesta: voy a prestar atención a…','El momento en que suelo volver a lo de siempre, y qué quiero probar distinto ahí.'],
-h0:['¿Qué pasó?','Como si lo hubiera filmado una cámara. Sin adjetivos.'],h1:['¿En qué acerté y qué me sorprendió?'],h2:['¿Qué sentí antes, durante y después?','¿En qué momento tuve más energía? ¿Y menos?'],h3:['¿Llegó ese momento? ¿Qué hice ahí?'],h4:['¿Apareció el juez? ¿Qué dijo?'],h5:['Si hubo alguien más, ¿cómo lo habrá vivido?','¿Se sorprendió, reclamó, agradeció?'],
-e0:['¿Qué siguió pasando a partir de eso?'],e1:['¿Se movió algo en otra área de mi vida?'],e2:['¿Qué volvió a su lugar de siempre?'],e3:['¿Qué vi de mí que no había visto?'],e5:['Si volviera a apostar hoy, ¿qué pondría distinto?'],
-fr:['Lo que me llevo, en una frase'],n0:['¿Qué hice en su lugar?','No haberla hecho también sirve. Sin excusas y sin castigarte.'],n1:['¿Qué ganó: lo urgente, lo de otro o el miedo?'],n2:['¿La semilla era muy grande, o no era mía?'],n3:['¿Cómo sería la mitad de esa semilla?']};
-const E4=['¿El límite se sostuvo? ¿Quién lo empujó, el otro o yo? ¿Qué apareció en el lugar que quedó libre?','¿Tengo más ganas o menos? ¿Qué averigüé? ¿Cuál es el paso que ahora se ve y antes no?','¿Qué contestó la prueba? ¿Qué me dijo la otra persona que yo no veía? ¿Qué cambio, qué dejo y qué pruebo después?'];
+const D=[['Poner un límite','Algo me ocupa demasiado.'],['Dar un primer paso','Algo me llama y todavía no arranqué.'],['Hacer un prototipo','Quiero probar algo en un proyecto que ya tengo.']];
+// cada pregunta: [clave, pregunta, [ejemplo límite, ejemplo primer paso, ejemplo prototipo], extra]
+const DQ=[[['¿Qué está ocupando más lugar del que quiero darle?','Los mensajes del trabajo después de las ocho.'],['¿Qué me da seguir así? ¿Qué me cuesta?','Me siento imprescindible. Me cuesta la cena con los míos.'],['¿A qué le digo que sí cuando quiero decir que no?','A «una cosita rápida».'],['¿Cuál es el límite más chico que puedo probar? ¿A quién se lo tengo que avisar?','']],
+[['¿Qué es lo que me llama? ¿Desde cuándo?','Volver a cantar. Desde que dejé el coro, hace años.'],['¿Me mueve la curiosidad, el dolor o un poco de cada uno?','Un poco de cada uno: me da intriga y también extraño.'],['¿Qué me digo cada vez que lo dejo para después?','«Cuando tenga más tiempo».'],['¿Qué me gustaría averiguar, sin comprometerme a nada?',''],['¿Cuál es el paso más chico que puedo dar sin tener todo resuelto?','']],
+[['¿Cuál es el proyecto y en qué momento está?','Un taller de huerta. Lo tengo pensado, pero no lo di nunca.'],['¿Qué parte quiero mover: algo que me cuesta o algo que quiero llevar más lejos?','El comienzo: no sé cómo hacer que la gente se enganche.'],['¿Qué pregunta quiero que me conteste esta prueba?','¿En qué momento se les prenden los ojos?'],['¿Cuál es la versión más simple que puedo mostrar o probar, aunque esté sin terminar?',''],['¿Con quién la pruebo?','']]];
+const P=[['Mirar','Primero, ver. Contá lo que pasa como si llegaras de visita a tu vida, sin retarte.',[]],
+['Sentir','Ahora correte de tu lugar y miralo desde otro.',[['c0','¿Cómo lo vive alguien que está cerca de esto?',['Mi hijo ya no me pregunta si juego con él.','Mi hermana dice que me cambia la cara cuando canto.','Un vecino me dijo que vendría aunque sea para charlar.']],['c1','¿Qué me pasa en el cuerpo cuando pienso en esto?',['Se me cierra el pecho cuando suena el teléfono.','Se me afloja la garganta.','Me acelero, y me dan ganas de seguir preparando.']]]],
+['Soltar','Para que entre algo nuevo, algo tiene que aflojar. Con nombrarlo alcanza.',[['p1','¿Qué tengo que soltar para que esto se mueva?',['La idea de que sin mí se cae todo.','Que tenga que salirme bien.','La versión perfecta del taller.']],['p2','¿Qué me voy a decir para no hacerlo?',['«Justo hoy es urgente».','«Ya estoy grande para esto».','«Todavía le falta».']]]],
+['Plantar','Este es el fondo del recorrido: quedate un minuto en silencio y fijate qué aparece.',[['name','Mi semilla es…',['Dejar el celular en otra pieza de ocho a diez, el jueves.','Grabarme cantando una canción, solo para mí.','Contarles la idea a dos personas en quince minutos.'],'Tiene que ser tuya, chica, y que la puedas probar en los próximos tres días.'],['p0','¿Qué día, a qué hora y dónde? ¿A quién le cuento?',['Jueves a las 20, en casa. Le aviso a mi compañera de trabajo.','Sábado a la mañana, en el auto. Le cuento a mi testigo.','Viernes a las 18, en la plaza. Les aviso hoy.']],['p3','¿A quién le cuento que la voy a hacer?',null],['b0','Mi apuesta: creo que va a pasar…',['Me van a buscar igual y voy a estar pensando en eso.','Me va a dar vergüenza y la voy a borrar.','Me van a decir que está buena, por compromiso.']],['b1','Mi apuesta: voy a mirar…',['Cuántas veces voy a buscar el celular.','Qué hace mi voz cuando nadie escucha.','En qué momento se inclinan para adelante.'],'Una sola cosa.'],['b2','Mi apuesta: voy a prestar atención a…',['El momento en que digo «lo miro un segundo».','Cuando me den ganas de cortar a la mitad.','Cuando empiece a explicar de más.'],'El momento en que solés volver a lo de siempre.']]],
+['Probar','Hacela como salga: es para aprender. Mientras tanto, una sola pregunta: ¿qué me está pasando ahora?',[]],
+['Cosechar','Volvé dos o tres días después. Muchos efectos llegan tarde y en otro lado.',[]]];
+const H=[['h0','¿Qué pasó?',['Lo dejé en la pieza. Fui a buscarlo dos veces. Hubo tres mensajes.','Canté dos canciones. A la primera me reí.','Hablé diez minutos y me hicieron cinco preguntas.'],'Como si lo hubiera filmado una cámara.'],['h1','¿En qué acerté con mi apuesta y qué me sorprendió?',['Lo busqué, sí. Pero ninguno de los mensajes era urgente.','No la borré.','No les importó el programa: querían meter las manos en la tierra.']],['h2','¿Qué sentí antes, durante y después?',['Inquietud, aburrimiento y después calma.','Vergüenza, risa, ganas de más.','Nervios, entusiasmo, alivio.']],['h3','¿Llegó el momento al que iba a prestar atención? ¿Qué hice ahí?',['Sí. Me paré, me di cuenta y volví a la mesa.','Quise cortar y seguí una estrofa más.','Me escuché explicando de más y les pregunté a ellos.']],['h4','¿Apareció el juez? ¿Qué dijo?',null],['h5','Si hubo alguien más, ¿cómo lo habrá vivido?',['Mi hijo trajo un juego sin que yo dijera nada.','Fue a solas esta vez.','Uno me escribió después con una idea.']]];
+const N=[['n0','¿Qué hice en su lugar?',['Contesté mails hasta las once.','Ordené el placard.','Seguí corrigiendo la presentación.'],'No haberla hecho también sirve. Sin excusas y sin castigarte.'],['n1','¿Qué ganó: lo urgente, lo de otro o el miedo?',['Lo de otro.','El miedo.','El miedo, disfrazado de perfección.']],['n2','¿La semilla era muy grande, o no era mía?',null],['n3','¿Cómo sería la mitad de esa semilla?',['Media hora sin celular, durante la cena.','Tararear en la ducha y prestar atención.','Contárselo a una sola persona, por audio.']]];
+const X=[['e0','¿Qué siguió pasando a partir de eso?',null],['e1','¿Se movió algo en otra área de mi vida?',['Dormí mejor. Y al otro día trabajé más rápido.','Volví a escuchar música mientras cocino.','Me animé a mostrar otra cosa que tenía guardada.']],['e2','¿Qué volvió a su lugar de siempre?',['El viernes contesté a las diez de la noche.','Dejé pasar toda la semana sin cantar.','Volví a encerrarme a preparar.']],['e4',['¿El límite se sostuvo? ¿Quién lo empujó, el otro o yo?','¿Tengo más ganas o menos? ¿Qué paso se ve ahora que antes no?','¿Qué contestó la prueba? ¿Qué cambio y qué dejo?'],['Lo empujé yo. Nadie me había pedido nada.','Más ganas. Ahora veo que podría preguntar en el coro del barrio.','Que hay que arrancar con las manos en la tierra. Dejo la charla para el final.']],['e3','¿Qué vi de mí que no había visto?',['Que ser imprescindible me da seguridad.','Que me escondo detrás de la falta de tiempo.','Que preparo de más para no exponerme.']],['e5','Si volviera a apostar hoy, ¿qué pondría distinto?',null]];
+const FR=['fr','Lo que me llevo, en una frase',['Lo urgente no era mío.','No me faltaba tiempo, me faltaba permiso.','Mostrar antes me ahorra trabajo.']];
 const C=[['La riego','La repito igual.'],['La cambio','Más chica, en otro momento o de otra manera.'],['La suelto','Ya me mostró lo que tenía para mostrarme.']];
-const nu=()=>({door:-1,a:{},st:0,ok:null,dec:-1});let S={s:[nu()],i:0},gar=false;const s=()=>S.s[S.i];
-const steps=x=>{let r=['door'];if(x.door<0)return r;r.push(...DQ[x.door].map((_,i)=>'d'+i),'name','p0','p1','p2','p3','b0','b1','b2','w1');
-if(x.ok===true){r.push('h0','h1','h2','h3','h4','h5','w2','e0','e1','e2','e3','e4','e5','dec');if(x.dec>=0)r.push('fr','fin')}
-if(x.ok===false){r.push('n0','n1','n2','n3','nd');if(x.dec>=0)r.push('fr','fin')}return r};
-const key=x=>steps(x)[Math.min(x.st,steps(x).length-1)],qq=(x,k)=>k==='e4'?[E4[x.door]]:/^d\d$/.test(k)?[DQ[x.door][+k[1]]]:Q[k];
-const grow=x=>{const r=steps(x),n=r.indexOf(key(x)),at=k=>r.includes(k)&&n>=r.indexOf(k);return at('fin')?5:at('e0')?4:at('h0')||at('n0')?3:at('w1')?2:at('p0')?1:0};
-const phase=x=>{const k=key(x);return/^(door|d\d|name)$/.test(k)?0:/^(p|b)\d$/.test(k)?1:/^(w1|h\d|n)/.test(k)?2:3};
-const fit=()=>{const m=innerWidth<=720;document.querySelector('#sc svg').setAttribute('viewBox',m?'0 180 400 220':'0 0 400 600');$('pl').setAttribute('transform',m?'translate(200 340) scale(.56) translate(-200 -340)':'')};fit();addEventListener('resize',fit);
-$('st').innerHTML=Array.from({length:46},(_,i)=>`<circle cx="${(i*i*37+i*113+23)%400}" cy="${(i*i*53+i*29+11)%250}" r="${i%5?.9:1.8}" opacity="${.45+i%4*.15}"/>`).join('');
-$('ra').innerHTML=['M200 400C200 430 196 450 202 500S196 560 200 590','M198 404C180 430 150 430 128 456S96 500 70 510','M202 404C222 428 250 432 272 452S310 500 334 506','M199 430C186 452 176 470 166 500S160 540 146 560','M202 440C216 460 226 482 234 506S250 546 262 556'].map(d=>`<path d="${d}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>`).join('');
-const H=[[201,318,1,1.0],[202,300,-1,1.05],[199,258,1,.95],[198,236,-1,.9],[197,206,1,.75]];
-$('ho').innerHTML=H.map(([x,y,f,z])=>`<g transform="translate(${x} ${y}) scale(${f*z} ${z})"><g class="lf" style="transform:scale(0)"><path d="M0 0C14-34 52-44 82-34 70-6 36 10 0 0z" fill="#79b356"/><path d="M0 0C24-14 50-26 82-34 70-6 36 10 0 0z" fill="#548c45"/><path d="M0 0C24-14 50-26 78-33" fill="none" stroke="#b8dc8d" stroke-width="1.5"/></g></g>`).join('');
-$('fl').innerHTML=Array.from({length:10},(_,i)=>`<ellipse cx="200" cy="118" rx="12" ry="32" fill="${i%2?'#f2c14e':'#ffd97a'}" transform="rotate(${i*36} 200 150)"/>`).join('')+'<circle cx="200" cy="150" r="17" fill="#b8691f"/><circle cx="196" cy="146" r="9" fill="#d98a33"/>';
-function scene(g){$('se').style.transform=`scale(${g?1:0})`;$('gl').style.opacity=g?.9:0;$('al').style.opacity=[0,0,.12,.4,.75,1][g];$('sol').style.opacity=g>3?1:0;$('sol').style.transform=g>4?'translateY(-60px)':'none';$('st').style.opacity=[1,1,.9,.5,.15,0][g];
-$('tallo').style.opacity=g>1?1:0;$('ra').style.opacity=g?1:0;$('tallo').style.strokeDashoffset=[100,100,64,40,14,0][g];document.querySelectorAll('.lf').forEach((e,i)=>e.style.transform=`scale(${i<[0,0,1,2,4,5][g]?1:0})`);
-document.querySelectorAll('#ra path').forEach((e,i)=>{const o=Math.max(0,100-Math.max(0,g*34-i*9));e.style.strokeDashoffset=o;e.style.opacity=o<100?1:0});$('fl').style.transform=`scale(${g>4?1:0})`}
+const nu=()=>({door:-1,a:{},ok:null,dec:-1});let S={s:[nu()],i:0,ne:0},gar=false;const s=()=>S.s[S.i],has=(x,k)=>!!x.a[k]?.trim();
+const qs=(x,i)=>(i===0?(x.door<0?[]:DQ[x.door].map((q,j)=>['d'+j,q[0],q[1]?[q[1],q[1],q[1]]:null])):i===4?(x.ok===true?H:x.ok===false?N:[]):i===5?(x.ok===false?[FR]:[...X,FR]):P[i][2]).filter(q=>q[2]||has(x,q[0])).map(q=>[q[0],Array.isArray(q[1])?q[1][Math.max(0,x.door)]:q[1],q[2]?.[x.door<0?1:x.door]||'',q[3]||'']);
+const reach=x=>{let r=-1;if(x.door>=0)r=0;for(let i=0;i<6;i++)if(qs(x,i).some(q=>has(x,q[0])))r=i;if(x.ok!==null)r=Math.max(r,4);if(x.dec>=0)r=5;return r};
+const grow=x=>x.dec>=0?5:X.some(q=>has(x,q[0]))?4:x.ok!==null?3:has(x,'b0')?2:has(x,'name')?1:0;
+const FQ=[0,.2,.35,.5,.76,1];
+$('st').innerHTML=Array.from({length:70},(_,i)=>`<circle cx="${(i*i*37+i*113+23)%760-180}" cy="${(i*i*53+i*29+11)%270-50}" r="${i%5?.9:1.8}" opacity="${.45+i%4*.15}"/>`).join('');
+$('ra').innerHTML=['M200 476C200 510 196 540 200 596','M198 480C180 506 150 508 128 528S96 566 70 574','M202 480C222 504 250 508 272 526S310 562 334 570','M199 500C186 520 176 540 164 590','M202 506C216 526 226 546 238 592'].map(d=>`<path d="${d}" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="100"/>`).join('');
+$('ho').innerHTML=[[202,276,1,1],[202,258,-1,1.05],[199,226,1,.95],[198,206,-1,.9],[197,180,1,.75]].map(([x,y,f,z])=>`<g transform="translate(${x} ${y}) scale(${f*z} ${z})"><g class="lf" style="transform:scale(0)"><path d="M0 0C14-34 52-44 82-34 70-6 36 10 0 0z" fill="#79b356"/><path d="M0 0C24-14 50-26 82-34 70-6 36 10 0 0z" fill="#548c45"/><path d="M0 0C24-14 50-26 78-33" fill="none" stroke="#b8dc8d" stroke-width="1.5"/></g></g>`).join('');
+$('fl').innerHTML=Array.from({length:10},(_,i)=>`<ellipse cx="200" cy="98" rx="12" ry="32" fill="${i%2?'#f2c14e':'#ffd97a'}" transform="rotate(${i*36} 200 130)"/>`).join('')+'<circle cx="200" cy="130" r="17" fill="#b8691f"/><circle cx="196" cy="126" r="9" fill="#d98a33"/>';
+const L=$('u0').getTotalLength(),LB=[[0,-18,'middle'],[16,2,'start'],[4,-18,'start'],[0,44,'middle'],[-16,-2,'end'],[0,-18,'middle']];
+$('pt').innerHTML=P.map((p,i)=>{const q=$('u0').getPointAtLength(L*FQ[i]),b=LB[i];return `<g data-i="${i}" transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})"><circle r="22" fill="transparent"/>${i===3?'':'<circle class="o" r="9" fill="#0b1b48" stroke="#7f95dc" stroke-width="3"/>'}<text x="${b[0]}" y="${b[1]}" text-anchor="${b[2]}">${p[0]}</text></g>`}).join('');
+const fit=()=>document.querySelector('#sc svg').setAttribute('viewBox',innerWidth<=800?'-140 66 680 540':'-34 0 468 600');fit();addEventListener('resize',fit);
+let cur=0;
+function scene(){const x=gar?null:s(),g=gar?5:grow(x),r=gar?5:reach(x);$('se').style.transform=`scale(${g?1:0})`;$('gl').style.opacity=g?.9:0;$('al').style.opacity=[0,0,.12,.4,.75,1][g];$('sol').style.opacity=g>3?1:0;$('sol').style.transform=g>4?'translateY(-60px)':'none';$('st').style.opacity=[1,1,.9,.5,.15,0][g];
+$('u1').style.opacity=r<0?0:1;$('u1').style.strokeDashoffset=100-100*(FQ[r]??0);
+$('tallo').style.opacity=g>1?1:0;$('tallo').style.strokeDashoffset=[100,100,38,26,10,0][g];document.querySelectorAll('.lf').forEach((e,i)=>e.style.transform=`scale(${i<[0,0,1,2,4,5][g]?1:0})`);
+document.querySelectorAll('#ra path').forEach((e,i)=>{const o=Math.max(0,100-Math.max(0,g*34-i*9));e.style.strokeDashoffset=o;e.style.opacity=o<100?1:0});$('fl').style.transform=`scale(${g>4?1:0})`;
+document.querySelectorAll('#pt .o').forEach(e=>{const i=+e.parentNode.dataset.i;e.setAttribute('fill',i<=r?'#f2c14e':'#0b1b48')});strip(r)}
+function strip(r){const X0=[24,86,148,210,272,334],Y=[18,34,46,50,42,18];$('str').innerHTML=gar?'':`<svg viewBox="0 0 358 72" role="img" aria-label="Recorrido"><path d="M24 18C40 44 120 52 180 51S320 44 334 18" fill="none" stroke="#3a57ad" stroke-width="4"/>${P.map((p,i)=>`<g data-i="${i}" style="cursor:pointer"><rect x="${X0[i]-29}" width="58" height="72" fill="transparent"/><circle cx="${X0[i]}" cy="${Y[i]}" r="${i===cur?10:7}" fill="${i===cur?'#f3f1e6':i<=r?'#f2c14e':'#17317a'}" stroke="#7f95dc" stroke-width="2"/></g>`).join('')}<text x="179" y="27" text-anchor="middle" fill="#f3f1e6" style="font:650 17px Figtree,sans-serif">${cur+1} de 6 · ${P[cur][0]}</text></svg>`}
 const arch=i=>`<svg viewBox="0 0 76 92" aria-hidden="true"><path d="M8 88V38a30 30 0 0160 0v50z" fill="#071331" stroke="#f2c14e" stroke-width="3"/>`+['<path d="M14 88V38a24 24 0 0148 0v50z" fill="#2f55b5"/><path d="M38 14v74M14 52h48" stroke="#071331" stroke-width="2.5"/><circle cx="54" cy="60" r="3.5" fill="#f2c14e"/>','<path d="M14 88V38a24 24 0 0148 0v50z" fill="#ffe39a"/><path d="M14 88V38a24 24 0 0116-22v66z" fill="#2f55b5"/><path d="M36 88c2-14 12-20 26-26v26z" fill="#e0a43a"/>','<path d="M14 88V38a24 24 0 0148 0v50z" fill="#2f55b5"/><path d="M26 88V62a12 12 0 0124 0v26z" fill="#ffe39a" stroke="#071331" stroke-width="2.5"/><path d="M38 86V70m0 4c-5-1-7-4-7-8 5 0 7 3 7 8zm0-2c0-5 3-8 7-8 0 5-3 8-7 8z" stroke="#548c45" stroke-width="2" fill="#548c45"/>'][i]+'</svg>';
 const save=()=>{try{localStorage.setItem('mi-semilla',JSON.stringify(S))}catch{}};
-const card=(id,h,t,p)=>`<button class="d" id="${id}" ${p?'':'style="grid-template-columns:minmax(0,1fr)"'}>${p||''}<span><b>${h}</b>${t}</span></button>`;
-const sum=(x,ks)=>ks.filter(k=>x.a[k]?.trim()).map(k=>`<div class="sum"><small>${E(qq(x,k)[0])}</small><p>${E(x.a[k])}</p></div>`).join('');
-const txt=(x,ks)=>['Mi semilla: '+(x.a.name||'sin nombre'),'Puerta: '+(D[x.door]?.[0]||''),'',...ks.filter(k=>k!=='name'&&x.a[k]?.trim()).map(k=>qq(x,k)[0]+'\n'+x.a[k]+'\n')].join('\n').trim();
-const all=x=>steps(x).filter(k=>k==='e4'||Q[k]||/^d\d$/.test(k));
-function draw(){const x=s(),k=key(x),v=$('v');$('gb').textContent=gar?'Volver':'Mi jardín ('+S.s.length+')';$('ph').innerHTML=['Elegir','Preparar','Hacer','Mirar'].map((n,i)=>`<span class="${!gar&&i<=phase(x)?'on':''}">${n}</span>`).join('');scene(gar?5:grow(x));
-const back=x.st?'<button class="b" id="bk">Atrás</button>':'';let h='';
-if(gar)h='<h1>Mi jardín</h1>'+S.s.map((y,i)=>`<div class="row" style="flex-wrap:nowrap">${card('o'+i,E(y.a.name||'Semilla sin nombre'),`<span class="soft">${['Recién empezada','En preparación','Plantada','Mirando qué pasó','Mirando los efectos','Terminada'][grow(y)]}</span>`)}<button class="b" id="x${i}" aria-label="Borrar semilla">Borrar</button></div>`).join('')+'<div class="row"><button class="g" id="new">Nueva semilla</button></div>';
-else if(k==='door')h='<h1>¿Por qué puerta entro?</h1><p class="soft">Una semilla es una acción chica para ver qué pasa cuando movés algo. Pensá en un área de tu vida que hoy te llame la atención y elegí la que más se le parezca.</p>'+D.map((d,i)=>card('c'+i,d[0],d[1],arch(i))).join('');
-else if(k==='w1')h=`<h1>Plantada</h1><p>Mientras la hagas, llevate una sola pregunta: <strong>¿qué me está pasando ahora?</strong></p><div>${sum(x,['name','p0','b0','b1','b2'])}</div><div class="row"><button class="g" id="si">Ya la hice</button><button class="b" id="no">No la hice</button><button class="b" id="cp">Copiar para mi testigo</button>${back}</div>`;
-else if(k==='w2')h=`<h1>Ahora dejala trabajar</h1><p>Muchos efectos llegan tarde y en otro lado. Volvé en dos o tres días y miralos.</p><div class="row"><button class="g" id="nx">Mirar los efectos</button>${back}</div>`;
-else if(k==='dec')h='<h1>¿Y ahora qué hago con esta semilla?</h1>'+C.map((c,i)=>card('k'+i,c[0],c[1])).join('')+`<div class="row">${back}</div>`;
-else if(k==='nd')h='<h1>¿Qué hago con esta semilla?</h1>'+card('hf','Planto la mitad',E(x.a.n3||'Una versión más chica.'))+card('k2','La suelto','Elijo otra cuando quiera.')+`<div class="row">${back}</div>`;
-else if(k==='fin')h=`<h1>${E(x.a.fr||'Esto es lo que vi')}</h1><p class="soft">${C[x.dec][0]}. ${C[x.dec][1]}</p><div>${sum(x,all(x).filter(z=>z!=='fr'))}</div><div class="row"><button class="g" id="ag">${['Volver a plantarla','Plantar la versión nueva','Elegir otra semilla'][x.dec]}</button><button class="b" id="cp">Copiar todo</button>${back}</div>`;
-else{const q=qq(x,k),b={h1:'b0',h3:'b2'}[k];h=`<h1><label for="f">${q[0]}</label></h1>${b&&x.a[b]?`<div class="sum"><small>Tu apuesta decía</small><p>${E(x.a[b])}</p></div>`:''}${q[1]?`<p class="soft">${q[1]}</p>`:''}<textarea id="f">${E(x.a[k]||'')}</textarea><div class="row"><button class="g" id="nx"></button>${back}</div>`}
-v.innerHTML=h+'<span id="cm" class="soft" aria-live="polite"></span>';lab();if($('f')&&matchMedia('(min-width:721px)').matches)$('f').focus();save()}
-const lab=()=>{if($('nx')&&$('f'))$('nx').textContent=$('f').value.trim()?'Seguir':'Saltar'};
-const go=n=>{s().st=n;draw();if(innerWidth>720)scrollTo(0,0);else $('pn').scrollIntoView({block:'start'})};
-$('v').addEventListener('input',e=>{if(e.target.id==='f'){s().a[key(s())]=e.target.value;lab();save()}});
-$('v').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&$('nx'))$('nx').click()});
-$('gb').onclick=()=>{gar=!gar;draw()};
-const clone=(x,at)=>{const y={...nu(),door:x.door,a:{}};for(const k in x.a)if(/^(d|name|p)/.test(k))y.a[k]=x.a[k];S.s.push(y);S.i=S.s.length-1;y.st=steps(y).indexOf(at);return y};
-$('v').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const x=s(),id=b.id,n=+id.slice(1);
-if(id==='nx')go(x.st+1);else if(id==='bk')go(x.st-1);
-else if(/^c\d$/.test(id)){if(x.door!==n){for(const k in x.a)if(/^d\d/.test(k))delete x.a[k];x.door=n}go(1)}
-else if(id==='si'||id==='no'){const y=id==='si';if(x.ok!==y)x.dec=-1;x.ok=y;go(x.st+1)}
-else if(/^k\d$/.test(id)){x.dec=n;go(x.st+1)}
-else if(id==='hf'){const y=clone(x,'name');if(x.a.n3)y.a.name=x.a.n3;x.dec=1;draw()}
-else if(id==='ag'){if(x.dec===2){S.s.push(nu());S.i=S.s.length-1}else clone(x,x.dec?'name':'p0');go(s().st)}
-else if(id==='new'){S.s.push(nu());S.i=S.s.length-1;gar=false;go(0)}
-else if(/^o\d+$/.test(id)){S.i=n;gar=false;draw()}
-else if(/^x\d+$/.test(id)){if(b.dataset.y){S.s.splice(n,1);if(!S.s.length)S.s=[nu()];S.i=Math.min(S.i>n?S.i-1:S.i,S.s.length-1);draw()}else{b.dataset.y=1;b.textContent='¿Seguro?'}}
-else if(id==='cp'){try{await navigator.clipboard.writeText(txt(x,key(x)==='w1'?['p0','b0','b1','b2']:all(x)));$('cm').textContent='Copiado. Ya lo podés pegar.'}catch{$('cm').textContent='No se pudo copiar. Sacale una captura.'}}});
-const start=d=>{try{const o=d?.S||JSON.parse(localStorage.getItem('mi-semilla')||'null');if(o?.s?.length)S=o}catch{}gar=!!d?.gar;draw()};
+const fld=(x,q)=>`<div class="q"><label for="f-${q[0]}">${q[1]}</label>${q[3]?`<p class="soft" style="font-size:16px">${q[3]}</p>`:''}${q[2]?`<p class="ej">Por ejemplo: ${q[2]}</p>`:''}<textarea id="f-${q[0]}" rows="1">${E(x.a[q[0]]||'')}</textarea></div>`;
+const cards=(p,A,sel,ic)=>A.map((d,i)=>`<button class="d" id="${p}${i}" aria-pressed="${sel===i}">${ic?arch(i):''}<b>${d[0]}</b><span>${d[1]}</span></button>`).join('');
+const size=e=>{e.style.height='auto';e.style.height=e.scrollHeight+3+'px'};
+function draw(){const x=s(),v=$('v');document.body.classList.toggle('noej',!!S.ne);let h='';
+if(gar)h=`<h1>Mi jardín</h1><p class="soft" style="margin:8px 0 14px">Todas tus semillas. Tocá una para seguirla.</p>`+S.s.map((y,i)=>`<div class="y"><button id="o${i}"><b>${E(y.a.name||'Semilla sin nombre')}</b><br><span class="soft">${reach(y)<0?'Sin empezar':'Llegaste a: '+P[reach(y)][0].toLowerCase()}</span></button><button class="b" id="x${i}">Borrar</button></div>`).join('')+'<div class="row"><button class="g" id="new">Nueva semilla</button><button class="b" id="gb">Volver</button></div>';
+else{h=`<h1>Mi semilla</h1><p style="margin-top:10px">Una acción chica para ver qué pasa cuando movés algo. Este es el recorrido completo: bajás a mirar, plantás en el fondo y subís probando.</p><p class="soft" style="margin-top:8px">Hoy llegás hasta Plantar. Lo demás te espera para después. No hace falta contestar todo.</p><div class="row"><button class="b" id="ne">${S.ne?'Mostrar ejemplos':'Ocultar ejemplos'}</button><button class="b" id="gb">Mi jardín (${S.s.length})</button></div>`;
+P.forEach((p,i)=>{h+=`<section id="s${i}"><h2>${p[0]}</h2><p>${p[1]}</p>`;
+if(i===0)h+=`<p style="margin-top:16px;font-weight:650">¿Por qué puerta entro?</p><div id="ds">${cards('c',D,x.door,1)}</div>`+(x.door<0?'<p class="soft" style="margin-top:16px">Pensá en un área de tu vida que hoy te llame la atención. Al elegir una puerta aparecen sus preguntas.</p>':'');
+if(i===4)h+=`<div class="row"><button class="b" id="si" aria-pressed="${x.ok===true}">Ya la hice</button><button class="b" id="no" aria-pressed="${x.ok===false}">No la hice</button></div>`+(x.ok===null?`<p class="soft" style="margin-top:14px">Cuando vuelvas te voy a preguntar qué pasó, en qué acertaste con tu apuesta, qué sentiste y cómo lo vivió el otro.</p>`:'')+(has(x,'b0')&&x.ok?`<p class="q" id="ap"><b>Tu apuesta decía:</b> ${E(x.a.b0)}</p>`:'');
+const Q=qs(x,i),fr=i===5?Q.pop():0;h+=Q.map(q=>fld(x,q)).join('');
+if(i===3)h+='<div class="row"><button class="g" id="cp">Copiar para mi testigo</button><span id="cm" class="soft" aria-live="polite"></span></div>';
+if(i===5)h+=`<p class="q" style="font-weight:650;font-size:18px">¿Y ahora qué hago con esta semilla?</p><div id="ds" style="margin-top:10px">${cards('k',C,x.dec)}</div>${fld(x,fr)}<div class="row">${x.dec>=0?`<button class="g" id="ag">${['Volver a plantarla','Plantar la versión nueva','Elegir otra semilla'][x.dec]}</button>`:''}<button class="b" id="ca">Copiar todo</button><span id="cn" class="soft" aria-live="polite"></span></div>`;
+h+='</section>'});h+='<p class="soft" style="font-size:14px;margin-top:40px">Lo que escribís queda solo en este dispositivo y navegador. Para guardarlo en otro lado, copialo. Jardín de Gente.</p>'}
+v.innerHTML=h;v.querySelectorAll('textarea').forEach(size);scene();save();spy()}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cur=+e.target.id[1];strip(reach(s()))}},{rootMargin:'-25% 0px -65% 0px'});
+const spy=()=>{io.disconnect();document.querySelectorAll('section').forEach(e=>io.observe(e))};
+const keep=f=>{const y=scrollY;f();scrollTo({top:y,behavior:'instant'})},to=i=>$('s'+i)?.scrollIntoView();
+for(const n of['pt','str'])$(n).addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g&&!gar)to(g.dataset.i)});
+addEventListener('resize',()=>document.querySelectorAll('textarea').forEach(size));
+const txt=(x,I)=>['Mi semilla: '+(x.a.name||'(sin nombre)'),x.door>=0?'Puerta: '+D[x.door][0]:'',...I.flatMap(i=>qs(x,i).filter(q=>q[0]!=='name'&&has(x,q[0])).map(q=>'\n'+q[1]+'\n'+x.a[q[0]])),I.length>1&&x.dec>=0?'\n'+C[x.dec][0]:''].filter(Boolean).join('\n');
+const cop=async(t,o)=>{try{await navigator.clipboard.writeText(t);$(o).textContent='Copiado. Ya lo podés pegar.'}catch{$(o).textContent='No se pudo copiar. Sacale una captura.'}};
+$('v').addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){s().a[e.target.id.slice(2)]=e.target.value;size(e.target);scene();save()}});
+$('v').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=s(),id=b.id,n=+id.slice(1);
+if(/^c\d$/.test(id)){if(x.door!==n){for(const k in x.a)if(/^d\d/.test(k))delete x.a[k];x.door=n}keep(draw)}
+else if(id==='si'||id==='no'){x.ok=id==='si';keep(draw)}else if(/^k\d$/.test(id)){x.dec=n;keep(draw)}
+else if(id==='ne'){S.ne=S.ne?0:1;keep(draw)}else if(id==='gb'){gar=!gar;draw();scrollTo(0,0)}
+else if(id==='cp')cop(txt(x,[3]),'cm');else if(id==='ca')cop(txt(x,[0,1,2,3,4,5]),'cn');
+else if(id==='ag'){const y=nu();if(x.dec<2){y.door=x.door;for(const k in x.a)if(/^(d|c|name|p)/.test(k))y.a[k]=x.a[k];if(x.dec===1&&has(x,'n3'))y.a.name=x.a.n3}S.s.push(y);S.i=S.s.length-1;draw();if(x.dec<2)to(3);else scrollTo(0,0)}
+else if(id==='new'){S.s.push(nu());S.i=S.s.length-1;gar=false;draw();scrollTo(0,0)}
+else if(/^o\d+$/.test(id)){S.i=n;gar=false;draw();scrollTo(0,0)}
+else if(/^x\d+$/.test(id)){if(b.dataset.y){S.s.splice(n,1);if(!S.s.length)S.s=[nu()];S.i=Math.min(S.i>n?S.i-1:S.i,S.s.length-1);draw()}else{b.dataset.y=1;b.textContent='¿Seguro?'}}});
+const start=d=>{try{const o=d?.S||JSON.parse(localStorage.getItem('mi-semilla')||'null');if(o?.s?.length)S={ne:0,...o}}catch{}gar=!!d?.gar;draw()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,gar}));h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>
