@@ -1,131 +1,115 @@
 <!DOCTYPE html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mi rueda de hoy</title>
-<meta name="description" content="¿Alrededor de qué gira tu vida? Marcá las frases que van con vos y mirá qué queda en el centro.">
-<meta property="og:title" content="Mi rueda de hoy · Jardín de Gente"><meta property="og:description" content="¿Alrededor de qué gira tu vida? Marcá las frases que van con vos y mirá qué queda en el centro."><meta property="og:url" content="https://jardindegente.com/rueda">
+<meta name="description" content="Un test de cinco minutos: 33 frases, lo primero que te salga y una sorpresa al final.">
+<meta property="og:title" content="Mi rueda de hoy · Jardín de Gente"><meta property="og:description" content="Un test de cinco minutos: 33 frases, lo primero que te salga y una sorpresa al final."><meta property="og:url" content="https://jardindegente.com/rueda">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;650&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0a1a44;--deep:#071331;--mid:#17317a;--ink:#f3f1e6;--soft:#b9c6ec;--gold:#f2c14e}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:74px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(30px,4.4vw,44px)}p{margin:0}
-.band{padding:clamp(24px,3.6vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
-button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.b{background:none;border:1.5px solid #5b74c4;border-radius:99px;padding:8px 18px}.b:hover{border-color:var(--gold)}
-.g{background:var(--gold);border:0;border-radius:99px;padding:10px 22px;color:#1b1503;font-weight:650}
-.soft{color:var(--soft)}[hidden]{display:none!important}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(36px,6vw,54px)}h2{font-size:clamp(28px,4vw,40px)}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:48px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.soft{color:var(--soft)}[hidden]{display:none!important}
+.b{background:none;border:1.5px solid #5b74c4;border-radius:99px;padding:9px 20px}.b:hover{border-color:var(--gold)}
+.g{background:var(--gold);border:0;border-radius:99px;padding:13px 28px;color:#1b1503;font-weight:650}
+.band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}.in{max-width:1080px;margin:auto}.n{max-width:680px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+#pr{position:sticky;top:0;z-index:2;background:var(--deep);padding:12px max(5vw,16px);box-shadow:0 6px 14px #050d24}
+#pr div{max-width:680px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+#pr i{height:10px;border-radius:9px;background:var(--mid);overflow:hidden;display:block}#pr i b{display:block;height:100%;background:var(--gold);transition:width .3s}
+fieldset{border:0;border-bottom:1px solid #23397c;margin:0;padding:20px 0 22px}legend{float:left;width:100%;padding:0;font-size:20px;font-weight:500;line-height:1.35;text-wrap:balance}
+.o{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:12px}
+.o label{position:relative;display:grid;place-items:center;min-height:50px;border-radius:14px;background:var(--mid);cursor:pointer;font-weight:500}.o label:hover{background:#1f3f98}
+.o input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.o label:has(:checked){background:var(--gold);color:#1b1503;font-weight:650}.o label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.falta legend::after{content:' Te falta esta.';color:#ffb59c}
+</style></head><body><main>
+<div id="test"><div class="band" style="padding-bottom:20px"><div class="n" style="margin:auto"><h1>Mi rueda de hoy</h1>
+<p style="margin-top:12px">Son 33 frases y lleva unos cinco minutos. Respondé todas con lo primero que te salga, pensando en cómo es tu vida hoy y no en cómo te gustaría que fuera.</p>
+<p class="soft" style="margin-top:8px">No hay respuestas buenas ni malas. Al final te espera una sorpresa.</p></div></div>
+<div id="pr"><div><i><b id="bar" style="width:0"></b></i><span id="num" aria-live="polite"></span></div></div>
+<div class="band" style="padding-top:6px"><div class="n" style="margin:auto"><div id="list"></div><div class="row"><button class="g" id="nx"></button><button class="b" id="pv">Atrás</button></div></div></div></div>
 <style>
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-.w{position:sticky;top:12px;text-align:center}.w svg{width:100%;max-width:520px;display:block;margin:auto}
-.w text{font-weight:650;font-size:16px;text-anchor:middle;dominant-baseline:central}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
-.tabs button{background:var(--mid);border:0;border-radius:12px;padding:8px 14px;font-size:15px}
-.tabs [aria-selected=true],#mode [aria-pressed=true]{background:var(--ink);color:var(--deep);font-weight:650}
-.it{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:12px;cursor:pointer;min-height:48px;line-height:1.35}
-.it:hover{background:#12296a}.it:has(input:checked){background:var(--mid)}
-.it input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid #7f95dc;border-radius:50%}
-.it input:checked{border:8px solid var(--gold)}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
-#bar{display:none}
-@media(max-width:660px){.top{grid-template-columns:minmax(0,1fr)}.w{position:sticky;top:0;order:2;background:var(--bg);z-index:1;padding:4px 0 8px;box-shadow:0 10px 12px -8px #071331}.w svg{height:min(36vh,290px)}.w text{font-size:20px}.top{gap:14px}.t1{display:contents}.hd{order:1}.ls{order:3}
-}
-</style>
-<main><div class="band"><div class="in top">
-<div class="w"><svg id="svg" viewBox="0 0 420 420" role="img" aria-label="Rueda de roles"></svg><p id="cap" class="soft" aria-live="polite"></p></div>
-<div class="t1"><div class="hd"><h1 id="h">¿Alrededor de qué gira tu vida?</h1>
-<p class="soft" id="sub" style="margin-top:10px">Marcá las frases que van con vos, sin pensarlo mucho. No hay buenas ni malas.</p>
-<div class="tabs" id="mode" style="margin-bottom:0"><button id="m0" aria-pressed="true">En general</button><button id="m1" aria-pressed="false">Mi última semana</button></div>
-<div class="row"><button class="b" id="ex">Ver un ejemplo</button><button class="b" id="rs">Empezar de nuevo</button></div></div>
-<div class="ls"><div class="tabs" id="tabs" role="tablist"></div><div id="list"></div>
-<div class="row"><button class="g" id="nx"></button></div>
-<details style="margin-top:18px"><summary class="soft" style="cursor:pointer;padding:10px 0">¿Algún rol no va con vos? Sacalo</summary><div class="tabs" id="roles" style="margin-top:4px"></div></details></div></div>
-</div></div>
-<style>
-#res{background:var(--deep)}.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
-#who{color:var(--gold);font:650 clamp(48px,9vw,92px)/1 Fraunces,Georgia,serif;margin:8px 0 16px}
-.ln{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid #22397f;padding:4px 0}
-.ln b{font-weight:650}.ln input,#want{width:100%;background:none;border:0;border-radius:8px;padding:10px 8px;min-height:44px;font-size:17px}
-.ln input:hover,.ln input:focus{background:#12296a}
+#rev{min-height:100vh;min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;background:var(--deep)}
+#svg{width:min(92vw,70vh,620px);display:block}#svg text{font-weight:650;font-size:16px;text-anchor:middle;dominant-baseline:central}
+#cap{min-height:3.2em;margin-top:14px;font-size:19px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+#who{color:var(--gold);font:650 clamp(44px,8vw,84px)/1.02 Fraunces,Georgia,serif;margin:8px 0 16px;overflow-wrap:anywhere}
+.ln{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px solid #22397f;padding:4px 0}
+.ln input,#want{width:100%;background:none;border:0;border-radius:8px;padding:10px 8px;min-height:46px}.ln input:hover,.ln input:focus{background:#12296a}
 .say{background:var(--gold);color:#1b1503}.say p{font:500 clamp(26px,4.2vw,42px)/1.25 Fraunces,Georgia,serif}
-#want{border-bottom:2px solid #1b1503;border-radius:0;font:inherit;padding:2px 0}#want::placeholder{color:#6b5310;opacity:1}
-.say .b{border-color:#1b1503}.say :focus-visible{outline-color:#1b1503}
+#want{border-bottom:2px solid #1b1503;border-radius:0;font:inherit;padding:2px 0}#want::placeholder{color:#6b5310;opacity:1}.say .b{border-color:#1b1503}.say :focus-visible{outline-color:#1b1503}
 @media(max-width:660px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="res"><div class="in"><div id="none"><h2>Acá va a aparecer tu centro</h2><p class="soft" style="margin-top:10px">Marcá algunas frases y mirá qué rol se va quedando con el medio.</p></div>
-<div id="tie" hidden><h2>Hay empate</h2><p class="soft" style="margin-top:10px">Cuando chocan entre sí, ¿cuál gana casi siempre?</p><div class="row" id="tb"></div></div>
-<div class="cols" id="ok" hidden><div><p>Hoy, en el centro:</p><div id="who"></div><p id="thin" class="soft"></p></div>
-<div><h2 style="font-size:28px">Desde ahí, los demás cambian de sentido</h2><p class="soft" style="margin:8px 0 12px">Son ejemplos. Si para vos es distinto, tocá la frase y cambiala.</p><div id="see"></div></div></div></div></section>
-<section class="band say" id="say" hidden><div class="in"><p><label for="want">Digo que quiero</label> <input id="want" autocomplete="off" placeholder="escribilo acá"> <span id="w1"></span><strong id="w2"></strong>.</p>
-<div class="row" style="margin-top:22px"><button class="b" id="cp">Copiar mi rueda</button><span id="cm" aria-live="polite"></span></div></div></section>
-<footer class="band soft" style="font-size:15px;padding-block:22px"><div class="in">Es una foto de hoy, no un diagnóstico. Lo que marcás queda en este dispositivo. Jardín de Gente · Inspirado en los centros de Stephen R. Covey.</div></footer>
-<div id="bar"></div></main>
+<div id="fin" hidden><div class="band" id="rev"><svg id="svg" viewBox="0 0 420 420" role="img" aria-label="Tu rueda"></svg><p id="cap" aria-live="polite"></p><div class="row" id="tb" style="justify-content:center;margin-top:0"></div></div>
+<div id="ok" hidden><section class="band"><div class="in cols"><div><p>Hoy, en el centro:</p><div id="who"></div><p id="thin" class="soft"></p></div>
+<div><h2 style="font-size:28px">Desde ahí, lo demás cambia de sentido</h2><p class="soft" style="margin:8px 0 12px">Son ejemplos. Si para vos es distinto, tocá la frase y cambiala.</p><div id="see"></div></div></div></section>
+<section class="band say"><div class="in"><p><label for="want">Digo que quiero</label> <input id="want" autocomplete="off" placeholder="escribilo acá"> pero mi vida gira alrededor <strong id="w2"></strong>.</p>
+<div class="row"><button class="b" id="cp">Copiar mi rueda</button><span id="cm" aria-live="polite"></span></div></div></section></div>
+<footer class="band soft" style="font-size:15px"><div class="in"><div class="row" style="margin:0 0 18px"><button class="b" id="vr">Volver a mis respuestas</button><button class="b" id="rs">Empezar de nuevo</button></div>Es una foto de hoy, no un diagnóstico. Lo que respondés queda en este dispositivo. Jardín de Gente · Inspirado en los centros de Stephen R. Covey.</div></footer></div></main>
 <script>{
-const $=i=>document.getElementById(i),R=['Trabajo','Plata','Pareja','Familia','Amigos','Casa','Cuerpo','Lo mío','Comunidad'],W=['el trabajo','la plata','la pareja','la familia','los amigos','la casa','el cuerpo','lo mío','la comunidad'];
-const C=['#3558bd','#2a479f','#4468cf','#27418f','#3a5fc6','#2d4ca8','#4a70d8','#243c86','#3f63cc'];
-const M=['Frases que me digo','Lo que me da seguridad','Cuando elijo, suele ganar','Lo que más me cuesta soltar','Al despertar','Durante el día','Cuando hay que elegir','Noche y finde'];
-const Q=[['Primero las obligaciones, después lo demás','Sin plata no se puede hacer nada','Si estamos bien en pareja, lo demás se acomoda','La familia está antes que todo','A los amigos no se les falla','Si mi casa está en orden, yo también','Sin salud no hay nada','Si no hago lo mío, me apago','Nadie se salva solo'],
-['Que me vaya bien en lo que hago','Tener un resto guardado','Sentir que mi pareja me elige','Que los míos estén bien','Tener a quién llamar','Tener mi lugar, mi casa','Sentirme bien físicamente','Tener un rumbo propio','Sentirme parte de un grupo'],
-['Lo que hace falta para cumplir','Lo que más conviene económicamente','Lo que necesita mi pareja','Lo que espera mi familia','No quedar mal con mi gente','Dejar la casa resuelta','Lo que el cuerpo me pide','Lo que tengo ganas de hacer','Lo que le sirve al grupo'],
-['Sentir que rindo y que soy útil','Controlar los gastos','La idea de que todo sea de a dos','Hacerme cargo de los míos','Estar siempre para mis amigos','Que en casa las cosas sean a mi manera','Mi rutina de cuidado','Mis tiempos y mi espacio','Mi lugar en el grupo'],
-['Lo primero que miro son mensajes de trabajo','Arranco haciendo cuentas de lo que hay que pagar','Mi ánimo depende de cómo estamos con mi pareja','Me levanto resolviendo cosas de mi familia','Antes de levantarme ya contesté en el grupo de amigos','Arranco ordenando o limpiando algo','Me muevo, entreno o desayuno sin apuro','Me guardo un rato para algo mío','Reviso los grupos del barrio, el club o donde participo'],
-['Como frente a la compu o pensando en un pendiente','Elijo qué hacer según cuánto deja o cuánto sale','Estoy pendiente de si mi pareja me escribió','Freno lo que hago cuando me llama mi familia','Me organizo el día para poder ver a alguien','Uso los huecos para compras, trámites o arreglos','Paro cuando el cuerpo me lo pide','Avanzo aunque sea un poco con un proyecto propio','Le doy una mano a alguien de un grupo del que soy parte'],
-['Si surge algo del trabajo, cambio mis planes','Digo que sí a cosas que no quiero porque suman plata','Antes de decidir pienso qué va a decir mi pareja','Me cuesta decirle que no a mi familia','Voy aunque no tenga ganas, para no quedar mal','Hasta que la casa no está en orden, no arranco con otra cosa','Cancelo un plan si necesito descansar','Defiendo mi espacio aunque alguien se moleste','Me ofrezco para organizar algo, aunque ya tenga bastante'],
-['Me acuesto repasando lo que quedó pendiente','Me desvelan las cuentas','Casi todo mi tiempo libre es con mi pareja','El fin de semana se arma alrededor de mi familia','Un finde sin planes con amigos me pesa','El finde se me va en poner la casa al día','Cuido la hora de irme a dormir','Hago algo que me gusta, sin que sirva para nada','Tengo un encuentro fijo con un grupo, taller o club']];
-const V=[[0,'La razón para no parar','Me apoya o me frena','Me interrumpe','Los veo cuando afloje','El lugar donde duermo','Que aguante','Cuando termine todo','Cuando tenga tiempo'],
-['Lo que deja o no deja',0,'Suma o gasta','Un gasto o un respaldo','Salidas que salen caras','Una cuenta más','Lo atiendo si es urgente','Un lujo','Aporto si sobra'],
-['Horas que nos quita','Para hacer cosas juntos',0,'Se mete o nos ayuda','Los nuestros, o una competencia','Nuestro nido','Para gustarle','Lo que dejé para después','Vamos juntos, o no voy'],
-['Lo que hago para que no falte','Para ellos','Mi socio en la logística',0,'Los veo si queda lugar','El cuartel general','Que no me enferme, no puedo parar','Me da culpa','Lo que les sirve a los míos'],
-['Un tema para contar','Para poder ir','Se suma o me corta','Un compromiso',0,'El punto de encuentro','Mañana me recupero','Solo es raro','Otro lugar para conocer gente'],
-['Lo que me impide ponerme al día','Para arreglar algo','Ayuda o desordena','Los que ensucian','Visitas: hay que ordenar',0,'Lo que uso para llegar a todo','Cuando esté todo limpio','Reuniones que me sacan tiempo'],
-['Estrés que hay que bajar','Para cuidarme','Me acompaña o me corta la rutina','Me desarma los horarios','Trasnochar me cuesta caro','Donde descanso',0,'Mi rato de movimiento','El grupo con el que me muevo'],
-['Lo que me financia, o me roba tiempo','Para bancar lo que quiero','Me da espacio o me lo pide','Demanda','Cómplices, si me siguen','Mi taller','Se me olvida cuando me engancho',0,'Me inspira, o me distrae'],
-['Lo que hago entre una reunión y otra','Para aportar al grupo','Se suma o me reclama','Me reclama que nunca estoy','Los que están en lo mismo','Paso a cambiarme','Ya voy a descansar','Después de los demás',0]];
-const EX={m:['0-0','1-0','2-0','3-0','0-3','3-3','1-1','2-5','4-0','5-0','6-0','7-0','5-5','6-3','4-1','7-5'],off:[],pick:-1,ed:{},want:'tener más tiempo para mis amigos'};
-const nu=()=>({m:[],off:[],pick:-1,ed:{},want:''});let mine=nu(),ex=false,wk=0,tab=0,seen='';const S=()=>ex?EX:mine;
-const cnt=()=>R.map((_,r)=>S().off.includes(r)?-1:S().m.filter(k=>k.endsWith('-'+r)&&(+k[0]>3)==wk).length);
-function lead(){const c=cnt(),x=Math.max(...c);if(x<1)return{c,t:[],l:-1};const t=c.flatMap((v,i)=>v===x?[i]:[]);return{c,t,l:t.length===1?t[0]:t.includes(S().pick)?S().pick:-1}}
-let cur=null,raf=0;const pt=(r,a)=>[210+r*Math.sin(a),210-r*Math.cos(a)].map(n=>n.toFixed(1)).join(' ');
-function goal(){const{c,l}=lead();return[...c.map(v=>v<0?0:1+v*1.1),...c.map(v=>v<0?0:186+v*5),l<0?64:66+c[l]*5]}
-function paint(){const{c,l}=lead(),sum=cur.slice(0,9).reduce((a,b)=>a+b,0)||1,I=cur[18];let a=0,s='',t='';
-R.forEach((n,i)=>{const d=cur[i]/sum*Math.PI*2*.99999;if(d<.02){a+=d;return}const o=cur[9+i],b=a+d,L=d>Math.PI?1:0,m=(a+b)/2,k=(I+o)/2+4;
-s+=`<path d="M${pt(I,a)}L${pt(o,a)}A${o} ${o} 0 ${L} 1 ${pt(o,b)}L${pt(I,b)}A${I} ${I} 0 ${L} 0 ${pt(I,a)}Z" fill="${i===l?'#f2c14e':C[i]}" stroke="#0a1a44" stroke-width="3"/>`;
-const p=pt(k,m).split(' ');if(i!==l&&c[i]>=0)t+=`<text x="${p[0]}" y="${p[1]}" fill="#f3f1e6" transform="rotate(${(m*180/Math.PI+(m>Math.PI?90:-90)).toFixed(1)} ${p[0]} ${p[1]})">${n}</text>`;a=b});
-s+=`<circle cx="210" cy="210" r="${I-3}" fill="${l<0?'#071331':'#f2c14e'}"/>`;
-s+=l<0?'<g fill="none" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"><path d="M210 238V204"/></g><path d="M210 208c-3-19-17-25-31-24 1 16 13 26 31 24zM210 200c1-19 14-28 29-28 1 17-11 29-29 28z" fill="#f2c14e"/>':`<text x="210" y="210" fill="#1b1503" style="font:650 32px Fraunces,Georgia,serif">${R[l]}</text>`;
-$('svg').innerHTML=s+t}
-function anim(){const g=goal();if(!cur||matchMedia('(prefers-reduced-motion:reduce)').matches){cur=g;paint();return}cancelAnimationFrame(raf);
-const f=()=>{let d=0;cur=cur.map((v,i)=>{const n=v+(g[i]-v)*.16;d=Math.max(d,Math.abs(g[i]-n));return n});if(d<.02)cur=g;paint();if(d>=.02)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
-function lists(){$('m0').setAttribute('aria-pressed',!wk);$('m1').setAttribute('aria-pressed',!!wk);$('h').textContent=wk?'¿A dónde se te va la vida hoy?':'¿Alrededor de qué gira tu vida?';$('sub').textContent=wk?'Marcá lo que te pasó en la última semana, no lo que te gustaría.':'Marcá las frases que van con vos, sin pensarlo mucho. No hay buenas ni malas.';
-$('tabs').innerHTML=M.map((m,i)=>(i>3)!=wk?'':`<button role="tab" id="t${i}" aria-selected="${i===tab}">${m}</button>`).join('');
-const o=R.map((_,i)=>(i*4+tab*2)%9);
-$('list').innerHTML=o.filter(r=>!S().off.includes(r)).map(r=>`<label class="it"><input type="checkbox" id="q${tab}-${r}" ${S().m.includes(tab+'-'+r)?'checked':''}><span>${Q[tab][r]}</span></label>`).join('');
-$('nx').textContent=tab%4<3?'Seguir: '+M[tab+1].toLowerCase():'Ver qué quedó en el centro';
-$('roles').innerHTML=R.map((n,i)=>`<button id="r${i}" aria-pressed="${!S().off.includes(i)}" style="${S().off.includes(i)?'opacity:.55;text-decoration:line-through':''}">${n}</button>`).join('');
-$('ex').textContent=ex?'Volver a la mía':'Ver un ejemplo'}
-function upd(){const{c,t,l}=lead(),s=S();anim();$('none').hidden=t.length>0;$('tie').hidden=!(t.length>1&&l<0);$('ok').hidden=$('say').hidden=l<0;
-$('tb').innerHTML=t.map(i=>`<button class="g" id="p${i}">${R[i]}</button>`).join('');
-const msg=(ex?'Ejemplo. ':'')+(!t.length?'Todos los roles pesan igual. ¿Quién decide?':l<0?'Empatan '+t.map(i=>R[i]).join(', ').replace(/, ([^,]*)$/,' y $1'):'En el centro: '+R[l]);$('cap').textContent=$('bar').textContent=msg;
-if(l>=0){$('who').textContent=R[l];$('w1').textContent=wk?'pero mi tiempo se va en ':'pero mi vida gira alrededor ';$('w2').textContent=wk?W[l]:('de '+W[l]).replace('de el ','del ');const z=R.filter((_,i)=>c[i]===0);$('thin').textContent=z.length?(wk?'Casi no aparecen esta semana: ':'Casi no aparecen: ')+z.join(', ')+'.':'Todos los roles aparecen al menos una vez.';
-const k=[ex,l,s.off].join();if(k!==seen){seen=k;$('see').innerHTML=R.map((n,i)=>i===l||s.off.includes(i)?'':`<div class="ln"><b>${n}</b><input id="v${l}-${i}" aria-label="Cómo veo ${n}" autocomplete="off"></div>`).join('');
-$('see').querySelectorAll('input').forEach(e=>{const i=+e.id.split('-')[1];e.value=s.ed[l+'-'+i]??V[l][i]})}
-if(document.activeElement!==$('want'))$('want').value=s.want}else seen='';
-if(!ex)try{localStorage.setItem('rueda-2',JSON.stringify({...mine,wk}))}catch{}}
-const all=()=>{lists();upd()};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.id[1];lists();$('t'+tab).focus()}};
-$('list').onchange=e=>{const k=e.target.id.slice(1),s=S();s.m=e.target.checked?[...s.m,k]:s.m.filter(x=>x!==k);s.pick=-1;upd()};
-$('nx').onclick=()=>{if(tab%4<3){tab++;lists();$('tabs').scrollIntoView({block:'nearest'})}else $('res').scrollIntoView({behavior:'smooth'})};
-$('roles').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.id[1],s=S();if(s.off.includes(i))s.off=s.off.filter(x=>x!==i);else if(s.off.length<6)s.off=[...s.off,i];all();$('r'+i).focus()};
-$('tb').onclick=e=>{const b=e.target.closest('button');if(b){S().pick=+b.id[1];upd()}};
-$('see').oninput=e=>{S().ed[e.target.id.slice(1)]=e.target.value;upd()};$('want').oninput=e=>{S().want=e.target.value;upd()};
-$('ex').onclick=()=>{ex=!ex;tab=wk*4;all()};$('mode').onclick=e=>{const b=e.target.closest('button');if(b){wk=+b.id[1];tab=wk*4;all()}};let arm=0;
-$('rs').onclick=()=>{if(!arm&&!ex&&mine.m.length){arm=1;$('rs').textContent='¿Borro todo? Sí';setTimeout(()=>{arm=0;$('rs').textContent='Empezar de nuevo'},3500);return}arm=0;$('rs').textContent='Empezar de nuevo';ex=false;mine=nu();tab=wk*4;seen='';all()};
-$('cp').onclick=async()=>{const{c,l}=lead();const x=['Mi rueda de hoy','En el centro: '+R[l],'',...[...$('see').querySelectorAll('.ln')].map(d=>d.querySelector('b').textContent+': '+d.querySelector('input').value),'','Digo que quiero '+(S().want||'…')+', '+$('w1').textContent+$('w2').textContent+'.'].join('\n');
+const $=i=>document.getElementById(i),R=['Trabajo','Dinero','Pareja','Familia','Amigos','Casa','Cuerpo','Salud','Creatividad','Lo mío','Comunidad'],W=['del trabajo','del dinero','de la pareja','de la familia','de los amigos','de la casa','del cuerpo','de la salud','de la creatividad','de lo mío','de la comunidad'];
+const C=['#3558bd','#2a479f','#4468cf','#27418f','#3a5fc6','#2d4ca8','#4a70d8','#243c86','#3f63cc','#2a479f','#4a6bd0'],K=R.length;
+// tres frases por área, en el orden de R
+const Q=[['Primero las obligaciones, después lo demás.','Necesito sentir que rindo y que soy útil.','Si surge algo del trabajo, cambio mis planes.'],
+['Sin dinero no se puede hacer nada.','Necesito tener un resto guardado para estar en paz.','Antes de decir que sí, calculo cuánto cuesta o cuánto deja.'],
+['Si estamos bien en pareja, lo demás se acomoda.','Antes de decidir, pienso qué va a decir mi pareja.','Mi ánimo del día depende de cómo estamos con mi pareja.'],
+['La familia está antes que todo.','Me cuesta decirle que no a mi familia.','Freno lo que esté haciendo si me llama alguien de mi familia.'],
+['A los amigos no se les falla.','Voy a las juntadas aunque no tenga ganas.','Un finde sin planes con amigos me pesa.'],
+['Si mi casa está en orden, yo también.','Hasta que la casa no está lista, no arranco con otra cosa.','Uso los huecos del día para compras, arreglos o limpieza.'],
+['Si no me muevo, no soy yo.','Cuando el cuerpo me pide parar, paro.','Organizo la semana alrededor de moverme o entrenar.'],
+['Sin salud no hay nada.','Un síntoma chico ya me preocupa.','Cuido mucho mis horas de sueño.'],
+['Si no creo algo, me apago.','Dejo lo que sea cuando me agarra una idea.','Me guardo un rato para escribir, tocar, dibujar o inventar.'],
+['Primero tengo que estar bien yo.','Defiendo mi espacio aunque alguien se moleste.','Necesito ratos a solas casi todos los días.'],
+['Nadie se salva solo.','Me ofrezco para organizar cosas, aunque ya tenga bastante.','Tengo un grupo, un club o un taller al que no falto.']];
+const V=[[0,'La razón para no parar','Me apoya o me frena','Me interrumpe','Los veo cuando afloje','El lugar donde duermo','Que aguante','Cuando frene','Un hobby','Cuando termine todo','Cuando tenga tiempo'],
+['Lo que deja o no deja',0,'Suma o gasta','Un gasto o un respaldo','Salidas que salen caras','Una cuenta más','Lo atiendo si es urgente','Mientras no salga cara','No paga las cuentas','Un lujo','Aporto si sobra'],
+['Horas que nos quita','Para hacer cosas juntos',0,'Se mete o nos ayuda','Los nuestros, o una competencia','Nuestro nido','Para gustarle','Que estemos bien los dos','Se me fue quedando atrás','Lo que dejé para después','Vamos juntos, o no voy'],
+['Lo que hago para que no falte','Para ellos','Mi socio en la logística',0,'Los veo si queda lugar','El cuartel general','No puedo parar','La de ellos, primero','Si sobra un rato','Me da culpa','Lo que les sirve a los míos'],
+['Un tema para contar','Para poder ir','Se suma o me corta','Un compromiso',0,'El punto de encuentro','Mañana me recupero','El lunes arranco','Algo para hacer juntos','Solo es raro','Otro lugar para conocer gente'],
+['Lo que me impide ponerme al día','Para arreglar algo','Ayuda o desordena','Los que ensucian','Visitas: hay que ordenar',0,'Lo que uso para llegar a todo','No tengo tiempo de enfermarme','Arreglos y decoración','Cuando esté todo limpio','Reuniones que me sacan tiempo'],
+['Horas sin moverme','Para entrenar mejor','Me acompaña o me corta la rutina','Me desarma los horarios','Trasnochar me cuesta caro','Donde descanso',0,'Viene sola si me muevo','La dejo para cuando descanso','Mi rato de movimiento','El grupo con el que me muevo'],
+['Estrés que hay que bajar','Para estudios y médicos','Me acompaña o me preocupa','Me cuidan o me cargan','Planes que me desordenan','Donde me cuido','Algo para vigilar',0,'Me distrae un rato','Descansar','Mucha gente, mucho cansancio'],
+['Lo que me roba horas','Para materiales y tiempo','Me inspira o me interrumpe','No siempre entiende','Público o cómplices','Mi taller','Se me olvida que existe','Después la atiendo',0,'Crear es estar conmigo','Con quién compartirlo'],
+['Lo que me financia, o me roba tiempo','Para bancar lo que quiero','Me da espacio o me lo pide','Demanda','Cómplices, si me siguen','Mi refugio','Me avisa cuando me paso','Que me deje hacer la mía','Una parte mía',0,'Me inspira, o me distrae'],
+['Lo que hago entre una reunión y otra','Para aportar al grupo','Se suma o me reclama','Me reclama que nunca estoy','Los que están en lo mismo','Paso a cambiarme','Ya voy a descansar','Después la veo','Lo que llevo al grupo','Después de los demás',0]];
+// orden mezclado: cada pantalla tiene una frase de cada área
+const PG=[0,1,2].map(p=>Array.from({length:K},(_,i)=>{const r=(i*[4,7,3][p]+[8,2,6][p])%K;return[r,(p+r)%3]}));
+const nu=()=>({a:{},p:0,see:0,pick:-1,ed:{},want:''});let S=nu();
+const id=q=>q[0]+'-'+q[1],done=()=>Object.keys(S.a).length,save=()=>{try{localStorage.setItem('rueda-3',JSON.stringify(S))}catch{}};
+function prog(){const n=done();$('bar').style.width=n/33*100+'%';$('num').textContent=n+' de 33'}
+function test(){$('test').hidden=false;$('fin').hidden=true;$('list').innerHTML=PG[S.p].map(q=>{const k=id(q);return`<fieldset id="s${k}"><legend>${Q[q[0]][q[1]]}</legend><div class="o">${['No','A veces','Sí'].map((t,v)=>`<label><input type="radio" name="q${k}" id="q${k}-${v}" value="${v}" ${S.a[k]===v?'checked':''}>${t}</label>`).join('')}</div></fieldset>`}).join('');
+$('nx').textContent=S.p<2?'Seguir':'Ver mi rueda';$('pv').hidden=!S.p;prog()}
+$('list').onchange=e=>{const f=e.target.closest('fieldset');S.a[f.id.slice(1)]=+e.target.value;S.pick=-1;f.classList.remove('falta');prog();save()};
+const top0=()=>scrollTo({top:S.p?$('list').getBoundingClientRect().top+scrollY-80:0,behavior:'instant'});
+$('nx').onclick=()=>{const m=PG[S.p].filter(q=>!(id(q) in S.a));if(m.length){m.forEach(q=>$('s'+id(q)).classList.add('falta'));$('s'+id(m[0])).scrollIntoView({block:'center'});return}
+if(S.p<2){S.p++;test();top0()}else{const g=[0,1,2].find(p=>PG[p].some(q=>!(id(q) in S.a)));if(g!==undefined){S.p=g;test();top0();return}S.see=1;reveal(true)}save()};
+$('pv').onclick=()=>{S.p--;test();top0();save()};
+const cnt=()=>R.map((_,r)=>[0,1,2].reduce((a,j)=>a+(S.a[r+'-'+j]||0),0));
+function lead(){const c=cnt(),x=Math.max(...c),t=c.flatMap((v,i)=>v===x&&x?[i]:[]);return{c,t,l:t.length===1?t[0]:t.includes(S.pick)?S.pick:-1}}
+const pt=(r,a)=>[210+r*Math.sin(a),210-r*Math.cos(a)].map(n=>n.toFixed(1)).join(' ');
+function paint(c,l,I){const w=c.map(v=>1+v*.62),sum=w.reduce((a,b)=>a+b,0);let a=0,s='',t='';
+R.forEach((n,i)=>{const b=a+w[i]/sum*Math.PI*2*.99999,o=190+c[i]*3,m=(a+b)/2,L=b-a>Math.PI?1:0,p=pt((I+o)/2+3,m).split(' ');
+s+=`<path d="M${pt(I,a)}L${pt(o,a)}A${o} ${o} 0 ${L} 1 ${pt(o,b)}L${pt(I,b)}A${I} ${I} 0 ${L} 0 ${pt(I,a)}Z" fill="${i===l?'#f2c14e':C[i]}" stroke="#071331" stroke-width="3"/>`;
+if(i!==l)t+=`<text x="${p[0]}" y="${p[1]}" fill="#f3f1e6" transform="rotate(${(m*180/Math.PI+(m>Math.PI?90:-90)).toFixed(1)} ${p[0]} ${p[1]})">${n}</text>`;a=b});
+s+=`<circle cx="210" cy="210" r="${I-3}" fill="${l<0?'#0a1a44':'#f2c14e'}"/>`+(l<0?'<path d="M210 238V204" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/><path d="M210 208c-3-19-17-25-31-24 1 16 13 26 31 24zM210 200c1-19 14-28 29-28 1 17-11 29-29 28z" fill="#f2c14e"/>':`<text x="210" y="210" fill="#1b1503" style="font:650 ${R[l].length>8?25:31}px Fraunces,Georgia,serif">${R[l]}</text>`);$('svg').innerHTML=s+t}
+let raf=0;
+function reveal(anim){$('test').hidden=true;$('fin').hidden=false;$('ok').hidden=true;$('tb').innerHTML='';cancelAnimationFrame(raf);const{c}=lead();if(anim)scrollTo({top:0,behavior:'instant'});
+if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches)return end(c);
+$('cap').textContent='Esto es lo que fuiste contando…';const t0=performance.now()+700,ez=x=>1-(1-x)**3;
+const f=t=>{const d=(t-t0)/300;paint(c.map((v,i)=>v*ez(Math.min(1,Math.max(0,(d-i)/2)))),-1,64);if(d<K+2)raf=requestAnimationFrame(f);else end(c)};raf=requestAnimationFrame(f)}
+function end(c){const{t,l}=lead();paint(c,l,l<0?64:74+c[l]*2);
+if(l<0){$('ok').hidden=true;$('cap').textContent=t.length?'Hay empate. Cuando chocan entre sí, ¿cuál gana casi siempre?':'Hoy nada pide el centro. Todo pesa igual.';$('tb').innerHTML=t.map(i=>`<button class="g" id="p${i}">${R[i]}</button>`).join('');return}
+$('tb').innerHTML='';$('cap').textContent='Hoy tu vida gira alrededor '+W[l]+'. Seguí bajando para ver más.';$('ok').hidden=false;$('who').textContent=R[l];$('w2').textContent=W[l];const lo=R.filter((_,i)=>c[i]<=1&&i!==l);$('thin').textContent=lo.length?'Casi no aparecen: '+lo.join(', ').replace(/, ([^,]*)$/,' y $1')+'.':'Todas las áreas aparecen al menos un poco.';
+$('see').innerHTML=R.map((n,i)=>i===l?'':`<div class="ln"><b>${n}</b><input id="v${l}-${i}" aria-label="Cómo veo ${n}" autocomplete="off"></div>`).join('');$('see').querySelectorAll('input').forEach(e=>{e.value=S.ed[e.id.slice(1)]??V[l][+e.id.split('-')[1]]});$('want').value=S.want}
+$('tb').onclick=e=>{const b=e.target.closest('button');if(b){S.pick=+b.id.slice(1);end(cnt());save()}};
+$('see').oninput=e=>{S.ed[e.target.id.slice(1)]=e.target.value;save()};$('want').oninput=e=>{S.want=e.target.value;save()};
+$('vr').onclick=()=>{cancelAnimationFrame(raf);S.see=0;S.p=0;test();top0();save()};let arm=0;
+$('rs').onclick=()=>{if(!arm){arm=1;$('rs').textContent='¿Borro todo? Sí';setTimeout(()=>{arm=0;$('rs').textContent='Empezar de nuevo'},3500);return}cancelAnimationFrame(raf);S=nu();test();top0();save()};
+$('cp').onclick=async()=>{const{l}=lead();const x=['Mi rueda de hoy','En el centro: '+R[l],'',...[...$('see').querySelectorAll('.ln')].map(d=>d.querySelector('b').textContent+': '+d.querySelector('input').value),'','Digo que quiero '+(S.want||'…')+', pero mi vida gira alrededor '+W[l]+'.'].join('\n');
 try{await navigator.clipboard.writeText(x);$('cm').textContent='Copiada'}catch{$('cm').textContent='No se pudo copiar. Sacale una captura.'}};
-const start=d=>{if(d?.mine){mine={...nu(),...d.mine};ex=!!d.ex;wk=d.wk|0;tab=d.tab|0;if(d.wk===undefined){mine.m=mine.m.map(k=>+k[0]+4+k.slice(1));wk=1;tab+=4}}else try{const v=JSON.parse(localStorage.getItem('rueda-2')||'null'),o=v||JSON.parse(localStorage.getItem('rueda-hoy')||'null');if(o){const{wk:w,...x}=o;mine={...nu(),...x};if(v)wk=w|0;else{mine.m=mine.m.map(k=>+k[0]+4+k.slice(1));wk=+(mine.m.length>0)}tab=wk*4}}catch{}all()};
-const h=window.claude?.hot;h?.snapshot?.(()=>({mine,ex,wk,tab}));h?.ready?h.ready(start):start(h?.data);
+const start=d=>{try{const o=d?.a?d:JSON.parse(localStorage.getItem('rueda-3')||'null');if(o?.a)S={...nu(),...o}}catch{}S.see&&done()===33?reveal(false):test()};
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>
