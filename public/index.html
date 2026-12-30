@@ -901,8 +901,9 @@ footer .big em{color:var(--sky)}
   .ap-duo .ap{max-width:none}
   .ap-duo .ap-cta{grid-column:1;grid-row:2}
   .ap-juanma{grid-column:1/-1;grid-row:3;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;padding:24px}
-  .jv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:0}
-  .jv:has(.jv-b:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .jv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:0}
+  .jv-b{grid-column:span 2}
+  .jv-b:nth-child(-n+2){grid-column:span 3}
   .ap-duo .ch{grid-column:2;grid-row:1;display:flex;flex-direction:column;height:0;min-height:100%}
   .ap-duo .ch-log{flex:1;min-height:0;max-height:none}
 }
@@ -1284,6 +1285,7 @@ footer .big em{color:var(--sky)}
         <div class="jv">
           <button type="button" class="jv-b" data-mp4="img/juanma/liderazgo.mp4" aria-label="Ver video: charla sobre liderazgo"><img src="img/juanma/liderazgo.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">Charla de liderazgo</span></button>
           <button type="button" class="jv-b" data-mp4="img/juanma/encuentro.mp4" aria-label="Ver video: encuentro en la naturaleza"><img src="img/juanma/encuentro.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">En la naturaleza</span></button>
+          <button type="button" class="jv-b" data-mp4="img/juanma/equipos.mp4" aria-label="Ver video: encuentro con un equipo al aire libre"><img src="img/juanma/equipos.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">Con equipos</span></button>
           <button type="button" class="jv-b" data-mp4="img/juanma/sala.mp4" aria-label="Ver video: charla en una sala"><img src="img/juanma/sala.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">En sala</span></button>
           <button type="button" class="jv-b" data-yt="UUM9_laVRZI" aria-label="Ver video: encuentro en una quinta"><img src="https://i.ytimg.com/vi/UUM9_laVRZI/hqdefault.jpg" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">En una quinta</span></button>
         </div>
