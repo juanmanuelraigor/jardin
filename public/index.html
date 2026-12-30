@@ -875,7 +875,9 @@ footer .big em{color:var(--sky)}
 .ap-agenda b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1.2;color:var(--mist);margin-bottom:4px}
 .ap-agenda a{color:var(--sky);font-weight:600;text-underline-offset:.2em}
 .ap-juanma-txt h3{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.05;color:var(--mist);margin:0}
-.jv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,14px)}
+.jv{display:flex;gap:10px;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}
+.jv::-webkit-scrollbar{display:none}
+.jv-b{flex:0 0 clamp(132px,40%,210px);scroll-snap-align:start}
 .jv-b{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--night);color:var(--mist);cursor:pointer}
 .jv-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .jv-b[data-yt] img{transform:scale(1.36)}
@@ -899,6 +901,8 @@ footer .big em{color:var(--sky)}
   .ap-duo .ap{max-width:none}
   .ap-duo .ap-cta{grid-column:1;grid-row:2}
   .ap-juanma{grid-column:1/-1;grid-row:3;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;padding:24px}
+  .jv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:0}
+  .jv:has(.jv-b:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
   .ap-duo .ch{grid-column:2;grid-row:1;display:flex;flex-direction:column;height:0;min-height:100%}
   .ap-duo .ch-log{flex:1;min-height:0;max-height:none}
 }
@@ -1278,14 +1282,17 @@ footer .big em{color:var(--sky)}
       </div>
       <div class="ap-juanma">
         <div class="jv">
-          <button type="button" class="jv-b" data-yt="UUM9_laVRZI" aria-label="Ver video: encuentro en una quinta"><img src="https://i.ytimg.com/vi/UUM9_laVRZI/hqdefault.jpg" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">En una quinta</span></button>
-          <button type="button" class="jv-b" data-mp4="img/juanma/naturaleza.mp4" aria-label="Ver video: encuentro en la naturaleza"><img src="img/juanma/naturaleza.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">En la naturaleza</span></button>
+          <button type="button" class="jv-b" data-mp4="img/juanma/liderazgo.mp4" aria-label="Ver video: charla sobre liderazgo"><img src="img/juanma/liderazgo.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">Charla de liderazgo</span></button>
+          <button type="button" class="jv-b" data-mp4="img/juanma/encuentro.mp4" aria-label="Ver video: encuentro en la naturaleza"><img src="img/juanma/encuentro.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">En la naturaleza</span></button>
           <button type="button" class="jv-b" data-mp4="img/juanma/sala.mp4" aria-label="Ver video: charla en una sala"><img src="img/juanma/sala.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">En sala</span></button>
+          <button type="button" class="jv-b" data-yt="UUM9_laVRZI" aria-label="Ver video: encuentro en una quinta"><img src="https://i.ytimg.com/vi/UUM9_laVRZI/hqdefault.jpg" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">En una quinta</span></button>
         </div>
         <div class="ap-juanma-txt">
           <span class="mono">Director de Jardín de Gente</span>
           <h3>Juanma Gaitán</h3>
-          <p>32 años, Buenos Aires. Coach sistémico. Un día hizo su primer curso y no paró nunca más: coaching organizacional, coaching ontológico y todo lo que ayude a que las personas se encuentren.</p>
+          <p>Coach sistémico, organizacional y ontológico. Hizo su primer curso y no paró más: estudió la carrera en esa misma escuela y terminó siendo socio.</p>
+          <p>Hace más de diez años abrió Sinergia, un proyecto que tuvo distintas formas y siempre la misma búsqueda: explorar futuros. Acompañó a equipos de empresas, dueños de negocios y emprendedores, y a personas en procesos uno a uno. Crea experiencias vivenciales, al aire libre o en salones.</p>
+          <p>En los últimos tiempos ese camino lo llevó a Uruguay, España y Tenerife, y a trabajar como coach organizacional y creativo con agencias de marketing. Y acá estamos, con este Laboratorio.</p>
           <p class="ap-agenda"><b>¿Te quedó alguna duda?</b><a class="js-agenda" href="https://calendar.app.google/qfMHanA6M2wZZGNQ8" target="_blank" rel="noopener">Agendá una charla con Juanma</a></p>
         </div>
         <dialog class="jv-dlg" id="jvDlg" aria-label="Video de un encuentro con Juanma"><button type="button" class="jv-x">Cerrar</button><div class="jv-caja"></div></dialog>
