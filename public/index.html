@@ -874,11 +874,21 @@ footer .big em{color:var(--sky)}
 .ap-juanma-txt p strong{color:var(--mist)}
 .ap-agenda b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1.2;color:var(--mist);margin-bottom:4px}
 .ap-agenda a{color:var(--sky);font-weight:600;text-underline-offset:.2em}
-.yt-tap{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--night);cursor:pointer}
-.yt-tap img,.yt-tap iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.yt-tap .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--mist);display:grid;place-items:center;transition:transform .2s}
-.yt-tap:hover .play{transform:scale(1.06)}
-.yt-tap .play svg{width:24px;height:24px;margin-left:4px;fill:var(--night)}
+.ap-juanma-txt h3{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.05;color:var(--mist);margin:0}
+.jv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,14px)}
+.jv-b{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--night);color:var(--mist);cursor:pointer}
+.jv-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jv-b::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(180deg,transparent,rgba(7,13,36,.85))}
+.jv-b .play{position:absolute;z-index:1;left:50%;top:44%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--mist);display:grid;place-items:center;transition:transform .2s}
+.jv-b:hover .play{transform:scale(1.08)}
+.jv-b .play svg{width:17px;height:17px;margin-left:3px;fill:var(--night)}
+.jv-l{position:absolute;z-index:1;left:0;right:0;bottom:10px;padding:0 6px;text-align:center;font-family:var(--f-mono);font-size:.64rem;line-height:1.3;letter-spacing:.06em;text-transform:uppercase}
+.jv-dlg{margin:auto;padding:0;border:0;background:transparent;max-width:none;max-height:none;overflow:visible}
+.jv-dlg::backdrop{background:rgba(2,4,13,.88)}
+.jv-dlg video,.jv-dlg iframe{display:block;border:0;border-radius:18px;background:#000}
+.jv-dlg video{height:min(80dvh,calc(92vw * 16 / 9));aspect-ratio:9/16}
+.jv-dlg iframe{width:min(92vw,calc(80dvh * 16 / 9),1000px);aspect-ratio:16/9;height:auto}
+.jv-x{display:block;margin:0 0 10px auto;min-height:44px;padding:.5em 1.2em;border:1px solid var(--sky);border-radius:999px;background:var(--night);color:var(--mist);font:inherit;cursor:pointer}
 .ap-duo{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 #crece{padding-block:clamp(48px,6vw,80px)}
 #crece .puente2{margin-block:0;padding-block:0}
@@ -1266,11 +1276,18 @@ footer .big em{color:var(--sky)}
         <a class="btn line js-wa-charla" href="https://wa.me/5491151325175?text=Hola%21%20Me%20gustar%C3%ADa%20hablar%20con%20quien%20facilita%20o%20con%20la%20coordinaci%C3%B3n%20antes%20de%20tomar%20la%20decisi%C3%B3n%20de%20sumarme%20al%20Laboratorio%20%F0%9F%8C%B1" target="_blank" rel="noopener">Hablemos por WhatsApp</a>
       </div>
       <div class="ap-juanma">
-        <button type="button" class="yt-tap" data-yt="UUM9_laVRZI" aria-label="Ver el video «Vibrar el alma», de Juanma Gaitán"><img src="https://i.ytimg.com/vi/UUM9_laVRZI/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span></button>
-        <div class="ap-juanma-txt">
-          <p class="ap-agenda"><b>¿Te quedó alguna duda?</b><a class="js-agenda" href="https://calendar.app.google/qfMHanA6M2wZZGNQ8" target="_blank" rel="noopener">Agendá una charla con Juanma</a>, director de Jardín de Gente.</p>
-          <p><strong>Juanma Gaitán</strong>, 32 años, Buenos Aires. Coach sistémico y director de Jardín de Gente. Un día hizo su primer curso y no paró nunca más: coaching organizacional, coaching ontológico y todo lo que ayude a que las personas se encuentren.</p>
+        <div class="jv">
+          <button type="button" class="jv-b" data-yt="UUM9_laVRZI" aria-label="Ver video: encuentro en una quinta"><img src="https://i.ytimg.com/vi/UUM9_laVRZI/hqdefault.jpg" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">En una quinta</span></button>
+          <button type="button" class="jv-b" data-mp4="img/juanma/naturaleza.mp4" aria-label="Ver video: encuentro en la naturaleza"><img src="img/juanma/naturaleza.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">En la naturaleza</span></button>
+          <button type="button" class="jv-b" data-mp4="img/juanma/sala.mp4" aria-label="Ver video: charla en una sala"><img src="img/juanma/sala.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></span><span class="jv-l">En sala</span></button>
         </div>
+        <div class="ap-juanma-txt">
+          <span class="mono">Director de Jardín de Gente</span>
+          <h3>Juanma Gaitán</h3>
+          <p>32 años, Buenos Aires. Coach sistémico. Un día hizo su primer curso y no paró nunca más: coaching organizacional, coaching ontológico y todo lo que ayude a que las personas se encuentren.</p>
+          <p class="ap-agenda"><b>¿Te quedó alguna duda?</b><a class="js-agenda" href="https://calendar.app.google/qfMHanA6M2wZZGNQ8" target="_blank" rel="noopener">Agendá una charla con Juanma</a></p>
+        </div>
+        <dialog class="jv-dlg" id="jvDlg" aria-label="Video de un encuentro con Juanma"><button type="button" class="jv-x">Cerrar</button><div class="jv-caja"></div></dialog>
       </div>
       <div class="ch" id="charlaBox" role="region" aria-label="Preguntale a Gerardo">
         <header class="ch-head">
@@ -2192,7 +2209,21 @@ footer .big em{color:var(--sky)}
 <script>
 (function(){var w=document.getElementById("wa");if(w)w.addEventListener("click",function(){try{if(window.fbq)fbq("track","Contact",{content_name:"WhatsApp inscripción"});}catch(_){}});})();
 document.querySelectorAll(".js-wa-becas").forEach(function(c){c.addEventListener("click",function(){try{if(window.fbq)fbq("track","Contact",{content_name:"Programa de becas"});}catch(_){}});});
-document.querySelectorAll(".yt-tap").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title="Vibrar el alma, video de Juanma Gaitán";f.allow="autoplay; encrypted-media; picture-in-picture";f.referrerPolicy="strict-origin-when-cross-origin";f.allowFullscreen=true;var d=document.createElement("div");d.className="yt-tap";d.appendChild(f);b.replaceWith(d);f.focus();});});
+(function(){
+  var d=document.getElementById("jvDlg"); if(!d||!d.showModal) return;
+  var caja=d.querySelector(".jv-caja");
+  document.querySelectorAll(".jv-b").forEach(function(b){b.addEventListener("click",function(){
+    var el;
+    if(b.dataset.yt){ el=document.createElement("iframe"); el.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; el.referrerPolicy="strict-origin-when-cross-origin"; el.title=b.getAttribute("aria-label"); el.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1"; }
+    else { el=document.createElement("video"); el.controls=true; el.playsInline=true; el.poster=b.querySelector("img").src; el.src=b.dataset.mp4; }
+    var musica=document.getElementById("soundBtn"); if(musica&&musica.getAttribute("aria-pressed")==="true") musica.click();
+    caja.replaceChildren(el); d.showModal(); document.documentElement.style.overflow="hidden";
+    if(el.play){ var p=el.play(); if(p&&p.catch) p.catch(function(){}); }
+  });});
+  d.querySelector(".jv-x").addEventListener("click",function(){d.close();});
+  d.addEventListener("click",function(e){if(e.target===d) d.close();});
+  d.addEventListener("close",function(){var v=caja.querySelector("video"); if(v) v.pause(); caja.replaceChildren(); document.documentElement.style.overflow="";});
+})();
 document.querySelectorAll(".js-agenda").forEach(function(c){c.addEventListener("click",function(){try{if(window.fbq)fbq("track","Contact",{content_name:"Agendar charla con Juanma"});}catch(_){}});});
 document.querySelectorAll(".js-wa-charla").forEach(function(c){c.addEventListener("click",function(){try{if(window.fbq)fbq("track","Contact",{content_name:"Charla antes de decidir"});}catch(_){}});});
 </script>

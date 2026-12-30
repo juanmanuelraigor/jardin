@@ -24,12 +24,32 @@ async function guardar(request, env) {
   return responder(200, { ok: true });
 }
 
+// Safari (iPhone) solo reproduce un video si el servidor responde por partes (Range),
+// y los archivos estáticos no lo hacen: para esos videos se arma acá la respuesta 206.
+async function video(request, env) {
+  const res = await env.ASSETS.fetch(new Request(request.url, { method: request.method }));
+  if (request.method !== "GET" || res.status !== 200 || !(res.headers.get("Content-Type") || "").startsWith("video/")) return res;
+  const headers = new Headers(res.headers);
+  headers.set("Accept-Ranges", "bytes");
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") || "");
+  if (!m || (!m[1] && !m[2])) return new Response(res.body, { status: 200, headers });
+  const datos = await res.arrayBuffer();
+  const total = datos.byteLength;
+  const desde = m[1] ? Number(m[1]) : Math.max(0, total - Number(m[2]));
+  const hasta = m[1] && m[2] ? Math.min(Number(m[2]), total - 1) : total - 1;
+  if (desde > hasta) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${total}` } });
+  headers.set("Content-Range", `bytes ${desde}-${hasta}/${total}`);
+  headers.set("Content-Length", String(hasta - desde + 1));
+  return new Response(datos.slice(desde, hasta + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env) {
     if (new URL(request.url).pathname === "/api/inscripcion") {
       try { return await guardar(request, env); }
       catch (e) { console.error("No se pudo guardar la inscripción:", e.message); return responder(500, { ok: false }); }
     }
+    if (new URL(request.url).pathname.startsWith("/img/juanma/")) return video(request, env);
     return env.ASSETS.fetch(request);
   },
 };
