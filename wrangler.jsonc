@@ -1,7 +1,11 @@
 {
   "name": "jardin",
+  "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  // Copias del formulario de inscripción. Sin id: Cloudflare crea el espacio al publicar.
+  "kv_namespaces": [{ "binding": "INSCRIPCIONES" }]
 }

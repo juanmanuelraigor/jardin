@@ -2144,11 +2144,15 @@ footer .big em{color:var(--sky)}
     err.hidden = true;
     current = "Hola! Quiero sumarme a Jardín de Gente 🌱\n\nNombre: " + v("f-nombre") + "\nEmail: " + v("f-email") + "\nWhatsApp: " + v("f-wa") + (v("f-preg") ? "\n\nMi pregunta:\n" + v("f-preg") : "") + "\n\nMe comprometo con el pacto de presencia.";
     msgEl.textContent = current;
-    if (WHATSAPP){ wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(current); wa.hidden = false; document.getElementById("done-p").textContent = "Mandanos tu pedido por WhatsApp para confirmar tu lugar. El mensaje ya está escrito."; }
+    if (WHATSAPP){ wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(current); wa.hidden = false; document.getElementById("done-p").textContent = "Se abre WhatsApp con el mensaje ya escrito: solo falta que lo envíes para confirmar tu lugar. Si no se abrió, tocá el botón."; }
     else { wa.hidden = true; document.getElementById("done-p").textContent = "Copiá tu pedido y envialo al contacto de la convocatoria para confirmar tu lugar."; }
     form.hidden = true; done.hidden = false;
     try{ if(window.fbq) fbq("track","Lead",{content_name:"Laboratorio de Futuros"}); }catch(_){}
+    // Copia en Cloudflare (src/worker.js), por si después no manda el WhatsApp. Si falla, no frena nada.
+    try{ fetch("/api/inscripcion", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre: v("f-nombre"), email: v("f-email"), whatsapp: v("f-wa"), pregunta: v("f-preg") }) }).catch(function(){}); }catch(_){}
     done.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    // Abre WhatsApp en el mismo toque; el botón queda como respaldo.
+    if (WHATSAPP) wa.click();
   });
   document.getElementById("edit").addEventListener("click", function(){ done.hidden = true; form.hidden = false; });
   document.getElementById("copy").addEventListener("click", function(){
