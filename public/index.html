@@ -867,6 +867,9 @@ footer .big em{color:var(--sky)}
 .tx-tv figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 6px 2px;color:#C9A979;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
 .tx-note{color:var(--dim);font-size:.85rem}
 .ap-cta{display:flex;flex-wrap:wrap;gap:12px}
+.ap-agenda{flex:1 0 100%;margin:8px 0 0;color:#C4D1F2;line-height:1.5}
+.ap-agenda b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.4rem;line-height:1.2;color:var(--mist);margin-bottom:4px}
+.ap-agenda a{color:var(--sky);font-weight:600;text-underline-offset:.2em}
 .ap-duo{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 #crece{padding-block:clamp(48px,6vw,80px)}
 #crece .puente2{margin-block:0;padding-block:0}
@@ -1251,6 +1254,7 @@ footer .big em{color:var(--sky)}
       <div class="ap-cta">
         <a class="btn" href="#inscripcion" data-go="laboratorio" data-anchor="inscripcion">Quiero sumarme</a>
         <a class="btn line js-wa-charla" href="https://wa.me/5491151325175?text=Hola%21%20Me%20gustar%C3%ADa%20hablar%20con%20quien%20facilita%20o%20con%20la%20coordinaci%C3%B3n%20antes%20de%20tomar%20la%20decisi%C3%B3n%20de%20sumarme%20al%20Laboratorio%20%F0%9F%8C%B1" target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+        <p class="ap-agenda"><b>¿Te quedó alguna duda?</b><a class="js-agenda" href="https://calendar.app.google/qfMHanA6M2wZZGNQ8" target="_blank" rel="noopener">Agendá una charla con Juanma</a>, director de Jardín de Gente.</p>
       </div>
       <div class="ch" id="charlaBox" role="region" aria-label="Preguntale a Gerardo">
         <header class="ch-head">
@@ -2172,6 +2176,7 @@ footer .big em{color:var(--sky)}
 <script>
 (function(){var w=document.getElementById("wa");if(w)w.addEventListener("click",function(){try{if(window.fbq)fbq("track","Contact",{content_name:"WhatsApp inscripción"});}catch(_){}});})();
 document.querySelectorAll(".js-wa-becas").forEach(function(c){c.addEventListener("click",function(){try{if(window.fbq)fbq("track","Contact",{content_name:"Programa de becas"});}catch(_){}});});
+document.querySelectorAll(".js-agenda").forEach(function(c){c.addEventListener("click",function(){try{if(window.fbq)fbq("track","Contact",{content_name:"Agendar charla con Juanma"});}catch(_){}});});
 document.querySelectorAll(".js-wa-charla").forEach(function(c){c.addEventListener("click",function(){try{if(window.fbq)fbq("track","Contact",{content_name:"Charla antes de decidir"});}catch(_){}});});
 </script>
 <script>
