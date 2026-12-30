@@ -1821,7 +1821,7 @@ footer .big em{color:var(--sky)}
     document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t.dataset.go === name ? "true" : "false"); });
     var target = anchor ? document.getElementById(anchor) : null;
     if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-    else window.scrollTo(0, 0);
+    else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     try { history.replaceState(null, "", "#" + (anchor || name)); } catch(e){}
     if (name === "laboratorio" && !seedPlayed) maybeSeed();
   }
